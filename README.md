@@ -4,7 +4,7 @@ A free, open-source phone web app for the Deaf and hearing communities.
 
 - **Talk:** reads ASL and Malaysian Sign Language (BIM) through the camera and turns them into text and speech, and turns spoken English or Malay into live captions.
 - **Learn:** a 3D avatar, animated from motion capture of Deaf signers, teaches signs and checks your practice through the camera.
-- **Smart glasses (planned):** Meta camera glasses hear signs for you, and display glasses show captions on the lens.
+- **Smart glasses (planned):** Meta camera glasses read signs and speak them in your ear, and display glasses show captions on the lens.
 
 Built with Astro 7, Svelte and three.js (Threlte), and deployed on Railway. Recognition runs entirely in the browser, so camera video never leaves the phone.
 
