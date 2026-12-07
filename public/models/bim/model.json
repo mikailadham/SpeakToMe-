@@ -1,0 +1,5398 @@
+{
+ "format": 1,
+ "featureVersion": 1,
+ "frames": 32,
+ "features": 188,
+ "activeBelowShoulders": 0.85,
+ "mediapipePose": [
+  0,
+  2,
+  5,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16
+ ],
+ "config": {
+  "classes": 1000,
+  "dim": 192,
+  "convs": 2,
+  "layers": 2,
+  "heads": 4,
+  "kernel": 5
+ },
+ "layerNormEps": 1e-05,
+ "weights": "model.bin",
+ "dtype": "float16",
+ "tensors": [
+  {
+   "name": "position",
+   "shape": [
+    1,
+    32,
+    192
+   ],
+   "offset": 0
+  },
+  {
+   "name": "embed.0.weight",
+   "shape": [
+    192,
+    188
+   ],
+   "offset": 6144
+  },
+  {
+   "name": "embed.0.bias",
+   "shape": [
+    192
+   ],
+   "offset": 42240
+  },
+  {
+   "name": "embed.1.weight",
+   "shape": [
+    192
+   ],
+   "offset": 42432
+  },
+  {
+   "name": "embed.1.bias",
+   "shape": [
+    192
+   ],
+   "offset": 42624
+  },
+  {
+   "name": "convs.0.depthwise.weight",
+   "shape": [
+    192,
+    1,
+    5
+   ],
+   "offset": 42816
+  },
+  {
+   "name": "convs.0.depthwise.bias",
+   "shape": [
+    192
+   ],
+   "offset": 43776
+  },
+  {
+   "name": "convs.0.norm.weight",
+   "shape": [
+    192
+   ],
+   "offset": 43968
+  },
+  {
+   "name": "convs.0.norm.bias",
+   "shape": [
+    192
+   ],
+   "offset": 44160
+  },
+  {
+   "name": "convs.0.ff.0.weight",
+   "shape": [
+    384,
+    192
+   ],
+   "offset": 44352
+  },
+  {
+   "name": "convs.0.ff.0.bias",
+   "shape": [
+    384
+   ],
+   "offset": 118080
+  },
+  {
+   "name": "convs.0.ff.2.weight",
+   "shape": [
+    192,
+    384
+   ],
+   "offset": 118464
+  },
+  {
+   "name": "convs.0.ff.2.bias",
+   "shape": [
+    192
+   ],
+   "offset": 192192
+  },
+  {
+   "name": "convs.1.depthwise.weight",
+   "shape": [
+    192,
+    1,
+    5
+   ],
+   "offset": 192384
+  },
+  {
+   "name": "convs.1.depthwise.bias",
+   "shape": [
+    192
+   ],
+   "offset": 193344
+  },
+  {
+   "name": "convs.1.norm.weight",
+   "shape": [
+    192
+   ],
+   "offset": 193536
+  },
+  {
+   "name": "convs.1.norm.bias",
+   "shape": [
+    192
+   ],
+   "offset": 193728
+  },
+  {
+   "name": "convs.1.ff.0.weight",
+   "shape": [
+    384,
+    192
+   ],
+   "offset": 193920
+  },
+  {
+   "name": "convs.1.ff.0.bias",
+   "shape": [
+    384
+   ],
+   "offset": 267648
+  },
+  {
+   "name": "convs.1.ff.2.weight",
+   "shape": [
+    192,
+    384
+   ],
+   "offset": 268032
+  },
+  {
+   "name": "convs.1.ff.2.bias",
+   "shape": [
+    192
+   ],
+   "offset": 341760
+  },
+  {
+   "name": "attention.0.norm1.weight",
+   "shape": [
+    192
+   ],
+   "offset": 341952
+  },
+  {
+   "name": "attention.0.norm1.bias",
+   "shape": [
+    192
+   ],
+   "offset": 342144
+  },
+  {
+   "name": "attention.0.qkv.weight",
+   "shape": [
+    576,
+    192
+   ],
+   "offset": 342336
+  },
+  {
+   "name": "attention.0.qkv.bias",
+   "shape": [
+    576
+   ],
+   "offset": 452928
+  },
+  {
+   "name": "attention.0.out.weight",
+   "shape": [
+    192,
+    192
+   ],
+   "offset": 453504
+  },
+  {
+   "name": "attention.0.out.bias",
+   "shape": [
+    192
+   ],
+   "offset": 490368
+  },
+  {
+   "name": "attention.0.norm2.weight",
+   "shape": [
+    192
+   ],
+   "offset": 490560
+  },
+  {
+   "name": "attention.0.norm2.bias",
+   "shape": [
+    192
+   ],
+   "offset": 490752
+  },
+  {
+   "name": "attention.0.ff.0.weight",
+   "shape": [
+    384,
+    192
+   ],
+   "offset": 490944
+  },
+  {
+   "name": "attention.0.ff.0.bias",
+   "shape": [
+    384
+   ],
+   "offset": 564672
+  },
+  {
+   "name": "attention.0.ff.2.weight",
+   "shape": [
+    192,
+    384
+   ],
+   "offset": 565056
+  },
+  {
+   "name": "attention.0.ff.2.bias",
+   "shape": [
+    192
+   ],
+   "offset": 638784
+  },
+  {
+   "name": "attention.1.norm1.weight",
+   "shape": [
+    192
+   ],
+   "offset": 638976
+  },
+  {
+   "name": "attention.1.norm1.bias",
+   "shape": [
+    192
+   ],
+   "offset": 639168
+  },
+  {
+   "name": "attention.1.qkv.weight",
+   "shape": [
+    576,
+    192
+   ],
+   "offset": 639360
+  },
+  {
+   "name": "attention.1.qkv.bias",
+   "shape": [
+    576
+   ],
+   "offset": 749952
+  },
+  {
+   "name": "attention.1.out.weight",
+   "shape": [
+    192,
+    192
+   ],
+   "offset": 750528
+  },
+  {
+   "name": "attention.1.out.bias",
+   "shape": [
+    192
+   ],
+   "offset": 787392
+  },
+  {
+   "name": "attention.1.norm2.weight",
+   "shape": [
+    192
+   ],
+   "offset": 787584
+  },
+  {
+   "name": "attention.1.norm2.bias",
+   "shape": [
+    192
+   ],
+   "offset": 787776
+  },
+  {
+   "name": "attention.1.ff.0.weight",
+   "shape": [
+    384,
+    192
+   ],
+   "offset": 787968
+  },
+  {
+   "name": "attention.1.ff.0.bias",
+   "shape": [
+    384
+   ],
+   "offset": 861696
+  },
+  {
+   "name": "attention.1.ff.2.weight",
+   "shape": [
+    192,
+    384
+   ],
+   "offset": 862080
+  },
+  {
+   "name": "attention.1.ff.2.bias",
+   "shape": [
+    192
+   ],
+   "offset": 935808
+  },
+  {
+   "name": "head.0.weight",
+   "shape": [
+    192
+   ],
+   "offset": 936000
+  },
+  {
+   "name": "head.0.bias",
+   "shape": [
+    192
+   ],
+   "offset": 936192
+  },
+  {
+   "name": "head.2.weight",
+   "shape": [
+    1000,
+    192
+   ],
+   "offset": 936384
+  },
+  {
+   "name": "head.2.bias",
+   "shape": [
+    1000
+   ],
+   "offset": 1128384
+  }
+ ],
+ "signs": [
+  {
+   "gloss": "1 DAY",
+   "en": "1 day",
+   "ms": "1 hari"
+  },
+  {
+   "gloss": "1 HOUR",
+   "en": "1 hour",
+   "ms": "1 jam"
+  },
+  {
+   "gloss": "1 MINUTE",
+   "en": "1 minute",
+   "ms": "1 minit"
+  },
+  {
+   "gloss": "1 MONTH",
+   "en": "1 month",
+   "ms": "1 bulan"
+  },
+  {
+   "gloss": "1 WEEK",
+   "en": "1 week",
+   "ms": "1 minggu"
+  },
+  {
+   "gloss": "1 YEAR",
+   "en": "1 year",
+   "ms": "1 tahun"
+  },
+  {
+   "gloss": "20",
+   "en": "20",
+   "ms": "20"
+  },
+  {
+   "gloss": "4 D LOTTERY",
+   "en": "4D lottery",
+   "ms": "4D"
+  },
+  {
+   "gloss": "ABNORMAL",
+   "en": "abnormal",
+   "ms": "tidak normal"
+  },
+  {
+   "gloss": "ABOUT",
+   "en": "about",
+   "ms": "tentang"
+  },
+  {
+   "gloss": "ABOVE",
+   "en": "above",
+   "ms": "di atas"
+  },
+  {
+   "gloss": "ABUSE",
+   "en": "abuse",
+   "ms": "dera"
+  },
+  {
+   "gloss": "ACCIDENT",
+   "en": "accident",
+   "ms": "kemalangan"
+  },
+  {
+   "gloss": "ACCOMPANY",
+   "en": "accompany",
+   "ms": "menemani"
+  },
+  {
+   "gloss": "ACCOUNTANT",
+   "en": "accountant",
+   "ms": "akauntan"
+  },
+  {
+   "gloss": "ACCUSE",
+   "en": "accuse",
+   "ms": "tuduh"
+  },
+  {
+   "gloss": "ACTING",
+   "en": "acting",
+   "ms": "lakonan"
+  },
+  {
+   "gloss": "ACTION",
+   "en": "action",
+   "ms": "tindakan"
+  },
+  {
+   "gloss": "ACTIVE / ACTIVITY",
+   "en": "active",
+   "ms": "aktif"
+  },
+  {
+   "gloss": "ACTOR / ACTRESS",
+   "en": "actor",
+   "ms": "pelakon"
+  },
+  {
+   "gloss": "ADD",
+   "en": "add",
+   "ms": "tambah"
+  },
+  {
+   "gloss": "ADMIT / PLEAD / CONFESS",
+   "en": "admit",
+   "ms": "mengaku"
+  },
+  {
+   "gloss": "ADVERTISEMENT",
+   "en": "advertisement",
+   "ms": "iklan"
+  },
+  {
+   "gloss": "ADVICE",
+   "en": "advice",
+   "ms": "nasihat"
+  },
+  {
+   "gloss": "AEROPLANE / AIRPLANE / FLIGHT",
+   "en": "aeroplane",
+   "ms": "kapal terbang"
+  },
+  {
+   "gloss": "AFFRONT",
+   "en": "insult",
+   "ms": "hina"
+  },
+  {
+   "gloss": "AFRAID / SCARED / FEAR",
+   "en": "afraid",
+   "ms": "takut"
+  },
+  {
+   "gloss": "AGE",
+   "en": "age",
+   "ms": "umur"
+  },
+  {
+   "gloss": "AGENDA",
+   "en": "agenda",
+   "ms": "agenda"
+  },
+  {
+   "gloss": "AGREE",
+   "en": "agree",
+   "ms": "setuju"
+  },
+  {
+   "gloss": "AIR",
+   "en": "air",
+   "ms": "udara"
+  },
+  {
+   "gloss": "ALBUM",
+   "en": "album",
+   "ms": "album"
+  },
+  {
+   "gloss": "ALIVE",
+   "en": "alive",
+   "ms": "hidup"
+  },
+  {
+   "gloss": "ALLOWANCE",
+   "en": "allowance",
+   "ms": "elaun"
+  },
+  {
+   "gloss": "ALONE",
+   "en": "alone",
+   "ms": "sendirian"
+  },
+  {
+   "gloss": "ALTER",
+   "en": "alter",
+   "ms": "ubah"
+  },
+  {
+   "gloss": "ANCIENT",
+   "en": "ancient",
+   "ms": "purba"
+  },
+  {
+   "gloss": "ANGRY",
+   "en": "angry",
+   "ms": "marah"
+  },
+  {
+   "gloss": "ANGRY(I)",
+   "en": "angry",
+   "ms": "marah"
+  },
+  {
+   "gloss": "ANGRY(II)",
+   "en": "angry",
+   "ms": "marah"
+  },
+  {
+   "gloss": "ANIMAL",
+   "en": "animal",
+   "ms": "haiwan"
+  },
+  {
+   "gloss": "ANNIVERSARY",
+   "en": "anniversary",
+   "ms": "ulang tahun"
+  },
+  {
+   "gloss": "ANNOUNCE / ANNOUCEMENT",
+   "en": "announce",
+   "ms": "mengumumkan"
+  },
+  {
+   "gloss": "ANNOYED / RESENTFUL",
+   "en": "annoyed",
+   "ms": "geram"
+  },
+  {
+   "gloss": "ANSWER / REPLY",
+   "en": "answer",
+   "ms": "jawab"
+  },
+  {
+   "gloss": "ANT",
+   "en": "ant",
+   "ms": "semut"
+  },
+  {
+   "gloss": "ANXIETY",
+   "en": "anxiety",
+   "ms": "kebimbangan"
+  },
+  {
+   "gloss": "ANY",
+   "en": "any",
+   "ms": "mana-mana"
+  },
+  {
+   "gloss": "APOLOGIZE",
+   "en": "apologize",
+   "ms": "minta maaf"
+  },
+  {
+   "gloss": "APPEAL",
+   "en": "appeal",
+   "ms": "rayuan"
+  },
+  {
+   "gloss": "APPLY",
+   "en": "apply",
+   "ms": "memohon"
+  },
+  {
+   "gloss": "APPOINT",
+   "en": "appoint",
+   "ms": "melantik"
+  },
+  {
+   "gloss": "APPOINTMENT",
+   "en": "appointment",
+   "ms": "temu janji"
+  },
+  {
+   "gloss": "APPROVE",
+   "en": "approve",
+   "ms": "meluluskan"
+  },
+  {
+   "gloss": "ARCHITECT",
+   "en": "architect",
+   "ms": "arkitek"
+  },
+  {
+   "gloss": "ARGUE",
+   "en": "argue",
+   "ms": "bertengkar"
+  },
+  {
+   "gloss": "ARRANGE",
+   "en": "arrange",
+   "ms": "susun"
+  },
+  {
+   "gloss": "ARREST",
+   "en": "arrest",
+   "ms": "tangkap"
+  },
+  {
+   "gloss": "ARRIVE",
+   "en": "arrive",
+   "ms": "sampai"
+  },
+  {
+   "gloss": "ARROGANT",
+   "en": "arrogant",
+   "ms": "sombong"
+  },
+  {
+   "gloss": "ASCEND",
+   "en": "go up",
+   "ms": "naik"
+  },
+  {
+   "gloss": "ASH",
+   "en": "ash",
+   "ms": "abu"
+  },
+  {
+   "gloss": "ASK FOR",
+   "en": "ask for",
+   "ms": "minta"
+  },
+  {
+   "gloss": "ASSEMBLY",
+   "en": "assembly",
+   "ms": "perhimpunan"
+  },
+  {
+   "gloss": "ASSISTANT",
+   "en": "assistant",
+   "ms": "pembantu"
+  },
+  {
+   "gloss": "ASSOCIATION",
+   "en": "association",
+   "ms": "persatuan"
+  },
+  {
+   "gloss": "ASSUME",
+   "en": "assume",
+   "ms": "anggap"
+  },
+  {
+   "gloss": "ASTHMA",
+   "en": "asthma",
+   "ms": "asma"
+  },
+  {
+   "gloss": "ATHLETIC",
+   "en": "athletics",
+   "ms": "olahraga"
+  },
+  {
+   "gloss": "ATTACH",
+   "en": "attach",
+   "ms": "lampirkan"
+  },
+  {
+   "gloss": "ATTENTION",
+   "en": "attention",
+   "ms": "perhatian"
+  },
+  {
+   "gloss": "ATTITUDE",
+   "en": "attitude",
+   "ms": "sikap"
+  },
+  {
+   "gloss": "AUDIENCE",
+   "en": "audience",
+   "ms": "penonton"
+  },
+  {
+   "gloss": "AWAKE",
+   "en": "awake",
+   "ms": "berjaga"
+  },
+  {
+   "gloss": "BABBLE",
+   "en": "babble",
+   "ms": "membebel"
+  },
+  {
+   "gloss": "BAD",
+   "en": "bad",
+   "ms": "buruk"
+  },
+  {
+   "gloss": "BAD HEARTED",
+   "en": "spiteful",
+   "ms": "busuk hati"
+  },
+  {
+   "gloss": "BADMINTON",
+   "en": "badminton",
+   "ms": "badminton"
+  },
+  {
+   "gloss": "BAG",
+   "en": "bag",
+   "ms": "beg"
+  },
+  {
+   "gloss": "BAJU MELAYU",
+   "en": "Baju Melayu",
+   "ms": "baju Melayu"
+  },
+  {
+   "gloss": "BALL",
+   "en": "ball",
+   "ms": "bola"
+  },
+  {
+   "gloss": "BANK",
+   "en": "bank",
+   "ms": "bank"
+  },
+  {
+   "gloss": "BANNER",
+   "en": "banner",
+   "ms": "sepanduk"
+  },
+  {
+   "gloss": "BASIC",
+   "en": "basic",
+   "ms": "asas"
+  },
+  {
+   "gloss": "BASKET(I)",
+   "en": "basket",
+   "ms": "bakul"
+  },
+  {
+   "gloss": "BASKETBALL",
+   "en": "basketball",
+   "ms": "bola keranjang"
+  },
+  {
+   "gloss": "BATH / TO BATH",
+   "en": "bath",
+   "ms": "mandi"
+  },
+  {
+   "gloss": "BATIK",
+   "en": "batik",
+   "ms": "batik"
+  },
+  {
+   "gloss": "BATTERY",
+   "en": "battery",
+   "ms": "bateri"
+  },
+  {
+   "gloss": "BEACH",
+   "en": "beach",
+   "ms": "pantai"
+  },
+  {
+   "gloss": "BEAR",
+   "en": "bear",
+   "ms": "beruang"
+  },
+  {
+   "gloss": "BEAT / HIT",
+   "en": "hit",
+   "ms": "pukul"
+  },
+  {
+   "gloss": "BEAUTIFUL",
+   "en": "beautiful",
+   "ms": "cantik"
+  },
+  {
+   "gloss": "BECOME",
+   "en": "become",
+   "ms": "menjadi"
+  },
+  {
+   "gloss": "BED",
+   "en": "bed",
+   "ms": "katil"
+  },
+  {
+   "gloss": "BEHAVE",
+   "en": "behave",
+   "ms": "berkelakuan baik"
+  },
+  {
+   "gloss": "BELIEVE",
+   "en": "believe",
+   "ms": "percaya"
+  },
+  {
+   "gloss": "BELOW",
+   "en": "below",
+   "ms": "di bawah"
+  },
+  {
+   "gloss": "BELT",
+   "en": "belt",
+   "ms": "tali pinggang"
+  },
+  {
+   "gloss": "BETRAY",
+   "en": "betray",
+   "ms": "khianat"
+  },
+  {
+   "gloss": "BICYCLE",
+   "en": "bicycle",
+   "ms": "basikal"
+  },
+  {
+   "gloss": "BIG",
+   "en": "big",
+   "ms": "besar"
+  },
+  {
+   "gloss": "BIG MOUTHED",
+   "en": "big-mouthed",
+   "ms": "mulut tempayan"
+  },
+  {
+   "gloss": "BIRD",
+   "en": "bird",
+   "ms": "burung"
+  },
+  {
+   "gloss": "BIRTHDAY(I)",
+   "en": "birthday",
+   "ms": "hari jadi"
+  },
+  {
+   "gloss": "BIRTHDAY(II)",
+   "en": "birthday",
+   "ms": "hari jadi"
+  },
+  {
+   "gloss": "BLACK",
+   "en": "black",
+   "ms": "hitam"
+  },
+  {
+   "gloss": "BLAME",
+   "en": "blame",
+   "ms": "salahkan"
+  },
+  {
+   "gloss": "BLAND",
+   "en": "bland",
+   "ms": "tawar"
+  },
+  {
+   "gloss": "BLANKET",
+   "en": "blanket",
+   "ms": "selimut"
+  },
+  {
+   "gloss": "BLIND",
+   "en": "blind",
+   "ms": "buta"
+  },
+  {
+   "gloss": "BLINDLY",
+   "en": "blindly",
+   "ms": "membuta tuli"
+  },
+  {
+   "gloss": "BLOOD",
+   "en": "blood",
+   "ms": "darah"
+  },
+  {
+   "gloss": "BLUE",
+   "en": "blue",
+   "ms": "biru"
+  },
+  {
+   "gloss": "BLUR",
+   "en": "blurry",
+   "ms": "kabur"
+  },
+  {
+   "gloss": "BOAT",
+   "en": "boat",
+   "ms": "bot"
+  },
+  {
+   "gloss": "BODYBUILDING",
+   "en": "bodybuilding",
+   "ms": "bina badan"
+  },
+  {
+   "gloss": "BOLD",
+   "en": "bold",
+   "ms": "berani"
+  },
+  {
+   "gloss": "BONUS",
+   "en": "bonus",
+   "ms": "bonus"
+  },
+  {
+   "gloss": "BOOK",
+   "en": "book",
+   "ms": "buku"
+  },
+  {
+   "gloss": "BORED",
+   "en": "bored",
+   "ms": "bosan"
+  },
+  {
+   "gloss": "BORN / GIVE BIRTH",
+   "en": "born",
+   "ms": "lahir"
+  },
+  {
+   "gloss": "BORROW",
+   "en": "borrow",
+   "ms": "pinjam"
+  },
+  {
+   "gloss": "BOSS",
+   "en": "boss",
+   "ms": "bos"
+  },
+  {
+   "gloss": "BOTTLE",
+   "en": "bottle",
+   "ms": "botol"
+  },
+  {
+   "gloss": "BOWL",
+   "en": "bowl",
+   "ms": "mangkuk"
+  },
+  {
+   "gloss": "BOWLING",
+   "en": "bowling",
+   "ms": "boling"
+  },
+  {
+   "gloss": "BOX",
+   "en": "box",
+   "ms": "kotak"
+  },
+  {
+   "gloss": "BRA(1)",
+   "en": "bra",
+   "ms": "coli"
+  },
+  {
+   "gloss": "BRA(II)",
+   "en": "bra",
+   "ms": "coli"
+  },
+  {
+   "gloss": "BRAVE",
+   "en": "brave",
+   "ms": "berani"
+  },
+  {
+   "gloss": "BREAK",
+   "en": "break",
+   "ms": "patah"
+  },
+  {
+   "gloss": "BREAK RECORD",
+   "en": "break a record",
+   "ms": "pecah rekod"
+  },
+  {
+   "gloss": "BREAK UP / FAILING OUT OF LOVE",
+   "en": "break up",
+   "ms": "putus cinta"
+  },
+  {
+   "gloss": "BREAK UP / FALLING OUT OF LOVE",
+   "en": "break up",
+   "ms": "putus cinta"
+  },
+  {
+   "gloss": "BREATHE",
+   "en": "breathe",
+   "ms": "bernafas"
+  },
+  {
+   "gloss": "BRIDGE",
+   "en": "bridge",
+   "ms": "jambatan"
+  },
+  {
+   "gloss": "BRIEFS / UNDERWEAR",
+   "en": "underwear",
+   "ms": "seluar dalam"
+  },
+  {
+   "gloss": "BRIGHT",
+   "en": "bright",
+   "ms": "terang"
+  },
+  {
+   "gloss": "BRING",
+   "en": "bring",
+   "ms": "bawa"
+  },
+  {
+   "gloss": "BROOM",
+   "en": "broom",
+   "ms": "penyapu"
+  },
+  {
+   "gloss": "BROWN",
+   "en": "brown",
+   "ms": "coklat"
+  },
+  {
+   "gloss": "BUDGET",
+   "en": "budget",
+   "ms": "bajet"
+  },
+  {
+   "gloss": "BUILD",
+   "en": "build",
+   "ms": "bina"
+  },
+  {
+   "gloss": "BURN",
+   "en": "burn",
+   "ms": "bakar"
+  },
+  {
+   "gloss": "BUS",
+   "en": "bus",
+   "ms": "bas"
+  },
+  {
+   "gloss": "BUSINESS",
+   "en": "business",
+   "ms": "perniagaan"
+  },
+  {
+   "gloss": "BUSY",
+   "en": "busy",
+   "ms": "sibuk"
+  },
+  {
+   "gloss": "BYE",
+   "en": "bye",
+   "ms": "selamat tinggal"
+  },
+  {
+   "gloss": "CALCULATE",
+   "en": "calculate",
+   "ms": "kira"
+  },
+  {
+   "gloss": "CALL / COME HERE",
+   "en": "come here",
+   "ms": "mari sini"
+  },
+  {
+   "gloss": "CALM",
+   "en": "calm",
+   "ms": "tenang"
+  },
+  {
+   "gloss": "CAMERA",
+   "en": "camera",
+   "ms": "kamera"
+  },
+  {
+   "gloss": "CANCEL",
+   "en": "cancel",
+   "ms": "batal"
+  },
+  {
+   "gloss": "CANCER",
+   "en": "cancer",
+   "ms": "kanser"
+  },
+  {
+   "gloss": "CAP",
+   "en": "cap",
+   "ms": "topi"
+  },
+  {
+   "gloss": "CAPABLE",
+   "en": "capable",
+   "ms": "mampu"
+  },
+  {
+   "gloss": "CAR",
+   "en": "car",
+   "ms": "kereta"
+  },
+  {
+   "gloss": "CARE",
+   "en": "care",
+   "ms": "jaga"
+  },
+  {
+   "gloss": "CAREFUL(I)",
+   "en": "careful",
+   "ms": "hati-hati"
+  },
+  {
+   "gloss": "CARRY",
+   "en": "carry",
+   "ms": "bawa"
+  },
+  {
+   "gloss": "CARRY(ON THE SHOULDER)",
+   "en": "carry on the shoulder",
+   "ms": "pikul"
+  },
+  {
+   "gloss": "CARTOON",
+   "en": "cartoon",
+   "ms": "kartun"
+  },
+  {
+   "gloss": "CASH",
+   "en": "cash",
+   "ms": "wang tunai"
+  },
+  {
+   "gloss": "CASHIER",
+   "en": "cashier",
+   "ms": "juruwang"
+  },
+  {
+   "gloss": "CAT",
+   "en": "cat",
+   "ms": "kucing"
+  },
+  {
+   "gloss": "CATCH",
+   "en": "catch",
+   "ms": "tangkap"
+  },
+  {
+   "gloss": "CEILING FAN",
+   "en": "ceiling fan",
+   "ms": "kipas siling"
+  },
+  {
+   "gloss": "CENT",
+   "en": "cent",
+   "ms": "sen"
+  },
+  {
+   "gloss": "CERTIFICATE",
+   "en": "certificate",
+   "ms": "sijil"
+  },
+  {
+   "gloss": "CHAIR",
+   "en": "chair",
+   "ms": "kerusi"
+  },
+  {
+   "gloss": "CHALLENGE",
+   "en": "challenge",
+   "ms": "cabaran"
+  },
+  {
+   "gloss": "CHAMPION / ACE",
+   "en": "champion",
+   "ms": "juara"
+  },
+  {
+   "gloss": "CHANGE",
+   "en": "change",
+   "ms": "tukar"
+  },
+  {
+   "gloss": "CHASE",
+   "en": "chase",
+   "ms": "kejar"
+  },
+  {
+   "gloss": "CHAT",
+   "en": "chat",
+   "ms": "bersembang"
+  },
+  {
+   "gloss": "CHAT(I)",
+   "en": "chat",
+   "ms": "bersembang"
+  },
+  {
+   "gloss": "CHAT(II)",
+   "en": "chat",
+   "ms": "bersembang"
+  },
+  {
+   "gloss": "CHEAP",
+   "en": "cheap",
+   "ms": "murah"
+  },
+  {
+   "gloss": "CHEAT / DECEPTION",
+   "en": "cheat",
+   "ms": "tipu"
+  },
+  {
+   "gloss": "CHEAT / SCAM",
+   "en": "scam",
+   "ms": "penipuan"
+  },
+  {
+   "gloss": "CHECK",
+   "en": "check",
+   "ms": "semak"
+  },
+  {
+   "gloss": "CHEF",
+   "en": "chef",
+   "ms": "cef"
+  },
+  {
+   "gloss": "CHICKEN",
+   "en": "chicken",
+   "ms": "ayam"
+  },
+  {
+   "gloss": "CHILD(I)",
+   "en": "child",
+   "ms": "kanak-kanak"
+  },
+  {
+   "gloss": "CHILD(II)",
+   "en": "child",
+   "ms": "kanak-kanak"
+  },
+  {
+   "gloss": "CHILE(I)",
+   "en": "Chile",
+   "ms": "Chile"
+  },
+  {
+   "gloss": "CHOP",
+   "en": "chop",
+   "ms": "cincang"
+  },
+  {
+   "gloss": "CHOPSTICK",
+   "en": "chopsticks",
+   "ms": "penyepit"
+  },
+  {
+   "gloss": "CLEAN",
+   "en": "clean",
+   "ms": "bersih"
+  },
+  {
+   "gloss": "CLOSE",
+   "en": "close",
+   "ms": "tutup"
+  },
+  {
+   "gloss": "CLOTHES",
+   "en": "clothes",
+   "ms": "pakaian"
+  },
+  {
+   "gloss": "CLOUD",
+   "en": "cloud",
+   "ms": "awan"
+  },
+  {
+   "gloss": "COCHLEAR IMPLANT",
+   "en": "cochlear implant",
+   "ms": "implan koklea"
+  },
+  {
+   "gloss": "COIN",
+   "en": "coin",
+   "ms": "syiling"
+  },
+  {
+   "gloss": "COLD",
+   "en": "cold",
+   "ms": "sejuk"
+  },
+  {
+   "gloss": "COLLAPSE",
+   "en": "collapse",
+   "ms": "runtuh"
+  },
+  {
+   "gloss": "COLOUR",
+   "en": "colour",
+   "ms": "warna"
+  },
+  {
+   "gloss": "COME / LET'GO",
+   "en": "come",
+   "ms": "mari"
+  },
+  {
+   "gloss": "COME(I)",
+   "en": "come",
+   "ms": "datang"
+  },
+  {
+   "gloss": "COME(II)",
+   "en": "come",
+   "ms": "datang"
+  },
+  {
+   "gloss": "COMEDY",
+   "en": "comedy",
+   "ms": "komedi"
+  },
+  {
+   "gloss": "COMFORTABLE",
+   "en": "comfortable",
+   "ms": "selesa"
+  },
+  {
+   "gloss": "COMIC",
+   "en": "comic",
+   "ms": "komik"
+  },
+  {
+   "gloss": "COMMAND",
+   "en": "command",
+   "ms": "perintah"
+  },
+  {
+   "gloss": "COMMAND(I)",
+   "en": "command",
+   "ms": "perintah"
+  },
+  {
+   "gloss": "COMMISSION",
+   "en": "commission",
+   "ms": "komisen"
+  },
+  {
+   "gloss": "COMMON",
+   "en": "common",
+   "ms": "biasa"
+  },
+  {
+   "gloss": "COMMUNICATION",
+   "en": "communication",
+   "ms": "komunikasi"
+  },
+  {
+   "gloss": "COMMUTE",
+   "en": "commute",
+   "ms": "berulang-alik"
+  },
+  {
+   "gloss": "COMPARE",
+   "en": "compare",
+   "ms": "banding"
+  },
+  {
+   "gloss": "COMPASS",
+   "en": "compass",
+   "ms": "kompas"
+  },
+  {
+   "gloss": "COMPETE",
+   "en": "compete",
+   "ms": "bertanding"
+  },
+  {
+   "gloss": "COMPLETE",
+   "en": "complete",
+   "ms": "lengkap"
+  },
+  {
+   "gloss": "COMPLEX",
+   "en": "complex",
+   "ms": "kompleks"
+  },
+  {
+   "gloss": "COMPOSITION",
+   "en": "composition",
+   "ms": "karangan"
+  },
+  {
+   "gloss": "COMPROMISE",
+   "en": "compromise",
+   "ms": "bertolak ansur"
+  },
+  {
+   "gloss": "CONCEPT",
+   "en": "concept",
+   "ms": "konsep"
+  },
+  {
+   "gloss": "CONCLUDE",
+   "en": "conclude",
+   "ms": "simpulkan"
+  },
+  {
+   "gloss": "CONFIRM",
+   "en": "confirm",
+   "ms": "sahkan"
+  },
+  {
+   "gloss": "CONFUSE(I)",
+   "en": "confused",
+   "ms": "keliru"
+  },
+  {
+   "gloss": "CONFUSE(II)",
+   "en": "confused",
+   "ms": "keliru"
+  },
+  {
+   "gloss": "CONSISTENT",
+   "en": "consistent",
+   "ms": "konsisten"
+  },
+  {
+   "gloss": "CONTINUE(I)",
+   "en": "continue",
+   "ms": "sambung"
+  },
+  {
+   "gloss": "CONTINUE(II)",
+   "en": "continue",
+   "ms": "sambung"
+  },
+  {
+   "gloss": "CONTRACT",
+   "en": "contract",
+   "ms": "kontrak"
+  },
+  {
+   "gloss": "COOK",
+   "en": "cook",
+   "ms": "masak"
+  },
+  {
+   "gloss": "CORNER",
+   "en": "corner",
+   "ms": "sudut"
+  },
+  {
+   "gloss": "COUGH",
+   "en": "cough",
+   "ms": "batuk"
+  },
+  {
+   "gloss": "COURSES",
+   "en": "course",
+   "ms": "kursus"
+  },
+  {
+   "gloss": "COURT",
+   "en": "court",
+   "ms": "mahkamah"
+  },
+  {
+   "gloss": "COW",
+   "en": "cow",
+   "ms": "lembu"
+  },
+  {
+   "gloss": "CRAB",
+   "en": "crab",
+   "ms": "ketam"
+  },
+  {
+   "gloss": "CRAZY",
+   "en": "crazy",
+   "ms": "gila"
+  },
+  {
+   "gloss": "CREATE",
+   "en": "create",
+   "ms": "cipta"
+  },
+  {
+   "gloss": "CREATIVE",
+   "en": "creative",
+   "ms": "kreatif"
+  },
+  {
+   "gloss": "CREDIT CARD",
+   "en": "credit card",
+   "ms": "kad kredit"
+  },
+  {
+   "gloss": "CROCODILE",
+   "en": "crocodile",
+   "ms": "buaya"
+  },
+  {
+   "gloss": "CRUEL",
+   "en": "cruel",
+   "ms": "kejam"
+  },
+  {
+   "gloss": "CUP",
+   "en": "cup",
+   "ms": "cawan"
+  },
+  {
+   "gloss": "CUPBOARD",
+   "en": "cupboard",
+   "ms": "almari"
+  },
+  {
+   "gloss": "CUT",
+   "en": "cut",
+   "ms": "potong"
+  },
+  {
+   "gloss": "CUTE",
+   "en": "cute",
+   "ms": "comel"
+  },
+  {
+   "gloss": "DAMAGE",
+   "en": "damage",
+   "ms": "kerosakan"
+  },
+  {
+   "gloss": "DAMAGED",
+   "en": "damaged",
+   "ms": "rosak"
+  },
+  {
+   "gloss": "DANCE",
+   "en": "dance",
+   "ms": "menari"
+  },
+  {
+   "gloss": "DANGEROUS",
+   "en": "dangerous",
+   "ms": "bahaya"
+  },
+  {
+   "gloss": "DARK",
+   "en": "dark",
+   "ms": "gelap"
+  },
+  {
+   "gloss": "DATA",
+   "en": "data",
+   "ms": "data"
+  },
+  {
+   "gloss": "DEAF",
+   "en": "deaf",
+   "ms": "pekak"
+  },
+  {
+   "gloss": "DEBT",
+   "en": "debt",
+   "ms": "hutang"
+  },
+  {
+   "gloss": "DECISION",
+   "en": "decision",
+   "ms": "keputusan"
+  },
+  {
+   "gloss": "DEEP",
+   "en": "deep",
+   "ms": "dalam"
+  },
+  {
+   "gloss": "DEFECATE",
+   "en": "defecate",
+   "ms": "buang air besar"
+  },
+  {
+   "gloss": "DEFINITION",
+   "en": "definition",
+   "ms": "definisi"
+  },
+  {
+   "gloss": "DEGENERATE",
+   "en": "degenerate",
+   "ms": "merosot"
+  },
+  {
+   "gloss": "DEGREE",
+   "en": "degree",
+   "ms": "ijazah"
+  },
+  {
+   "gloss": "DELICIOUS / SAVOURY",
+   "en": "delicious",
+   "ms": "sedap"
+  },
+  {
+   "gloss": "DENY",
+   "en": "deny",
+   "ms": "nafi"
+  },
+  {
+   "gloss": "DENY(I)",
+   "en": "deny",
+   "ms": "nafi"
+  },
+  {
+   "gloss": "DENY(II)",
+   "en": "deny",
+   "ms": "nafi"
+  },
+  {
+   "gloss": "DENY(III)",
+   "en": "deny",
+   "ms": "nafi"
+  },
+  {
+   "gloss": "DEPOSIT",
+   "en": "deposit",
+   "ms": "deposit"
+  },
+  {
+   "gloss": "DESCEND",
+   "en": "go down",
+   "ms": "turun"
+  },
+  {
+   "gloss": "DESK / TABLE",
+   "en": "table",
+   "ms": "meja"
+  },
+  {
+   "gloss": "DESTROY",
+   "en": "destroy",
+   "ms": "musnahkan"
+  },
+  {
+   "gloss": "DETAILED",
+   "en": "detailed",
+   "ms": "terperinci"
+  },
+  {
+   "gloss": "DEVELOPED",
+   "en": "developed",
+   "ms": "maju"
+  },
+  {
+   "gloss": "DIARRHOEA",
+   "en": "diarrhoea",
+   "ms": "cirit-birit"
+  },
+  {
+   "gloss": "DICTIONARY",
+   "en": "dictionary",
+   "ms": "kamus"
+  },
+  {
+   "gloss": "DIE",
+   "en": "die",
+   "ms": "mati"
+  },
+  {
+   "gloss": "DIE(I)",
+   "en": "die",
+   "ms": "mati"
+  },
+  {
+   "gloss": "DIE(II)",
+   "en": "die",
+   "ms": "mati"
+  },
+  {
+   "gloss": "DIFFERENCE",
+   "en": "difference",
+   "ms": "perbezaan"
+  },
+  {
+   "gloss": "DIFFERENT",
+   "en": "different",
+   "ms": "berbeza"
+  },
+  {
+   "gloss": "DIFFICULT",
+   "en": "difficult",
+   "ms": "susah"
+  },
+  {
+   "gloss": "DIGITAL",
+   "en": "digital",
+   "ms": "digital"
+  },
+  {
+   "gloss": "DILEMMA",
+   "en": "dilemma",
+   "ms": "dilema"
+  },
+  {
+   "gloss": "DIPLOMA",
+   "en": "diploma",
+   "ms": "diploma"
+  },
+  {
+   "gloss": "DIRTY",
+   "en": "dirty",
+   "ms": "kotor"
+  },
+  {
+   "gloss": "DISABLED",
+   "en": "disabled",
+   "ms": "kurang upaya"
+  },
+  {
+   "gloss": "DISAGREE",
+   "en": "disagree",
+   "ms": "tidak setuju"
+  },
+  {
+   "gloss": "DISCONNECT(I)",
+   "en": "disconnect",
+   "ms": "putus"
+  },
+  {
+   "gloss": "DISCONNECT(II)",
+   "en": "disconnect",
+   "ms": "putus"
+  },
+  {
+   "gloss": "DISCOUNT",
+   "en": "discount",
+   "ms": "diskaun"
+  },
+  {
+   "gloss": "DISCRIMINATION",
+   "en": "discrimination",
+   "ms": "diskriminasi"
+  },
+  {
+   "gloss": "DISCUSS",
+   "en": "discuss",
+   "ms": "bincang"
+  },
+  {
+   "gloss": "DISLIKE",
+   "en": "dislike",
+   "ms": "tidak suka"
+  },
+  {
+   "gloss": "DISSOLVE",
+   "en": "dissolve",
+   "ms": "larut"
+  },
+  {
+   "gloss": "DISTURB / ANNOY",
+   "en": "disturb",
+   "ms": "ganggu"
+  },
+  {
+   "gloss": "DIVIDE(MATHEMATIC)",
+   "en": "divide",
+   "ms": "bahagi"
+  },
+  {
+   "gloss": "DO",
+   "en": "do",
+   "ms": "buat"
+  },
+  {
+   "gloss": "DOCTOR",
+   "en": "doctor",
+   "ms": "doktor"
+  },
+  {
+   "gloss": "DOG",
+   "en": "dog",
+   "ms": "anjing"
+  },
+  {
+   "gloss": "DON'T ADMIT",
+   "en": "don't admit",
+   "ms": "tidak mengaku"
+  },
+  {
+   "gloss": "DON'T CARE",
+   "en": "don't care",
+   "ms": "tidak peduli"
+  },
+  {
+   "gloss": "DON'T KNOW",
+   "en": "don't know",
+   "ms": "tidak tahu"
+  },
+  {
+   "gloss": "DON'T KNOW(I)",
+   "en": "don't know",
+   "ms": "tidak tahu"
+  },
+  {
+   "gloss": "DON'T UNDERSTAND",
+   "en": "don't understand",
+   "ms": "tidak faham"
+  },
+  {
+   "gloss": "DONATION",
+   "en": "donation",
+   "ms": "derma"
+  },
+  {
+   "gloss": "DOOR",
+   "en": "door",
+   "ms": "pintu"
+  },
+  {
+   "gloss": "DOUBLES",
+   "en": "doubles",
+   "ms": "beregu"
+  },
+  {
+   "gloss": "DOUBT",
+   "en": "doubt",
+   "ms": "ragu-ragu"
+  },
+  {
+   "gloss": "DRAFT",
+   "en": "draft",
+   "ms": "draf"
+  },
+  {
+   "gloss": "DRAMA(TELEVISION)",
+   "en": "drama",
+   "ms": "drama"
+  },
+  {
+   "gloss": "DRAW",
+   "en": "draw",
+   "ms": "lukis"
+  },
+  {
+   "gloss": "DRAW / TIE",
+   "en": "draw / tie",
+   "ms": "seri"
+  },
+  {
+   "gloss": "DREAM",
+   "en": "dream",
+   "ms": "mimpi"
+  },
+  {
+   "gloss": "DREAMY",
+   "en": "dreamy",
+   "ms": "berangan"
+  },
+  {
+   "gloss": "DRINK",
+   "en": "drink",
+   "ms": "minum"
+  },
+  {
+   "gloss": "DRIVE",
+   "en": "drive",
+   "ms": "memandu"
+  },
+  {
+   "gloss": "DROOLED",
+   "en": "drool",
+   "ms": "meleleh air liur"
+  },
+  {
+   "gloss": "DROWN",
+   "en": "drown",
+   "ms": "lemas"
+  },
+  {
+   "gloss": "DRUG",
+   "en": "drug",
+   "ms": "dadah"
+  },
+  {
+   "gloss": "DRUNK",
+   "en": "drunk",
+   "ms": "mabuk"
+  },
+  {
+   "gloss": "DRY",
+   "en": "dry",
+   "ms": "kering"
+  },
+  {
+   "gloss": "DUCK",
+   "en": "duck",
+   "ms": "itik"
+  },
+  {
+   "gloss": "DUST",
+   "en": "dust",
+   "ms": "habuk"
+  },
+  {
+   "gloss": "DWARFISH",
+   "en": "dwarf",
+   "ms": "kerdil"
+  },
+  {
+   "gloss": "EAGLE / HAWK",
+   "en": "eagle",
+   "ms": "helang"
+  },
+  {
+   "gloss": "EASY",
+   "en": "easy",
+   "ms": "senang"
+  },
+  {
+   "gloss": "EAT / FOOD",
+   "en": "eat",
+   "ms": "makan"
+  },
+  {
+   "gloss": "ECONOMY",
+   "en": "economy",
+   "ms": "ekonomi"
+  },
+  {
+   "gloss": "ECSTASY(PILL)",
+   "en": "ecstasy pill",
+   "ms": "pil ekstasi"
+  },
+  {
+   "gloss": "EDUCATION",
+   "en": "education",
+   "ms": "pendidikan"
+  },
+  {
+   "gloss": "EGO",
+   "en": "ego",
+   "ms": "ego"
+  },
+  {
+   "gloss": "EIGHT",
+   "en": "8",
+   "ms": "8"
+  },
+  {
+   "gloss": "EIGHTEEN",
+   "en": "18",
+   "ms": "18"
+  },
+  {
+   "gloss": "ELASTIC",
+   "en": "elastic",
+   "ms": "elastik"
+  },
+  {
+   "gloss": "ELECTRIC",
+   "en": "electric",
+   "ms": "elektrik"
+  },
+  {
+   "gloss": "ELECTRONIC",
+   "en": "electronic",
+   "ms": "elektronik"
+  },
+  {
+   "gloss": "ELEPHANT",
+   "en": "elephant",
+   "ms": "gajah"
+  },
+  {
+   "gloss": "ELEVEN",
+   "en": "11",
+   "ms": "11"
+  },
+  {
+   "gloss": "ELIGIBLE",
+   "en": "eligible",
+   "ms": "layak"
+  },
+  {
+   "gloss": "EMAIL",
+   "en": "email",
+   "ms": "e-mel"
+  },
+  {
+   "gloss": "EMOTION",
+   "en": "emotion",
+   "ms": "emosi"
+  },
+  {
+   "gloss": "EMPTY / NOTHING AT ALL",
+   "en": "empty",
+   "ms": "kosong"
+  },
+  {
+   "gloss": "ENDURE",
+   "en": "endure",
+   "ms": "bertahan"
+  },
+  {
+   "gloss": "ENGINE",
+   "en": "engine",
+   "ms": "enjin"
+  },
+  {
+   "gloss": "ENGINEER",
+   "en": "engineer",
+   "ms": "jurutera"
+  },
+  {
+   "gloss": "ENGLISH LANGUAGE",
+   "en": "English",
+   "ms": "bahasa Inggeris"
+  },
+  {
+   "gloss": "ENOUGH",
+   "en": "enough",
+   "ms": "cukup"
+  },
+  {
+   "gloss": "ENTER",
+   "en": "enter",
+   "ms": "masuk"
+  },
+  {
+   "gloss": "ENVELOPES",
+   "en": "envelope",
+   "ms": "sampul surat"
+  },
+  {
+   "gloss": "EQUAL",
+   "en": "equal",
+   "ms": "sama"
+  },
+  {
+   "gloss": "ESTIMATE",
+   "en": "estimate",
+   "ms": "anggaran"
+  },
+  {
+   "gloss": "EXAMINATION",
+   "en": "exam",
+   "ms": "peperiksaan"
+  },
+  {
+   "gloss": "EXCELLENT",
+   "en": "excellent",
+   "ms": "cemerlang"
+  },
+  {
+   "gloss": "EXCEPT",
+   "en": "except",
+   "ms": "kecuali"
+  },
+  {
+   "gloss": "EXCUSES",
+   "en": "excuses",
+   "ms": "alasan"
+  },
+  {
+   "gloss": "EXHIBITION",
+   "en": "exhibition",
+   "ms": "pameran"
+  },
+  {
+   "gloss": "EXPEL",
+   "en": "expel",
+   "ms": "usir"
+  },
+  {
+   "gloss": "EXPENSE",
+   "en": "expense",
+   "ms": "perbelanjaan"
+  },
+  {
+   "gloss": "EXPENSIVE",
+   "en": "expensive",
+   "ms": "mahal"
+  },
+  {
+   "gloss": "EXPERIENCE",
+   "en": "experience",
+   "ms": "pengalaman"
+  },
+  {
+   "gloss": "EXPERIMENT",
+   "en": "experiment",
+   "ms": "eksperimen"
+  },
+  {
+   "gloss": "EXPERT",
+   "en": "expert",
+   "ms": "pakar"
+  },
+  {
+   "gloss": "EXPLODE",
+   "en": "explode",
+   "ms": "meletup"
+  },
+  {
+   "gloss": "EXPORT",
+   "en": "export",
+   "ms": "eksport"
+  },
+  {
+   "gloss": "EXPRESS FEELING",
+   "en": "express feelings",
+   "ms": "luahkan perasaan"
+  },
+  {
+   "gloss": "EXPRESS POST",
+   "en": "express post",
+   "ms": "pos laju"
+  },
+  {
+   "gloss": "EXTINCT",
+   "en": "extinct",
+   "ms": "pupus"
+  },
+  {
+   "gloss": "FACE TO FACE",
+   "en": "face to face",
+   "ms": "bersemuka"
+  },
+  {
+   "gloss": "FACTORY",
+   "en": "factory",
+   "ms": "kilang"
+  },
+  {
+   "gloss": "FAIL",
+   "en": "fail",
+   "ms": "gagal"
+  },
+  {
+   "gloss": "FAIR",
+   "en": "fair",
+   "ms": "adil"
+  },
+  {
+   "gloss": "FAR",
+   "en": "far",
+   "ms": "jauh"
+  },
+  {
+   "gloss": "FART",
+   "en": "fart",
+   "ms": "kentut"
+  },
+  {
+   "gloss": "FASHION",
+   "en": "fashion",
+   "ms": "fesyen"
+  },
+  {
+   "gloss": "FAST",
+   "en": "fast",
+   "ms": "cepat"
+  },
+  {
+   "gloss": "FAT",
+   "en": "fat",
+   "ms": "gemuk"
+  },
+  {
+   "gloss": "FEE",
+   "en": "fee",
+   "ms": "yuran"
+  },
+  {
+   "gloss": "FEELING",
+   "en": "feeling",
+   "ms": "perasaan"
+  },
+  {
+   "gloss": "FELL / FALL DOWN",
+   "en": "fall down",
+   "ms": "jatuh"
+  },
+  {
+   "gloss": "FEVER",
+   "en": "fever",
+   "ms": "demam"
+  },
+  {
+   "gloss": "FIERCE",
+   "en": "fierce",
+   "ms": "garang"
+  },
+  {
+   "gloss": "FIFTEEN",
+   "en": "15",
+   "ms": "15"
+  },
+  {
+   "gloss": "FIGHT",
+   "en": "fight",
+   "ms": "bergaduh"
+  },
+  {
+   "gloss": "FILE",
+   "en": "file",
+   "ms": "fail"
+  },
+  {
+   "gloss": "FILM(MOTION CAPTURE)",
+   "en": "film",
+   "ms": "filem"
+  },
+  {
+   "gloss": "FINAL GAME",
+   "en": "final match",
+   "ms": "perlawanan akhir"
+  },
+  {
+   "gloss": "FINANCE",
+   "en": "finance",
+   "ms": "kewangan"
+  },
+  {
+   "gloss": "FIND",
+   "en": "find",
+   "ms": "jumpa"
+  },
+  {
+   "gloss": "FINGERSPELLING",
+   "en": "fingerspelling",
+   "ms": "ejaan jari"
+  },
+  {
+   "gloss": "FINISH",
+   "en": "finish",
+   "ms": "selesai"
+  },
+  {
+   "gloss": "FIRE",
+   "en": "fire",
+   "ms": "api"
+  },
+  {
+   "gloss": "FIREMAN",
+   "en": "firefighter",
+   "ms": "ahli bomba"
+  },
+  {
+   "gloss": "FISH",
+   "en": "fish",
+   "ms": "ikan"
+  },
+  {
+   "gloss": "FISHING",
+   "en": "fishing",
+   "ms": "memancing"
+  },
+  {
+   "gloss": "FIVE",
+   "en": "5",
+   "ms": "5"
+  },
+  {
+   "gloss": "FLAG",
+   "en": "flag",
+   "ms": "bendera"
+  },
+  {
+   "gloss": "FLAUNT",
+   "en": "show off",
+   "ms": "menunjuk-nunjuk"
+  },
+  {
+   "gloss": "FLOAT",
+   "en": "float",
+   "ms": "terapung"
+  },
+  {
+   "gloss": "FLOOD",
+   "en": "flood",
+   "ms": "banjir"
+  },
+  {
+   "gloss": "FLOWER",
+   "en": "flower",
+   "ms": "bunga"
+  },
+  {
+   "gloss": "FLY",
+   "en": "fly",
+   "ms": "terbang"
+  },
+  {
+   "gloss": "FLY(I)",
+   "en": "fly",
+   "ms": "terbang"
+  },
+  {
+   "gloss": "FLY(II)",
+   "en": "fly",
+   "ms": "terbang"
+  },
+  {
+   "gloss": "FOLD",
+   "en": "fold",
+   "ms": "lipat"
+  },
+  {
+   "gloss": "FOLLOW",
+   "en": "follow",
+   "ms": "ikut"
+  },
+  {
+   "gloss": "FOOL",
+   "en": "fool",
+   "ms": "bodoh"
+  },
+  {
+   "gloss": "FOOTBALL",
+   "en": "football",
+   "ms": "bola sepak"
+  },
+  {
+   "gloss": "FORBIDDEN",
+   "en": "forbidden",
+   "ms": "dilarang"
+  },
+  {
+   "gloss": "FOREST / JUNGLE",
+   "en": "forest",
+   "ms": "hutan"
+  },
+  {
+   "gloss": "FORGET",
+   "en": "forget",
+   "ms": "lupa"
+  },
+  {
+   "gloss": "FORK",
+   "en": "fork",
+   "ms": "garpu"
+  },
+  {
+   "gloss": "FORM",
+   "en": "form",
+   "ms": "borang"
+  },
+  {
+   "gloss": "FOUR",
+   "en": "4",
+   "ms": "4"
+  },
+  {
+   "gloss": "FOURTEEN",
+   "en": "14",
+   "ms": "14"
+  },
+  {
+   "gloss": "FRAGRANT",
+   "en": "fragrant",
+   "ms": "wangi"
+  },
+  {
+   "gloss": "FREE",
+   "en": "free",
+   "ms": "percuma"
+  },
+  {
+   "gloss": "FREEDOM(INDEPENDENT)",
+   "en": "freedom",
+   "ms": "kebebasan"
+  },
+  {
+   "gloss": "FRESH(FEELING FRESH)",
+   "en": "fresh",
+   "ms": "segar"
+  },
+  {
+   "gloss": "FRESH(PLANT)",
+   "en": "fresh",
+   "ms": "segar"
+  },
+  {
+   "gloss": "FROG",
+   "en": "frog",
+   "ms": "katak"
+  },
+  {
+   "gloss": "FULL(I)",
+   "en": "full",
+   "ms": "penuh"
+  },
+  {
+   "gloss": "FULL(II)",
+   "en": "full",
+   "ms": "penuh"
+  },
+  {
+   "gloss": "FUND",
+   "en": "fund",
+   "ms": "dana"
+  },
+  {
+   "gloss": "FUNNY(I)",
+   "en": "funny",
+   "ms": "kelakar"
+  },
+  {
+   "gloss": "FUNNY(II)",
+   "en": "funny",
+   "ms": "kelakar"
+  },
+  {
+   "gloss": "FUSSY",
+   "en": "fussy",
+   "ms": "cerewet"
+  },
+  {
+   "gloss": "GAMBLE",
+   "en": "gamble",
+   "ms": "berjudi"
+  },
+  {
+   "gloss": "GAME",
+   "en": "game",
+   "ms": "permainan"
+  },
+  {
+   "gloss": "GAS",
+   "en": "gas",
+   "ms": "gas"
+  },
+  {
+   "gloss": "GET AN IDEA",
+   "en": "get an idea",
+   "ms": "dapat idea"
+  },
+  {
+   "gloss": "GIFT",
+   "en": "gift",
+   "ms": "hadiah"
+  },
+  {
+   "gloss": "GIRAFFE",
+   "en": "giraffe",
+   "ms": "zirafah"
+  },
+  {
+   "gloss": "GIVE",
+   "en": "give",
+   "ms": "beri"
+  },
+  {
+   "gloss": "GIVE IN TO",
+   "en": "give in",
+   "ms": "mengalah"
+  },
+  {
+   "gloss": "GIVE UP",
+   "en": "give up",
+   "ms": "putus asa"
+  },
+  {
+   "gloss": "GLASS(I)",
+   "en": "glass",
+   "ms": "gelas"
+  },
+  {
+   "gloss": "GLASS(II)",
+   "en": "glass",
+   "ms": "gelas"
+  },
+  {
+   "gloss": "GOAL / SCORE",
+   "en": "goal",
+   "ms": "gol"
+  },
+  {
+   "gloss": "GOAT",
+   "en": "goat",
+   "ms": "kambing"
+  },
+  {
+   "gloss": "GOLF",
+   "en": "golf",
+   "ms": "golf"
+  },
+  {
+   "gloss": "GOOD",
+   "en": "good",
+   "ms": "bagus"
+  },
+  {
+   "gloss": "GOSSIP",
+   "en": "gossip",
+   "ms": "bergosip"
+  },
+  {
+   "gloss": "GOVERNMENT",
+   "en": "government",
+   "ms": "kerajaan"
+  },
+  {
+   "gloss": "GRAMMAR",
+   "en": "grammar",
+   "ms": "tatabahasa"
+  },
+  {
+   "gloss": "GRANT",
+   "en": "grant",
+   "ms": "geran"
+  },
+  {
+   "gloss": "GRAPH",
+   "en": "graph",
+   "ms": "graf"
+  },
+  {
+   "gloss": "GRAPHIC",
+   "en": "graphic",
+   "ms": "grafik"
+  },
+  {
+   "gloss": "GRASS",
+   "en": "grass",
+   "ms": "rumput"
+  },
+  {
+   "gloss": "GREAT",
+   "en": "great",
+   "ms": "hebat"
+  },
+  {
+   "gloss": "GREEN",
+   "en": "green",
+   "ms": "hijau"
+  },
+  {
+   "gloss": "GREY",
+   "en": "grey",
+   "ms": "kelabu"
+  },
+  {
+   "gloss": "GROW",
+   "en": "grow",
+   "ms": "tumbuh"
+  },
+  {
+   "gloss": "GUESS",
+   "en": "guess",
+   "ms": "teka"
+  },
+  {
+   "gloss": "HABIT",
+   "en": "habit",
+   "ms": "tabiat"
+  },
+  {
+   "gloss": "HAIR CLIP",
+   "en": "hair clip",
+   "ms": "penyepit rambut"
+  },
+  {
+   "gloss": "HALF",
+   "en": "half",
+   "ms": "separuh"
+  },
+  {
+   "gloss": "HANDCUFF",
+   "en": "handcuffs",
+   "ms": "gari"
+  },
+  {
+   "gloss": "HANDPHONE(I)",
+   "en": "phone",
+   "ms": "telefon bimbit"
+  },
+  {
+   "gloss": "HANDPHONE(II)",
+   "en": "phone",
+   "ms": "telefon bimbit"
+  },
+  {
+   "gloss": "HANDSOME",
+   "en": "handsome",
+   "ms": "kacak"
+  },
+  {
+   "gloss": "HAPPEN",
+   "en": "happen",
+   "ms": "berlaku"
+  },
+  {
+   "gloss": "HAPPY",
+   "en": "happy",
+   "ms": "gembira"
+  },
+  {
+   "gloss": "HARD",
+   "en": "hard",
+   "ms": "keras"
+  },
+  {
+   "gloss": "HARD / DIFFICULT",
+   "en": "difficult",
+   "ms": "susah"
+  },
+  {
+   "gloss": "HARD HEADED",
+   "en": "hard-headed",
+   "ms": "keras kepala"
+  },
+  {
+   "gloss": "HARD OF HEARING",
+   "en": "hard of hearing",
+   "ms": "kurang pendengaran"
+  },
+  {
+   "gloss": "HARDWORKING",
+   "en": "hardworking",
+   "ms": "rajin"
+  },
+  {
+   "gloss": "HARVEST",
+   "en": "harvest",
+   "ms": "menuai"
+  },
+  {
+   "gloss": "HATE",
+   "en": "hate",
+   "ms": "benci"
+  },
+  {
+   "gloss": "HEAR / LISTEN",
+   "en": "hear",
+   "ms": "dengar"
+  },
+  {
+   "gloss": "HEARING AID",
+   "en": "hearing aid",
+   "ms": "alat bantuan pendengaran"
+  },
+  {
+   "gloss": "HEAVY",
+   "en": "heavy",
+   "ms": "berat"
+  },
+  {
+   "gloss": "HELMET",
+   "en": "helmet",
+   "ms": "topi keledar"
+  },
+  {
+   "gloss": "HELP / ASSIST",
+   "en": "help",
+   "ms": "tolong"
+  },
+  {
+   "gloss": "HESITATE",
+   "en": "hesitate",
+   "ms": "teragak-agak"
+  },
+  {
+   "gloss": "HIDE(I)",
+   "en": "hide",
+   "ms": "sembunyi"
+  },
+  {
+   "gloss": "HIDE(II)",
+   "en": "hide",
+   "ms": "sembunyi"
+  },
+  {
+   "gloss": "HIGHWAY",
+   "en": "highway",
+   "ms": "lebuh raya"
+  },
+  {
+   "gloss": "HISTORY",
+   "en": "history",
+   "ms": "sejarah"
+  },
+  {
+   "gloss": "HOCKY",
+   "en": "hockey",
+   "ms": "hoki"
+  },
+  {
+   "gloss": "HOLD",
+   "en": "hold",
+   "ms": "pegang"
+  },
+  {
+   "gloss": "HONEST",
+   "en": "honest",
+   "ms": "jujur"
+  },
+  {
+   "gloss": "HOP",
+   "en": "hop",
+   "ms": "lompat sebelah kaki"
+  },
+  {
+   "gloss": "HOPE",
+   "en": "hope",
+   "ms": "harap"
+  },
+  {
+   "gloss": "HORSE",
+   "en": "horse",
+   "ms": "kuda"
+  },
+  {
+   "gloss": "HOW MUCH",
+   "en": "how much",
+   "ms": "berapa"
+  },
+  {
+   "gloss": "HUG",
+   "en": "hug",
+   "ms": "peluk"
+  },
+  {
+   "gloss": "HUNGRY",
+   "en": "hungry",
+   "ms": "lapar"
+  },
+  {
+   "gloss": "I / ME",
+   "en": "I",
+   "ms": "saya"
+  },
+  {
+   "gloss": "I LOVE YOU",
+   "en": "I love you",
+   "ms": "saya sayang awak"
+  },
+  {
+   "gloss": "IDEA",
+   "en": "idea",
+   "ms": "idea"
+  },
+  {
+   "gloss": "IGNORE",
+   "en": "ignore",
+   "ms": "abaikan"
+  },
+  {
+   "gloss": "IMAGINATION",
+   "en": "imagination",
+   "ms": "imaginasi"
+  },
+  {
+   "gloss": "IMAGINE",
+   "en": "imagine",
+   "ms": "bayangkan"
+  },
+  {
+   "gloss": "IMMATURE",
+   "en": "immature",
+   "ms": "tidak matang"
+  },
+  {
+   "gloss": "IMPORT",
+   "en": "import",
+   "ms": "import"
+  },
+  {
+   "gloss": "IMPORTANT",
+   "en": "important",
+   "ms": "penting"
+  },
+  {
+   "gloss": "INCISE",
+   "en": "incise",
+   "ms": "toreh"
+  },
+  {
+   "gloss": "INDEPENDENT(III)",
+   "en": "independent",
+   "ms": "berdikari"
+  },
+  {
+   "gloss": "INDIFFERENT",
+   "en": "indifferent",
+   "ms": "acuh tak acuh"
+  },
+  {
+   "gloss": "INFECTION",
+   "en": "infection",
+   "ms": "jangkitan"
+  },
+  {
+   "gloss": "INFLUENCED",
+   "en": "influenced",
+   "ms": "terpengaruh"
+  },
+  {
+   "gloss": "INFORM",
+   "en": "inform",
+   "ms": "beritahu"
+  },
+  {
+   "gloss": "INGRATIATE",
+   "en": "suck up",
+   "ms": "bodek"
+  },
+  {
+   "gloss": "INJURY",
+   "en": "injury",
+   "ms": "kecederaan"
+  },
+  {
+   "gloss": "INK",
+   "en": "ink",
+   "ms": "dakwat"
+  },
+  {
+   "gloss": "INSIDE",
+   "en": "inside",
+   "ms": "di dalam"
+  },
+  {
+   "gloss": "INSTALMENT",
+   "en": "instalment",
+   "ms": "ansuran"
+  },
+  {
+   "gloss": "INSTIGATE",
+   "en": "instigate",
+   "ms": "hasut"
+  },
+  {
+   "gloss": "INSURANCE",
+   "en": "insurance",
+   "ms": "insurans"
+  },
+  {
+   "gloss": "INTEREST(FINANCE)",
+   "en": "interest",
+   "ms": "faedah"
+  },
+  {
+   "gloss": "INTERFERE",
+   "en": "interfere",
+   "ms": "campur tangan"
+  },
+  {
+   "gloss": "INTERRUPT",
+   "en": "interrupt",
+   "ms": "menyampuk"
+  },
+  {
+   "gloss": "INVITE",
+   "en": "invite",
+   "ms": "jemput"
+  },
+  {
+   "gloss": "INVULNERABLE",
+   "en": "invulnerable",
+   "ms": "kebal"
+  },
+  {
+   "gloss": "IRON(METAL)",
+   "en": "iron",
+   "ms": "besi"
+  },
+  {
+   "gloss": "ISLAND",
+   "en": "island",
+   "ms": "pulau"
+  },
+  {
+   "gloss": "JEALOUS",
+   "en": "jealous",
+   "ms": "cemburu"
+  },
+  {
+   "gloss": "JKMM CARD",
+   "en": "JKMM card",
+   "ms": "kad JKMM"
+  },
+  {
+   "gloss": "JOGGING",
+   "en": "jogging",
+   "ms": "berjoging"
+  },
+  {
+   "gloss": "JOURNEY",
+   "en": "journey",
+   "ms": "perjalanan"
+  },
+  {
+   "gloss": "JUMP(I)",
+   "en": "jump",
+   "ms": "lompat"
+  },
+  {
+   "gloss": "JUMP(II)",
+   "en": "jump",
+   "ms": "lompat"
+  },
+  {
+   "gloss": "JUNIOR",
+   "en": "junior",
+   "ms": "junior"
+  },
+  {
+   "gloss": "KEEP",
+   "en": "keep",
+   "ms": "simpan"
+  },
+  {
+   "gloss": "KEY",
+   "en": "key",
+   "ms": "kunci"
+  },
+  {
+   "gloss": "KHALWAT",
+   "en": "khalwat",
+   "ms": "khalwat"
+  },
+  {
+   "gloss": "KID",
+   "en": "kid",
+   "ms": "budak"
+  },
+  {
+   "gloss": "KILL",
+   "en": "kill",
+   "ms": "bunuh"
+  },
+  {
+   "gloss": "KIND HEARTED",
+   "en": "kind-hearted",
+   "ms": "baik hati"
+  },
+  {
+   "gloss": "KISS(I)",
+   "en": "kiss",
+   "ms": "cium"
+  },
+  {
+   "gloss": "KISS(II)",
+   "en": "kiss",
+   "ms": "cium"
+  },
+  {
+   "gloss": "KNOCK",
+   "en": "knock",
+   "ms": "ketuk"
+  },
+  {
+   "gloss": "KNOW",
+   "en": "know",
+   "ms": "tahu"
+  },
+  {
+   "gloss": "KNOWLEDGE",
+   "en": "knowledge",
+   "ms": "pengetahuan"
+  },
+  {
+   "gloss": "LANGUAGE",
+   "en": "language",
+   "ms": "bahasa"
+  },
+  {
+   "gloss": "LAUGH",
+   "en": "laugh",
+   "ms": "ketawa"
+  },
+  {
+   "gloss": "LAUNCHING",
+   "en": "launch",
+   "ms": "pelancaran"
+  },
+  {
+   "gloss": "LAWYER",
+   "en": "lawyer",
+   "ms": "peguam"
+  },
+  {
+   "gloss": "LAZY",
+   "en": "lazy",
+   "ms": "malas"
+  },
+  {
+   "gloss": "LEADER / GUIDE",
+   "en": "leader",
+   "ms": "pemimpin"
+  },
+  {
+   "gloss": "LEAF",
+   "en": "leaf",
+   "ms": "daun"
+  },
+  {
+   "gloss": "LEAK",
+   "en": "leak",
+   "ms": "bocor"
+  },
+  {
+   "gloss": "LEARN",
+   "en": "learn",
+   "ms": "belajar"
+  },
+  {
+   "gloss": "LECTURE",
+   "en": "lecture",
+   "ms": "kuliah"
+  },
+  {
+   "gloss": "LESS(I)",
+   "en": "less",
+   "ms": "kurang"
+  },
+  {
+   "gloss": "LESS(II)",
+   "en": "less",
+   "ms": "kurang"
+  },
+  {
+   "gloss": "LESSEN",
+   "en": "reduce",
+   "ms": "kurangkan"
+  },
+  {
+   "gloss": "LESSON",
+   "en": "lesson",
+   "ms": "pelajaran"
+  },
+  {
+   "gloss": "LETTER(I)",
+   "en": "letter",
+   "ms": "surat"
+  },
+  {
+   "gloss": "LETTER(II)",
+   "en": "letter",
+   "ms": "surat"
+  },
+  {
+   "gloss": "LEVEL(I)",
+   "en": "level",
+   "ms": "tahap"
+  },
+  {
+   "gloss": "LIAR",
+   "en": "liar",
+   "ms": "penipu"
+  },
+  {
+   "gloss": "LICENSE",
+   "en": "licence",
+   "ms": "lesen"
+  },
+  {
+   "gloss": "LIE",
+   "en": "lie",
+   "ms": "bohong"
+  },
+  {
+   "gloss": "LIFT / PICK UP",
+   "en": "lift",
+   "ms": "angkat"
+  },
+  {
+   "gloss": "LIGHT",
+   "en": "light",
+   "ms": "cahaya"
+  },
+  {
+   "gloss": "LIGHTNING",
+   "en": "lightning",
+   "ms": "kilat"
+  },
+  {
+   "gloss": "LIKE",
+   "en": "like",
+   "ms": "suka"
+  },
+  {
+   "gloss": "LIMIT",
+   "en": "limit",
+   "ms": "had"
+  },
+  {
+   "gloss": "LION",
+   "en": "lion",
+   "ms": "singa"
+  },
+  {
+   "gloss": "LITTLE / NOT MUCH",
+   "en": "a little",
+   "ms": "sedikit"
+  },
+  {
+   "gloss": "LOGO",
+   "en": "logo",
+   "ms": "logo"
+  },
+  {
+   "gloss": "LOITER",
+   "en": "loiter",
+   "ms": "melepak"
+  },
+  {
+   "gloss": "LONG",
+   "en": "long",
+   "ms": "panjang"
+  },
+  {
+   "gloss": "LOOK DOWN",
+   "en": "look down on",
+   "ms": "pandang rendah"
+  },
+  {
+   "gloss": "LORRY",
+   "en": "lorry",
+   "ms": "lori"
+  },
+  {
+   "gloss": "LOSE",
+   "en": "lose",
+   "ms": "kalah"
+  },
+  {
+   "gloss": "LOSS",
+   "en": "loss",
+   "ms": "rugi"
+  },
+  {
+   "gloss": "LOST",
+   "en": "lost",
+   "ms": "hilang"
+  },
+  {
+   "gloss": "LOVE(I)",
+   "en": "love",
+   "ms": "sayang"
+  },
+  {
+   "gloss": "LRT",
+   "en": "LRT",
+   "ms": "LRT"
+  },
+  {
+   "gloss": "LURE",
+   "en": "lure",
+   "ms": "pikat"
+  },
+  {
+   "gloss": "MACHINE",
+   "en": "machine",
+   "ms": "mesin"
+  },
+  {
+   "gloss": "MAGIC",
+   "en": "magic",
+   "ms": "silap mata"
+  },
+  {
+   "gloss": "MALAYSIAN LANGUAGE",
+   "en": "Malay",
+   "ms": "bahasa Melayu"
+  },
+  {
+   "gloss": "MAMAK",
+   "en": "mamak",
+   "ms": "mamak"
+  },
+  {
+   "gloss": "MANY(I)",
+   "en": "many",
+   "ms": "banyak"
+  },
+  {
+   "gloss": "MANY(II)",
+   "en": "many",
+   "ms": "banyak"
+  },
+  {
+   "gloss": "MARATHON",
+   "en": "marathon",
+   "ms": "maraton"
+  },
+  {
+   "gloss": "MATCH",
+   "en": "match",
+   "ms": "perlawanan"
+  },
+  {
+   "gloss": "MATHEMATICS",
+   "en": "mathematics",
+   "ms": "matematik"
+  },
+  {
+   "gloss": "MATURE",
+   "en": "mature",
+   "ms": "matang"
+  },
+  {
+   "gloss": "MAXIMUM",
+   "en": "maximum",
+   "ms": "maksimum"
+  },
+  {
+   "gloss": "MAYBE",
+   "en": "maybe",
+   "ms": "mungkin"
+  },
+  {
+   "gloss": "MEANING",
+   "en": "meaning",
+   "ms": "maksud"
+  },
+  {
+   "gloss": "MEET",
+   "en": "meet",
+   "ms": "berjumpa"
+  },
+  {
+   "gloss": "MEETING",
+   "en": "meeting",
+   "ms": "mesyuarat"
+  },
+  {
+   "gloss": "MEMORIZE",
+   "en": "memorize",
+   "ms": "hafal"
+  },
+  {
+   "gloss": "MENSTRUATION",
+   "en": "menstruation",
+   "ms": "haid"
+  },
+  {
+   "gloss": "MENTION",
+   "en": "mention",
+   "ms": "sebut"
+  },
+  {
+   "gloss": "MESSAGE",
+   "en": "message",
+   "ms": "mesej"
+  },
+  {
+   "gloss": "MIND",
+   "en": "mind",
+   "ms": "fikiran"
+  },
+  {
+   "gloss": "MINIMUM",
+   "en": "minimum",
+   "ms": "minimum"
+  },
+  {
+   "gloss": "MIRROR",
+   "en": "mirror",
+   "ms": "cermin"
+  },
+  {
+   "gloss": "MISS(FEELING)",
+   "en": "miss",
+   "ms": "rindu"
+  },
+  {
+   "gloss": "MISTAKE",
+   "en": "mistake",
+   "ms": "kesilapan"
+  },
+  {
+   "gloss": "MISUNDERSTAND",
+   "en": "misunderstand",
+   "ms": "salah faham"
+  },
+  {
+   "gloss": "MIX",
+   "en": "mix",
+   "ms": "campur"
+  },
+  {
+   "gloss": "MODERN",
+   "en": "modern",
+   "ms": "moden"
+  },
+  {
+   "gloss": "MODIFY",
+   "en": "modify",
+   "ms": "ubah suai"
+  },
+  {
+   "gloss": "MONEY",
+   "en": "money",
+   "ms": "duit"
+  },
+  {
+   "gloss": "MONEY MINDED",
+   "en": "money-minded",
+   "ms": "mata duitan"
+  },
+  {
+   "gloss": "MONITOR",
+   "en": "monitor",
+   "ms": "pantau"
+  },
+  {
+   "gloss": "MONKEY",
+   "en": "monkey",
+   "ms": "monyet"
+  },
+  {
+   "gloss": "MONORAIL",
+   "en": "monorail",
+   "ms": "monorel"
+  },
+  {
+   "gloss": "MOON",
+   "en": "moon",
+   "ms": "bulan"
+  },
+  {
+   "gloss": "MOP",
+   "en": "mop",
+   "ms": "mop"
+  },
+  {
+   "gloss": "MORE(I)",
+   "en": "more",
+   "ms": "lebih"
+  },
+  {
+   "gloss": "MORE(II)",
+   "en": "more",
+   "ms": "lebih"
+  },
+  {
+   "gloss": "MOSQUITO",
+   "en": "mosquito",
+   "ms": "nyamuk"
+  },
+  {
+   "gloss": "MOTIVATION",
+   "en": "motivation",
+   "ms": "motivasi"
+  },
+  {
+   "gloss": "MOTORCYCLE",
+   "en": "motorcycle",
+   "ms": "motosikal"
+  },
+  {
+   "gloss": "MOUNTAIN",
+   "en": "mountain",
+   "ms": "gunung"
+  },
+  {
+   "gloss": "MOVE(MOVING PLACES)",
+   "en": "move",
+   "ms": "pindah"
+  },
+  {
+   "gloss": "MOVING AIMLESSLY",
+   "en": "wander around",
+   "ms": "merayau-rayau"
+  },
+  {
+   "gloss": "MULTIMEDIA",
+   "en": "multimedia",
+   "ms": "multimedia"
+  },
+  {
+   "gloss": "MULTIPLY(MATHEMATIC)",
+   "en": "multiply",
+   "ms": "darab"
+  },
+  {
+   "gloss": "MUSCULAR",
+   "en": "muscular",
+   "ms": "berotot"
+  },
+  {
+   "gloss": "MUSIC",
+   "en": "music",
+   "ms": "muzik"
+  },
+  {
+   "gloss": "NAIVE",
+   "en": "naive",
+   "ms": "naif"
+  },
+  {
+   "gloss": "NAME",
+   "en": "name",
+   "ms": "nama"
+  },
+  {
+   "gloss": "NARROW",
+   "en": "narrow",
+   "ms": "sempit"
+  },
+  {
+   "gloss": "NEAR",
+   "en": "near",
+   "ms": "dekat"
+  },
+  {
+   "gloss": "NEGATIVE",
+   "en": "negative",
+   "ms": "negatif"
+  },
+  {
+   "gloss": "NEW / LATEST",
+   "en": "new",
+   "ms": "baru"
+  },
+  {
+   "gloss": "NEWS",
+   "en": "news",
+   "ms": "berita"
+  },
+  {
+   "gloss": "NEWSPAPER",
+   "en": "newspaper",
+   "ms": "surat khabar"
+  },
+  {
+   "gloss": "NICE",
+   "en": "nice",
+   "ms": "elok"
+  },
+  {
+   "gloss": "NINE",
+   "en": "9",
+   "ms": "9"
+  },
+  {
+   "gloss": "NINETEEN",
+   "en": "19",
+   "ms": "19"
+  },
+  {
+   "gloss": "NO",
+   "en": "no",
+   "ms": "tidak"
+  },
+  {
+   "gloss": "NOISE / NOISY",
+   "en": "noisy",
+   "ms": "bising"
+  },
+  {
+   "gloss": "NON DEAF",
+   "en": "hearing person",
+   "ms": "orang dengar"
+  },
+  {
+   "gloss": "NONSENSE",
+   "en": "nonsense",
+   "ms": "mengarut"
+  },
+  {
+   "gloss": "NORMAL",
+   "en": "normal",
+   "ms": "normal"
+  },
+  {
+   "gloss": "NOSTALGIA",
+   "en": "nostalgia",
+   "ms": "nostalgia"
+  },
+  {
+   "gloss": "NOTE",
+   "en": "note",
+   "ms": "nota"
+  },
+  {
+   "gloss": "NOTHING",
+   "en": "nothing",
+   "ms": "tiada apa-apa"
+  },
+  {
+   "gloss": "NUDE",
+   "en": "naked",
+   "ms": "bogel"
+  },
+  {
+   "gloss": "NUMBER",
+   "en": "number",
+   "ms": "nombor"
+  },
+  {
+   "gloss": "NUMEROUS",
+   "en": "numerous",
+   "ms": "banyak"
+  },
+  {
+   "gloss": "NURSE",
+   "en": "nurse",
+   "ms": "jururawat"
+  },
+  {
+   "gloss": "OBJECTIVE",
+   "en": "objective",
+   "ms": "objektif"
+  },
+  {
+   "gloss": "OBSTINATE",
+   "en": "obstinate",
+   "ms": "degil"
+  },
+  {
+   "gloss": "OBTAIN / GET",
+   "en": "get",
+   "ms": "dapat"
+  },
+  {
+   "gloss": "OCCUPATION / JOB",
+   "en": "job",
+   "ms": "pekerjaan"
+  },
+  {
+   "gloss": "OCTOPUS",
+   "en": "octopus",
+   "ms": "sotong kurita"
+  },
+  {
+   "gloss": "OFF / SHUT OFF / TURN OFF",
+   "en": "turn off",
+   "ms": "matikan"
+  },
+  {
+   "gloss": "OLD",
+   "en": "old",
+   "ms": "tua"
+  },
+  {
+   "gloss": "OLD / ANCIENT",
+   "en": "old",
+   "ms": "lama"
+  },
+  {
+   "gloss": "OLD FASHIONED",
+   "en": "old-fashioned",
+   "ms": "ketinggalan zaman"
+  },
+  {
+   "gloss": "OLYMPICS",
+   "en": "Olympics",
+   "ms": "Sukan Olimpik"
+  },
+  {
+   "gloss": "ONE",
+   "en": "1",
+   "ms": "1"
+  },
+  {
+   "gloss": "ONE CENT",
+   "en": "1 cent",
+   "ms": "1 sen"
+  },
+  {
+   "gloss": "ONE HUNDRED",
+   "en": "100",
+   "ms": "100"
+  },
+  {
+   "gloss": "ONE SIDED",
+   "en": "one-sided",
+   "ms": "berat sebelah"
+  },
+  {
+   "gloss": "ONE THOUSAND",
+   "en": "1000",
+   "ms": "1000"
+  },
+  {
+   "gloss": "OPEN",
+   "en": "open",
+   "ms": "buka"
+  },
+  {
+   "gloss": "OPEN MINDED",
+   "en": "open-minded",
+   "ms": "berfikiran terbuka"
+  },
+  {
+   "gloss": "OPERATION",
+   "en": "operation",
+   "ms": "pembedahan"
+  },
+  {
+   "gloss": "OPINION",
+   "en": "opinion",
+   "ms": "pendapat"
+  },
+  {
+   "gloss": "OPPOSE / OPPOSITION",
+   "en": "oppose",
+   "ms": "menentang"
+  },
+  {
+   "gloss": "ORAL",
+   "en": "oral",
+   "ms": "lisan"
+  },
+  {
+   "gloss": "ORGANIZE",
+   "en": "organize",
+   "ms": "menganjurkan"
+  },
+  {
+   "gloss": "ORIENTATION",
+   "en": "orientation",
+   "ms": "orientasi"
+  },
+  {
+   "gloss": "ORIGINAL",
+   "en": "original",
+   "ms": "asli"
+  },
+  {
+   "gloss": "OUTSIDE",
+   "en": "outside",
+   "ms": "di luar"
+  },
+  {
+   "gloss": "OVERBEARING",
+   "en": "overbearing",
+   "ms": "suka mengarah"
+  },
+  {
+   "gloss": "OVERLAP",
+   "en": "overlap",
+   "ms": "bertindih"
+  },
+  {
+   "gloss": "PAIN / PAINFUL",
+   "en": "pain",
+   "ms": "sakit"
+  },
+  {
+   "gloss": "PAINT",
+   "en": "paint",
+   "ms": "cat"
+  },
+  {
+   "gloss": "PALE",
+   "en": "pale",
+   "ms": "pucat"
+  },
+  {
+   "gloss": "PAMPER",
+   "en": "pamper",
+   "ms": "manjakan"
+  },
+  {
+   "gloss": "PANIC",
+   "en": "panic",
+   "ms": "panik"
+  },
+  {
+   "gloss": "PANTS / TROUSER",
+   "en": "trousers",
+   "ms": "seluar"
+  },
+  {
+   "gloss": "PAPER",
+   "en": "paper",
+   "ms": "kertas"
+  },
+  {
+   "gloss": "PARADE",
+   "en": "parade",
+   "ms": "perarakan"
+  },
+  {
+   "gloss": "PARAGRAPH",
+   "en": "paragraph",
+   "ms": "perenggan"
+  },
+  {
+   "gloss": "PARTICIPANT",
+   "en": "participant",
+   "ms": "peserta"
+  },
+  {
+   "gloss": "PARTY",
+   "en": "party",
+   "ms": "parti"
+  },
+  {
+   "gloss": "PASSIVE",
+   "en": "passive",
+   "ms": "pasif"
+  },
+  {
+   "gloss": "PASSPORT",
+   "en": "passport",
+   "ms": "pasport"
+  },
+  {
+   "gloss": "PATIENT",
+   "en": "patient",
+   "ms": "sabar"
+  },
+  {
+   "gloss": "PAY",
+   "en": "pay",
+   "ms": "bayar"
+  },
+  {
+   "gloss": "PEACEFUL",
+   "en": "peaceful",
+   "ms": "aman"
+  },
+  {
+   "gloss": "PEN",
+   "en": "pen",
+   "ms": "pen"
+  },
+  {
+   "gloss": "PENCIL",
+   "en": "pencil",
+   "ms": "pensel"
+  },
+  {
+   "gloss": "PENNILESS",
+   "en": "penniless",
+   "ms": "kering poket"
+  },
+  {
+   "gloss": "PENSION",
+   "en": "pension",
+   "ms": "pencen"
+  },
+  {
+   "gloss": "PERCENT",
+   "en": "percent",
+   "ms": "peratus"
+  },
+  {
+   "gloss": "PERMANENT",
+   "en": "permanent",
+   "ms": "tetap"
+  },
+  {
+   "gloss": "PERSUADE",
+   "en": "persuade",
+   "ms": "pujuk"
+  },
+  {
+   "gloss": "PETROL",
+   "en": "petrol",
+   "ms": "petrol"
+  },
+  {
+   "gloss": "PICTURE",
+   "en": "picture",
+   "ms": "gambar"
+  },
+  {
+   "gloss": "PIG",
+   "en": "pig",
+   "ms": "babi"
+  },
+  {
+   "gloss": "PILLOW",
+   "en": "pillow",
+   "ms": "bantal"
+  },
+  {
+   "gloss": "PINK",
+   "en": "pink",
+   "ms": "merah jambu"
+  },
+  {
+   "gloss": "PITY",
+   "en": "pity",
+   "ms": "kasihan"
+  },
+  {
+   "gloss": "PLANT",
+   "en": "plant",
+   "ms": "tanam"
+  },
+  {
+   "gloss": "PLATE",
+   "en": "plate",
+   "ms": "pinggan"
+  },
+  {
+   "gloss": "PLAY",
+   "en": "play",
+   "ms": "main"
+  },
+  {
+   "gloss": "PLEAD",
+   "en": "plead",
+   "ms": "merayu"
+  },
+  {
+   "gloss": "PLEASURE",
+   "en": "pleasure",
+   "ms": "keseronokan"
+  },
+  {
+   "gloss": "POLICE",
+   "en": "police",
+   "ms": "polis"
+  },
+  {
+   "gloss": "POLITICS",
+   "en": "politics",
+   "ms": "politik"
+  },
+  {
+   "gloss": "PONDER",
+   "en": "ponder",
+   "ms": "renungkan"
+  },
+  {
+   "gloss": "POSTER",
+   "en": "poster",
+   "ms": "poster"
+  },
+  {
+   "gloss": "POSTPONE",
+   "en": "postpone",
+   "ms": "tangguh"
+  },
+  {
+   "gloss": "POWER",
+   "en": "power",
+   "ms": "kuasa"
+  },
+  {
+   "gloss": "PRACTICE",
+   "en": "practice",
+   "ms": "berlatih"
+  },
+  {
+   "gloss": "PREGNANT",
+   "en": "pregnant",
+   "ms": "mengandung"
+  },
+  {
+   "gloss": "PRICE INCREASE",
+   "en": "price increase",
+   "ms": "kenaikan harga"
+  },
+  {
+   "gloss": "PRINT(BATIK)",
+   "en": "batik printing",
+   "ms": "batik cap"
+  },
+  {
+   "gloss": "PRINT(COMPUTER)",
+   "en": "print",
+   "ms": "cetak"
+  },
+  {
+   "gloss": "PROBLEM",
+   "en": "problem",
+   "ms": "masalah"
+  },
+  {
+   "gloss": "PROFESSIONAL",
+   "en": "professional",
+   "ms": "profesional"
+  },
+  {
+   "gloss": "PROFIT",
+   "en": "profit",
+   "ms": "untung"
+  },
+  {
+   "gloss": "PROGRAMME",
+   "en": "programme",
+   "ms": "program"
+  },
+  {
+   "gloss": "PROHIBIT",
+   "en": "prohibit",
+   "ms": "larang"
+  },
+  {
+   "gloss": "PROJECT",
+   "en": "project",
+   "ms": "projek"
+  },
+  {
+   "gloss": "PROMISE",
+   "en": "promise",
+   "ms": "janji"
+  },
+  {
+   "gloss": "PROTECT",
+   "en": "protect",
+   "ms": "lindungi"
+  },
+  {
+   "gloss": "PROTEST",
+   "en": "protest",
+   "ms": "bantah"
+  },
+  {
+   "gloss": "PROUD",
+   "en": "proud",
+   "ms": "bangga"
+  },
+  {
+   "gloss": "PROVE",
+   "en": "prove",
+   "ms": "buktikan"
+  },
+  {
+   "gloss": "PSYCHOLOGY",
+   "en": "psychology",
+   "ms": "psikologi"
+  },
+  {
+   "gloss": "PUBLIC(PEOPLE IN GENERAL)",
+   "en": "public",
+   "ms": "orang ramai"
+  },
+  {
+   "gloss": "PULL",
+   "en": "pull",
+   "ms": "tarik"
+  },
+  {
+   "gloss": "PUNCTURE",
+   "en": "puncture",
+   "ms": "pancit"
+  },
+  {
+   "gloss": "PURPLE",
+   "en": "purple",
+   "ms": "ungu"
+  },
+  {
+   "gloss": "PUSH",
+   "en": "push",
+   "ms": "tolak"
+  },
+  {
+   "gloss": "QUALITY",
+   "en": "quality",
+   "ms": "kualiti"
+  },
+  {
+   "gloss": "QUIET / SILENT",
+   "en": "quiet",
+   "ms": "senyap"
+  },
+  {
+   "gloss": "RACE / RACING",
+   "en": "race",
+   "ms": "lumba"
+  },
+  {
+   "gloss": "RAIN",
+   "en": "rain",
+   "ms": "hujan"
+  },
+  {
+   "gloss": "RAINBOW",
+   "en": "rainbow",
+   "ms": "pelangi"
+  },
+  {
+   "gloss": "RAT",
+   "en": "rat",
+   "ms": "tikus"
+  },
+  {
+   "gloss": "READ",
+   "en": "read",
+   "ms": "baca"
+  },
+  {
+   "gloss": "RECORD",
+   "en": "record",
+   "ms": "rakam"
+  },
+  {
+   "gloss": "RECREATION",
+   "en": "recreation",
+   "ms": "rekreasi"
+  },
+  {
+   "gloss": "RED",
+   "en": "red",
+   "ms": "merah"
+  },
+  {
+   "gloss": "REFRIGERATOR",
+   "en": "fridge",
+   "ms": "peti sejuk"
+  },
+  {
+   "gloss": "REGISTER",
+   "en": "register",
+   "ms": "daftar"
+  },
+  {
+   "gloss": "REGRET",
+   "en": "regret",
+   "ms": "menyesal"
+  },
+  {
+   "gloss": "RELAX",
+   "en": "relax",
+   "ms": "bersantai"
+  },
+  {
+   "gloss": "RELIEVED",
+   "en": "relieved",
+   "ms": "lega"
+  },
+  {
+   "gloss": "RELIGION",
+   "en": "religion",
+   "ms": "agama"
+  },
+  {
+   "gloss": "REMEMBER",
+   "en": "remember",
+   "ms": "ingat"
+  },
+  {
+   "gloss": "REMIND",
+   "en": "remind",
+   "ms": "ingatkan"
+  },
+  {
+   "gloss": "RENT",
+   "en": "rent",
+   "ms": "sewa"
+  },
+  {
+   "gloss": "REPAIR",
+   "en": "repair",
+   "ms": "baiki"
+  },
+  {
+   "gloss": "REPEAT",
+   "en": "repeat",
+   "ms": "ulang"
+  },
+  {
+   "gloss": "REPORT",
+   "en": "report",
+   "ms": "laporan"
+  },
+  {
+   "gloss": "REPRESENTATIVE",
+   "en": "representative",
+   "ms": "wakil"
+  },
+  {
+   "gloss": "RESERVE",
+   "en": "reserve",
+   "ms": "tempah"
+  },
+  {
+   "gloss": "RESIGN",
+   "en": "resign",
+   "ms": "letak jawatan"
+  },
+  {
+   "gloss": "RESPECT",
+   "en": "respect",
+   "ms": "hormat"
+  },
+  {
+   "gloss": "RESPONSIBILITY",
+   "en": "responsibility",
+   "ms": "tanggungjawab"
+  },
+  {
+   "gloss": "REST",
+   "en": "rest",
+   "ms": "rehat"
+  },
+  {
+   "gloss": "RETIRED",
+   "en": "retired",
+   "ms": "bersara"
+  },
+  {
+   "gloss": "RETURN",
+   "en": "return",
+   "ms": "kembali"
+  },
+  {
+   "gloss": "REVENGE",
+   "en": "revenge",
+   "ms": "balas dendam"
+  },
+  {
+   "gloss": "REVILE / MALICIOUS / GOSSIP",
+   "en": "malicious gossip",
+   "ms": "mengumpat"
+  },
+  {
+   "gloss": "RICH",
+   "en": "rich",
+   "ms": "kaya"
+  },
+  {
+   "gloss": "RIDE",
+   "en": "ride",
+   "ms": "tunggang"
+  },
+  {
+   "gloss": "RIGHT / CORRECT",
+   "en": "correct",
+   "ms": "betul"
+  },
+  {
+   "gloss": "RING",
+   "en": "ring",
+   "ms": "cincin"
+  },
+  {
+   "gloss": "RISALAH",
+   "en": "leaflet",
+   "ms": "risalah"
+  },
+  {
+   "gloss": "RISE",
+   "en": "rise",
+   "ms": "meningkat"
+  },
+  {
+   "gloss": "RISK",
+   "en": "risk",
+   "ms": "risiko"
+  },
+  {
+   "gloss": "RIVER",
+   "en": "river",
+   "ms": "sungai"
+  },
+  {
+   "gloss": "ROAD",
+   "en": "road",
+   "ms": "jalan"
+  },
+  {
+   "gloss": "ROAST",
+   "en": "roast",
+   "ms": "panggang"
+  },
+  {
+   "gloss": "ROBOT",
+   "en": "robot",
+   "ms": "robot"
+  },
+  {
+   "gloss": "ROMANTIC",
+   "en": "romantic",
+   "ms": "romantik"
+  },
+  {
+   "gloss": "ROUGH",
+   "en": "rough",
+   "ms": "kasar"
+  },
+  {
+   "gloss": "RUN",
+   "en": "run",
+   "ms": "lari"
+  },
+  {
+   "gloss": "SACK / FIRED",
+   "en": "fired",
+   "ms": "dipecat"
+  },
+  {
+   "gloss": "SAD",
+   "en": "sad",
+   "ms": "sedih"
+  },
+  {
+   "gloss": "SAFE",
+   "en": "safe",
+   "ms": "selamat"
+  },
+  {
+   "gloss": "SALARY",
+   "en": "salary",
+   "ms": "gaji"
+  },
+  {
+   "gloss": "SALTY",
+   "en": "salty",
+   "ms": "masin"
+  },
+  {
+   "gloss": "SAME(HABIT)",
+   "en": "same",
+   "ms": "sama"
+  },
+  {
+   "gloss": "SAREE",
+   "en": "saree",
+   "ms": "sari"
+  },
+  {
+   "gloss": "SARONG",
+   "en": "sarong",
+   "ms": "kain sarung"
+  },
+  {
+   "gloss": "SATISFIED",
+   "en": "satisfied",
+   "ms": "puas hati"
+  },
+  {
+   "gloss": "SAVE / ECONOMISE",
+   "en": "save",
+   "ms": "jimat"
+  },
+  {
+   "gloss": "SAY",
+   "en": "say",
+   "ms": "cakap"
+  },
+  {
+   "gloss": "SCHEDULE",
+   "en": "schedule",
+   "ms": "jadual"
+  },
+  {
+   "gloss": "SCIENCE",
+   "en": "science",
+   "ms": "sains"
+  },
+  {
+   "gloss": "SCISSORS",
+   "en": "scissors",
+   "ms": "gunting"
+  },
+  {
+   "gloss": "SCOLD",
+   "en": "scold",
+   "ms": "memarahi"
+  },
+  {
+   "gloss": "SCREAM",
+   "en": "scream",
+   "ms": "jerit"
+  },
+  {
+   "gloss": "SEA",
+   "en": "sea",
+   "ms": "laut"
+  },
+  {
+   "gloss": "SEARCH",
+   "en": "search",
+   "ms": "cari"
+  },
+  {
+   "gloss": "SECOND HAND",
+   "en": "second-hand",
+   "ms": "terpakai"
+  },
+  {
+   "gloss": "SECRET",
+   "en": "secret",
+   "ms": "rahsia"
+  },
+  {
+   "gloss": "SEE / LOOK",
+   "en": "see",
+   "ms": "tengok"
+  },
+  {
+   "gloss": "SELECT",
+   "en": "select",
+   "ms": "pilih"
+  },
+  {
+   "gloss": "SELL",
+   "en": "sell",
+   "ms": "jual"
+  },
+  {
+   "gloss": "SELL WELL",
+   "en": "sell well",
+   "ms": "laris"
+  },
+  {
+   "gloss": "SEMESTER",
+   "en": "semester",
+   "ms": "semester"
+  },
+  {
+   "gloss": "SEND",
+   "en": "send",
+   "ms": "hantar"
+  },
+  {
+   "gloss": "SENSITIVE",
+   "en": "sensitive",
+   "ms": "sensitif"
+  },
+  {
+   "gloss": "SEPAK TAKRAW",
+   "en": "sepak takraw",
+   "ms": "sepak takraw"
+  },
+  {
+   "gloss": "SERVICE",
+   "en": "service",
+   "ms": "perkhidmatan"
+  },
+  {
+   "gloss": "SEVEN",
+   "en": "7",
+   "ms": "7"
+  },
+  {
+   "gloss": "SEVENTEEN",
+   "en": "17",
+   "ms": "17"
+  },
+  {
+   "gloss": "SEVERAL",
+   "en": "several",
+   "ms": "beberapa"
+  },
+  {
+   "gloss": "SEW",
+   "en": "sew",
+   "ms": "jahit"
+  },
+  {
+   "gloss": "SEXY",
+   "en": "sexy",
+   "ms": "seksi"
+  },
+  {
+   "gloss": "SHALLOW",
+   "en": "shallow",
+   "ms": "cetek"
+  },
+  {
+   "gloss": "SHARE(I)",
+   "en": "share",
+   "ms": "kongsi"
+  },
+  {
+   "gloss": "SHARE(II)",
+   "en": "share",
+   "ms": "kongsi"
+  },
+  {
+   "gloss": "SHARP",
+   "en": "sharp",
+   "ms": "tajam"
+  },
+  {
+   "gloss": "SHIRT(I)",
+   "en": "shirt",
+   "ms": "baju"
+  },
+  {
+   "gloss": "SHOES",
+   "en": "shoes",
+   "ms": "kasut"
+  },
+  {
+   "gloss": "SHOOT",
+   "en": "shoot",
+   "ms": "tembak"
+  },
+  {
+   "gloss": "SHOPPING",
+   "en": "shopping",
+   "ms": "membeli-belah"
+  },
+  {
+   "gloss": "SHORT(I)",
+   "en": "short",
+   "ms": "pendek"
+  },
+  {
+   "gloss": "SHORTS",
+   "en": "shorts",
+   "ms": "seluar pendek"
+  },
+  {
+   "gloss": "SHOW(I)",
+   "en": "show",
+   "ms": "tunjuk"
+  },
+  {
+   "gloss": "SHOW(II)",
+   "en": "show",
+   "ms": "tunjuk"
+  },
+  {
+   "gloss": "SHUT UP",
+   "en": "shut up",
+   "ms": "diam"
+  },
+  {
+   "gloss": "SHY",
+   "en": "shy",
+   "ms": "malu"
+  },
+  {
+   "gloss": "SIDE AGAINST",
+   "en": "side against",
+   "ms": "tidak menyebelahi"
+  },
+  {
+   "gloss": "SIDE WITH / TAKE SIDE",
+   "en": "side with",
+   "ms": "menyebelahi"
+  },
+  {
+   "gloss": "SIGN LANGUAGE",
+   "en": "sign language",
+   "ms": "bahasa isyarat"
+  },
+  {
+   "gloss": "SIMBOL",
+   "en": "symbol",
+   "ms": "simbol"
+  },
+  {
+   "gloss": "SIMPLE",
+   "en": "simple",
+   "ms": "ringkas"
+  },
+  {
+   "gloss": "SING",
+   "en": "sing",
+   "ms": "nyanyi"
+  },
+  {
+   "gloss": "SINGLE",
+   "en": "single",
+   "ms": "bujang"
+  },
+  {
+   "gloss": "SINGLE(SPORT)",
+   "en": "singles",
+   "ms": "perseorangan"
+  },
+  {
+   "gloss": "SIT",
+   "en": "sit",
+   "ms": "duduk"
+  },
+  {
+   "gloss": "SIX",
+   "en": "6",
+   "ms": "6"
+  },
+  {
+   "gloss": "SIZE",
+   "en": "size",
+   "ms": "saiz"
+  },
+  {
+   "gloss": "SKILLED",
+   "en": "skilled",
+   "ms": "mahir"
+  },
+  {
+   "gloss": "SKY",
+   "en": "sky",
+   "ms": "langit"
+  },
+  {
+   "gloss": "SLANDER",
+   "en": "slander",
+   "ms": "fitnah"
+  },
+  {
+   "gloss": "SLANT",
+   "en": "slant",
+   "ms": "senget"
+  },
+  {
+   "gloss": "SLAP",
+   "en": "slap",
+   "ms": "tampar"
+  },
+  {
+   "gloss": "SLEEP",
+   "en": "sleep",
+   "ms": "tidur"
+  },
+  {
+   "gloss": "SLEEPY",
+   "en": "sleepy",
+   "ms": "mengantuk"
+  },
+  {
+   "gloss": "SLICE",
+   "en": "slice",
+   "ms": "hiris"
+  },
+  {
+   "gloss": "SLIPPERS",
+   "en": "slippers",
+   "ms": "selipar"
+  },
+  {
+   "gloss": "SLOW(I)",
+   "en": "slow",
+   "ms": "perlahan"
+  },
+  {
+   "gloss": "SLOW(II)",
+   "en": "slow",
+   "ms": "lambat"
+  },
+  {
+   "gloss": "SMALL",
+   "en": "small",
+   "ms": "kecil"
+  },
+  {
+   "gloss": "SMELL / ODOR",
+   "en": "smell",
+   "ms": "bau"
+  },
+  {
+   "gloss": "SMILE",
+   "en": "smile",
+   "ms": "senyum"
+  },
+  {
+   "gloss": "SMOOTH",
+   "en": "smooth",
+   "ms": "halus"
+  },
+  {
+   "gloss": "SMOOTH / SLIPPERY",
+   "en": "slippery",
+   "ms": "licin"
+  },
+  {
+   "gloss": "SNAKE",
+   "en": "snake",
+   "ms": "ular"
+  },
+  {
+   "gloss": "SNIFF",
+   "en": "sniff",
+   "ms": "hidu"
+  },
+  {
+   "gloss": "SOAP",
+   "en": "soap",
+   "ms": "sabun"
+  },
+  {
+   "gloss": "SOCIETY",
+   "en": "society",
+   "ms": "masyarakat"
+  },
+  {
+   "gloss": "SOME",
+   "en": "some",
+   "ms": "sesetengah"
+  },
+  {
+   "gloss": "SONG",
+   "en": "song",
+   "ms": "lagu"
+  },
+  {
+   "gloss": "SOPHISTICATED",
+   "en": "sophisticated",
+   "ms": "canggih"
+  },
+  {
+   "gloss": "SOUND",
+   "en": "sound",
+   "ms": "bunyi"
+  },
+  {
+   "gloss": "SOUVENIR",
+   "en": "souvenir",
+   "ms": "cenderamata"
+  },
+  {
+   "gloss": "SPECIAL",
+   "en": "special",
+   "ms": "istimewa"
+  },
+  {
+   "gloss": "SPECTACLES",
+   "en": "glasses",
+   "ms": "cermin mata"
+  },
+  {
+   "gloss": "SPELL",
+   "en": "spell",
+   "ms": "eja"
+  },
+  {
+   "gloss": "SPIRIT",
+   "en": "spirit",
+   "ms": "semangat"
+  },
+  {
+   "gloss": "SPOILED / STALE",
+   "en": "stale",
+   "ms": "basi"
+  },
+  {
+   "gloss": "SPONSOR",
+   "en": "sponsor",
+   "ms": "penaja"
+  },
+  {
+   "gloss": "SPOON",
+   "en": "spoon",
+   "ms": "sudu"
+  },
+  {
+   "gloss": "SPORT",
+   "en": "sport",
+   "ms": "sukan"
+  },
+  {
+   "gloss": "SPRINKLE",
+   "en": "sprinkle",
+   "ms": "tabur"
+  },
+  {
+   "gloss": "STAND",
+   "en": "stand",
+   "ms": "berdiri"
+  },
+  {
+   "gloss": "STAY",
+   "en": "stay",
+   "ms": "tinggal"
+  },
+  {
+   "gloss": "STEAL",
+   "en": "steal",
+   "ms": "curi"
+  },
+  {
+   "gloss": "STEP",
+   "en": "step",
+   "ms": "langkah"
+  },
+  {
+   "gloss": "STINGY",
+   "en": "stingy",
+   "ms": "kedekut"
+  },
+  {
+   "gloss": "STINK",
+   "en": "stink",
+   "ms": "busuk"
+  },
+  {
+   "gloss": "STONE",
+   "en": "stone",
+   "ms": "batu"
+  },
+  {
+   "gloss": "STOP(I)",
+   "en": "stop",
+   "ms": "berhenti"
+  },
+  {
+   "gloss": "STRANGE",
+   "en": "strange",
+   "ms": "pelik"
+  },
+  {
+   "gloss": "STRANGLE",
+   "en": "strangle",
+   "ms": "cekik"
+  },
+  {
+   "gloss": "STRESS",
+   "en": "stress",
+   "ms": "tekanan"
+  },
+  {
+   "gloss": "STRESSED",
+   "en": "stressed",
+   "ms": "tertekan"
+  },
+  {
+   "gloss": "STRICT",
+   "en": "strict",
+   "ms": "tegas"
+  },
+  {
+   "gloss": "STRONG",
+   "en": "strong",
+   "ms": "kuat"
+  },
+  {
+   "gloss": "STUBBORN",
+   "en": "stubborn",
+   "ms": "degil"
+  },
+  {
+   "gloss": "STUDENT",
+   "en": "student",
+   "ms": "pelajar"
+  },
+  {
+   "gloss": "STUPID",
+   "en": "stupid",
+   "ms": "bodoh"
+  },
+  {
+   "gloss": "SUBTRACT",
+   "en": "subtract",
+   "ms": "tolak"
+  },
+  {
+   "gloss": "SUFFER",
+   "en": "suffer",
+   "ms": "menderita"
+  },
+  {
+   "gloss": "SUITABLE",
+   "en": "suitable",
+   "ms": "sesuai"
+  },
+  {
+   "gloss": "SUM",
+   "en": "sum",
+   "ms": "jumlah"
+  },
+  {
+   "gloss": "SUMMONS",
+   "en": "summons",
+   "ms": "saman"
+  },
+  {
+   "gloss": "SUN",
+   "en": "sun",
+   "ms": "matahari"
+  },
+  {
+   "gloss": "SUPPORT",
+   "en": "support",
+   "ms": "sokong"
+  },
+  {
+   "gloss": "SUPPRESS",
+   "en": "suppress",
+   "ms": "pendam"
+  },
+  {
+   "gloss": "SURPRISED",
+   "en": "surprised",
+   "ms": "terkejut"
+  },
+  {
+   "gloss": "SWEAT",
+   "en": "sweat",
+   "ms": "peluh"
+  },
+  {
+   "gloss": "SWIM",
+   "en": "swim",
+   "ms": "berenang"
+  },
+  {
+   "gloss": "SYMPATHY",
+   "en": "sympathy",
+   "ms": "simpati"
+  },
+  {
+   "gloss": "T SHIRT",
+   "en": "T-shirt",
+   "ms": "baju-T"
+  },
+  {
+   "gloss": "TABLE TENNIS",
+   "en": "table tennis",
+   "ms": "ping-pong"
+  },
+  {
+   "gloss": "TAIL",
+   "en": "tail",
+   "ms": "ekor"
+  },
+  {
+   "gloss": "TAKE",
+   "en": "take",
+   "ms": "ambil"
+  },
+  {
+   "gloss": "TAKE A WALK",
+   "en": "take a walk",
+   "ms": "bersiar-siar"
+  },
+  {
+   "gloss": "TAKE IN TURN",
+   "en": "take turns",
+   "ms": "bergilir-gilir"
+  },
+  {
+   "gloss": "TALL",
+   "en": "tall",
+   "ms": "tinggi"
+  },
+  {
+   "gloss": "TAN",
+   "en": "tan",
+   "ms": "kulit terbakar"
+  },
+  {
+   "gloss": "TATTOO",
+   "en": "tattoo",
+   "ms": "tatu"
+  },
+  {
+   "gloss": "TAX",
+   "en": "tax",
+   "ms": "cukai"
+  },
+  {
+   "gloss": "TAXI",
+   "en": "taxi",
+   "ms": "teksi"
+  },
+  {
+   "gloss": "TEACH / TEACHING",
+   "en": "teach",
+   "ms": "ajar"
+  },
+  {
+   "gloss": "TEAR",
+   "en": "tear",
+   "ms": "koyak"
+  },
+  {
+   "gloss": "TECHNOLOGY",
+   "en": "technology",
+   "ms": "teknologi"
+  },
+  {
+   "gloss": "TEENAGER",
+   "en": "teenager",
+   "ms": "remaja"
+  },
+  {
+   "gloss": "TELEVISION",
+   "en": "television",
+   "ms": "televisyen"
+  },
+  {
+   "gloss": "TEMPERATURE",
+   "en": "temperature",
+   "ms": "suhu"
+  },
+  {
+   "gloss": "TEMPORARY",
+   "en": "temporary",
+   "ms": "sementara"
+  },
+  {
+   "gloss": "TEN",
+   "en": "10",
+   "ms": "10"
+  },
+  {
+   "gloss": "TEST",
+   "en": "test",
+   "ms": "ujian"
+  },
+  {
+   "gloss": "THEY",
+   "en": "they",
+   "ms": "mereka"
+  },
+  {
+   "gloss": "THICK",
+   "en": "thick",
+   "ms": "tebal"
+  },
+  {
+   "gloss": "THIN",
+   "en": "thin",
+   "ms": "nipis"
+  },
+  {
+   "gloss": "THING",
+   "en": "thing",
+   "ms": "benda"
+  },
+  {
+   "gloss": "THINK",
+   "en": "think",
+   "ms": "fikir"
+  },
+  {
+   "gloss": "THINK NONSENSE",
+   "en": "think nonsense",
+   "ms": "fikir bukan-bukan"
+  },
+  {
+   "gloss": "THIRSTY",
+   "en": "thirsty",
+   "ms": "dahaga"
+  },
+  {
+   "gloss": "THIRTEEN",
+   "en": "13",
+   "ms": "13"
+  },
+  {
+   "gloss": "THREATEN",
+   "en": "threaten",
+   "ms": "ugut"
+  },
+  {
+   "gloss": "THREE",
+   "en": "3",
+   "ms": "3"
+  },
+  {
+   "gloss": "THROW",
+   "en": "throw",
+   "ms": "baling"
+  },
+  {
+   "gloss": "TICKET",
+   "en": "ticket",
+   "ms": "tiket"
+  },
+  {
+   "gloss": "TIDY",
+   "en": "tidy",
+   "ms": "kemas"
+  },
+  {
+   "gloss": "TIGER",
+   "en": "tiger",
+   "ms": "harimau"
+  },
+  {
+   "gloss": "TIRED",
+   "en": "tired",
+   "ms": "penat"
+  },
+  {
+   "gloss": "TITLE",
+   "en": "title",
+   "ms": "tajuk"
+  },
+  {
+   "gloss": "TO RECOGNIZE",
+   "en": "recognize",
+   "ms": "kenal"
+  },
+  {
+   "gloss": "TOOTHPASTE",
+   "en": "toothpaste",
+   "ms": "ubat gigi"
+  },
+  {
+   "gloss": "TORTOISE",
+   "en": "tortoise",
+   "ms": "kura-kura"
+  },
+  {
+   "gloss": "TOUCH",
+   "en": "touch",
+   "ms": "sentuh"
+  },
+  {
+   "gloss": "TOURIST",
+   "en": "tourist",
+   "ms": "pelancong"
+  },
+  {
+   "gloss": "TOURNAMENT / CONTEST",
+   "en": "tournament",
+   "ms": "kejohanan"
+  },
+  {
+   "gloss": "TOWEL",
+   "en": "towel",
+   "ms": "tuala"
+  },
+  {
+   "gloss": "TRAFFIC JAM",
+   "en": "traffic jam",
+   "ms": "jalan sesak"
+  },
+  {
+   "gloss": "TRAIN",
+   "en": "train",
+   "ms": "kereta api"
+  },
+  {
+   "gloss": "TRANSPARENT",
+   "en": "transparent",
+   "ms": "lut sinar"
+  },
+  {
+   "gloss": "TRANSPORTATION",
+   "en": "transport",
+   "ms": "pengangkutan"
+  },
+  {
+   "gloss": "TRICK",
+   "en": "trick",
+   "ms": "helah"
+  },
+  {
+   "gloss": "TRUST",
+   "en": "trust",
+   "ms": "percaya"
+  },
+  {
+   "gloss": "TRY",
+   "en": "try",
+   "ms": "cuba"
+  },
+  {
+   "gloss": "TUDUNG",
+   "en": "tudung",
+   "ms": "tudung"
+  },
+  {
+   "gloss": "TWELVE",
+   "en": "12",
+   "ms": "12"
+  },
+  {
+   "gloss": "TWENTY",
+   "en": "20",
+   "ms": "20"
+  },
+  {
+   "gloss": "TWO",
+   "en": "2",
+   "ms": "2"
+  },
+  {
+   "gloss": "TYRE",
+   "en": "tyre",
+   "ms": "tayar"
+  },
+  {
+   "gloss": "UGLY",
+   "en": "ugly",
+   "ms": "hodoh"
+  },
+  {
+   "gloss": "UMBRELLA",
+   "en": "umbrella",
+   "ms": "payung"
+  },
+  {
+   "gloss": "UNDERSTAND",
+   "en": "understand",
+   "ms": "faham"
+  },
+  {
+   "gloss": "UPDATE",
+   "en": "update",
+   "ms": "kemas kini"
+  },
+  {
+   "gloss": "UPRIGHT",
+   "en": "upright",
+   "ms": "tegak"
+  },
+  {
+   "gloss": "UPSET STOMACH / BLOATING",
+   "en": "upset stomach",
+   "ms": "sakit perut"
+  },
+  {
+   "gloss": "USE",
+   "en": "use",
+   "ms": "guna"
+  },
+  {
+   "gloss": "VAN",
+   "en": "van",
+   "ms": "van"
+  },
+  {
+   "gloss": "VARIOUS",
+   "en": "various",
+   "ms": "pelbagai"
+  },
+  {
+   "gloss": "VERY",
+   "en": "very",
+   "ms": "sangat"
+  },
+  {
+   "gloss": "VIDEO",
+   "en": "video",
+   "ms": "video"
+  },
+  {
+   "gloss": "VIEW",
+   "en": "view",
+   "ms": "pemandangan"
+  },
+  {
+   "gloss": "VISA",
+   "en": "visa",
+   "ms": "visa"
+  },
+  {
+   "gloss": "VOCATIONAL",
+   "en": "vocational",
+   "ms": "vokasional"
+  },
+  {
+   "gloss": "VOICE",
+   "en": "voice",
+   "ms": "suara"
+  },
+  {
+   "gloss": "VOLLEYBALL",
+   "en": "volleyball",
+   "ms": "bola tampar"
+  },
+  {
+   "gloss": "VOLUNTEER",
+   "en": "volunteer",
+   "ms": "sukarelawan"
+  },
+  {
+   "gloss": "VOTE",
+   "en": "vote",
+   "ms": "undi"
+  },
+  {
+   "gloss": "WAIT",
+   "en": "wait",
+   "ms": "tunggu"
+  },
+  {
+   "gloss": "WAITER / WAITRESS",
+   "en": "waiter",
+   "ms": "pelayan"
+  },
+  {
+   "gloss": "WAKE UP(FROM SLEEP)",
+   "en": "wake up",
+   "ms": "bangun tidur"
+  },
+  {
+   "gloss": "WALK",
+   "en": "walk",
+   "ms": "berjalan"
+  },
+  {
+   "gloss": "WASH",
+   "en": "wash",
+   "ms": "basuh"
+  },
+  {
+   "gloss": "WASHING MACHINE",
+   "en": "washing machine",
+   "ms": "mesin basuh"
+  },
+  {
+   "gloss": "WATCH",
+   "en": "watch",
+   "ms": "tonton"
+  },
+  {
+   "gloss": "WATER",
+   "en": "water",
+   "ms": "air"
+  },
+  {
+   "gloss": "WEAK",
+   "en": "weak",
+   "ms": "lemah"
+  },
+  {
+   "gloss": "WEAR(SHIRT)",
+   "en": "wear",
+   "ms": "pakai"
+  },
+  {
+   "gloss": "WEAR(TROUSER / SKIRT)",
+   "en": "wear",
+   "ms": "pakai"
+  },
+  {
+   "gloss": "WELFARE",
+   "en": "welfare",
+   "ms": "kebajikan"
+  },
+  {
+   "gloss": "WET",
+   "en": "wet",
+   "ms": "basah"
+  },
+  {
+   "gloss": "WHEEL CHAIR",
+   "en": "wheelchair",
+   "ms": "kerusi roda"
+  },
+  {
+   "gloss": "WHERE",
+   "en": "where",
+   "ms": "di mana"
+  },
+  {
+   "gloss": "WHISPER",
+   "en": "whisper",
+   "ms": "bisik"
+  },
+  {
+   "gloss": "WHISTLE",
+   "en": "whistle",
+   "ms": "wisel"
+  },
+  {
+   "gloss": "WHITE",
+   "en": "white",
+   "ms": "putih"
+  },
+  {
+   "gloss": "WILT",
+   "en": "wilt",
+   "ms": "layu"
+  },
+  {
+   "gloss": "WIND",
+   "en": "wind",
+   "ms": "angin"
+  },
+  {
+   "gloss": "WOMAN",
+   "en": "woman",
+   "ms": "perempuan"
+  },
+  {
+   "gloss": "WOOD",
+   "en": "wood",
+   "ms": "kayu"
+  },
+  {
+   "gloss": "WORD",
+   "en": "word",
+   "ms": "perkataan"
+  },
+  {
+   "gloss": "WORK",
+   "en": "work",
+   "ms": "kerja"
+  },
+  {
+   "gloss": "WORN OUT",
+   "en": "worn out",
+   "ms": "lusuh"
+  },
+  {
+   "gloss": "WORRIED",
+   "en": "worried",
+   "ms": "risau"
+  },
+  {
+   "gloss": "WORRY",
+   "en": "worry",
+   "ms": "bimbang"
+  },
+  {
+   "gloss": "WRAP",
+   "en": "wrap",
+   "ms": "balut"
+  },
+  {
+   "gloss": "WRITE",
+   "en": "write",
+   "ms": "tulis"
+  },
+  {
+   "gloss": "WRITTEN DOWN",
+   "en": "written down",
+   "ms": "dicatat"
+  },
+  {
+   "gloss": "WRONG",
+   "en": "wrong",
+   "ms": "salah"
+  },
+  {
+   "gloss": "YELLOW",
+   "en": "yellow",
+   "ms": "kuning"
+  }
+ ],
+ "source": "Trained on MySign (huggingface.co/datasets/mysigner/MySign), CC BY-NC-SA 4.0",
+ "license": "CC BY-NC-SA 4.0"
+}

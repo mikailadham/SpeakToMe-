@@ -1,0 +1,4 @@
+# Sign recognition training. The model is small, so the CPU build of PyTorch is enough:
+#   pip install -r ml/signs/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.5
+numpy>=2.0

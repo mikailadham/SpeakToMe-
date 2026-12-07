@@ -1,13 +1,30 @@
 <script lang="ts">
-  import { onDestroy } from "svelte";
-  import type { HolisticLandmarker } from "@mediapipe/tasks-vision";
+  import { onDestroy, untrack } from "svelte";
+  import type { HolisticLandmarker, HolisticLandmarkerResult } from "@mediapipe/tasks-vision";
   import type { Key } from "../lib/i18n";
-  import { countHands, drawHolistic, loadHolisticLandmarker } from "../lib/vision/holistic";
+  import { countHands, drawHolistic, loadHolisticLandmarker, type CameraStatus } from "../lib/vision/holistic";
 
-  let { t }: { t: (key: Key) => string } = $props();
+  type Status = CameraStatus;
 
-  type Status = "off" | "starting" | "on" | "error";
+  let {
+    t,
+    signing = false,
+    onframe,
+    onstatus,
+  }: {
+    t: (key: Key) => string;
+    /** Shows that a sign is being read. */
+    signing?: boolean;
+    /** Every tracked frame, with the video's size in pixels and the time in milliseconds. */
+    onframe?: (result: HolisticLandmarkerResult, width: number, height: number, time: number) => void;
+    onstatus?: (status: CameraStatus) => void;
+  } = $props();
   let status = $state<Status>("off");
+  $effect(() => {
+    const current = status;
+    // Only status changes should call back, not state the handler happens to read.
+    untrack(() => onstatus?.(current));
+  });
   let errorKey = $state<Key | undefined>();
   let fps = $state(0);
   let hands = $state(0);
@@ -80,6 +97,7 @@
       const ctx = canvas.getContext("2d");
       if (ctx) drawHolistic(ctx, result, colors());
       hands = countHands(result);
+      onframe?.(result, video.videoWidth, video.videoHeight, now);
       if (lastFrameAt) {
         const instant = 1000 / (now - lastFrameAt);
         fps = fps ? fps * 0.9 + instant * 0.1 : instant;
@@ -110,9 +128,12 @@
     {#if status === "starting"}
       <p class="overlay">{t("camera.loading")}</p>
     {/if}
+    {#if status === "on" && signing}
+      <p class="signing">{t("signs.reading")}</p>
+    {/if}
     {#if status === "on"}
       <p class="stats" aria-live="off">
-        {t("camera.hands")}: {hands}{#if fps >= 1} · {Math.round(fps)} fps{/if}
+        {t("camera.hands")}: {hands}{#if fps >= 1}{` · ${Math.round(fps)} fps`}{/if}
       </p>
     {/if}
   </div>
@@ -181,6 +202,20 @@
     color: #fff;
     font-size: 0.8rem;
     font-variant-numeric: tabular-nums;
+  }
+
+  .signing {
+    position: absolute;
+    top: 0.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 0.25rem 0.8rem;
+    border-radius: 999px;
+    background: var(--brand);
+    color: var(--brand-ink);
+    font-size: 0.85rem;
+    font-weight: 700;
   }
 
   .row {
