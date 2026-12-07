@@ -1,6 +1,6 @@
 # Speak To Me: Plan
 
-Speak To Me is a free, non-commercial phone web app for the Deaf and hearing communities. It does two things:
+Speak To Me is a free, open-source, non-commercial phone web app for the Deaf and hearing communities. Anyone can contribute: see [CONTRIBUTING.md](../CONTRIBUTING.md). It does two things:
 
 - **Talk:** face-to-face conversation between a hearing person and a Deaf signer. The camera reads signing in ASL or Malaysian Sign Language (Bahasa Isyarat Malaysia, BIM) and turns it into text and speech. The hearing person's speech appears as live captions for the signer.
 - **Learn:** a 3D signing avatar, built with three.js, that teaches signs. Learners can practise in front of the camera and get feedback.
@@ -17,8 +17,10 @@ Speak To Me is a free, non-commercial phone web app for the Deaf and hearing com
 
 | Topic | Decision |
 |---|---|
-| Purpose | Free and non-commercial, for community use |
+| Purpose | Free, non-commercial and open source, for community use |
+| Licenses | Code: MIT. Data, avatar clips and models derived from MySign: CC BY-NC-SA 4.0 |
 | Sign languages | ASL and BIM |
+| First training data | BIM: MySign. ASL: PopSign (MySign has no ASL) |
 | Spoken and written languages | English and Bahasa Melayu |
 | Platform | Phone web app, installable as a PWA |
 | Framework | Astro 7 with Svelte 5 islands |
@@ -56,7 +58,7 @@ The camera video never leaves the phone. Hand tracking, sign recognition and ava
 - `/api/compose` turns a gloss sequence into a natural English or Malay sentence, for example "I'm going to the store tomorrow." It calls Claude Haiku 5.5 (`claude-haiku-5-5`) for low latency. The raw glosses always stay visible, so a composed sentence never silently changes what was signed.
 - `/api/stt` is the fallback speech-to-text route. The provider is chosen in Phase 0 based on Malay quality.
 - `/api/health` is Railway's health check.
-- `/ws` (Phase 5) relays messages between two phones in a shared room.
+- `/ws` (Phase 6) relays messages between two phones in a shared room.
 - Requests are rate-limited. Conversation content is not stored.
 
 ### Headers and static files
@@ -92,16 +94,19 @@ SpeakToMe-/
 │  ├─ avatar/                 # the project's VRM avatar
 │  ├─ signs/                  # compressed animation clips, one per sign
 │  └─ manifest.webmanifest
-├─ ml/                        # Python pipeline
-│  ├─ datasets/               # download scripts and license notes (data is gitignored)
-│  ├─ extract_landmarks.py    # same MediaPipe model as the web app
+├─ ml/                        # Python pipeline (see ml/README.md)
+│  ├─ mysign/                 # MySign FBX to landmarks, and plots (done)
+│  ├─ popsign/                # PopSign video to landmarks, same MediaPipe model as the app
+│  ├─ augment.py              # virtual camera, body proportions, noise, speed, mirroring
 │  ├─ train.py
 │  ├─ export_onnx.py
 │  ├─ avatar/                 # headless Blender scripts: FBX to clips, retargeting
-│  └─ configs/                # asl_fingerspell, asl_isolated, bim_isolated
-└─ docs/
-   ├─ PLAN.md
-   └─ COMMUNITY.md
+│  └─ data/                   # downloads and generated data (gitignored)
+├─ docs/
+│  ├─ PLAN.md
+│  └─ COMMUNITY.md
+├─ CONTRIBUTING.md
+└─ LICENSE                    # MIT, for the code
 ```
 
 ## Data and models
@@ -123,19 +128,18 @@ SpeakToMe-/
 | Dataset | Language | Contents | License |
 |---|---|---|---|
 | [MySign](https://huggingface.co/datasets/mysigner/MySign) | BIM | Motion capture of 1,000 glosses, 5,000 samples, by five Deaf native signers. FBX files on an SMPL-X skeleton | CC BY-NC-SA 4.0 |
-| [3D-LEX v1.0](https://arxiv.org/abs/2409.01901) | ASL (and Sign Language of the Netherlands) | Motion-capture sign lexicon | CC BY 4.0 (check format and coverage) |
+| [3D-LEX v1.0](https://arxiv.org/abs/2409.01901) | ASL (and Sign Language of the Netherlands) | Motion capture of 1,000 ASL signs, about one recording per sign, with hand gloves and face tracking | CC BY 4.0 (check the download's own terms) |
 
 ### Licensing
 
 - **Non-commercial is not the same as research.** Speak To Me is free and non-commercial, which fits PopSign, 3D-LEX and MySign. ASL Citizen and BIM-SSD are limited to research. They can be used for experiments, and before shipping a model trained on them we email the authors and ask for permission for a free community app.
-- **MySign is share-alike.** Sign clips converted from MySign are published under CC BY-NC-SA 4.0 with credit to its authors. The app's code can still use its own license.
-- **SMPL-X is separate.** MySign's motion is on an SMPL-X skeleton. The SMPL-X body mesh has its own restrictive license, so we retarget the motion onto our own VRM avatar and never ship the SMPL-X mesh.
+- **MySign is share-alike.** Landmarks, avatar clips and models derived from MySign are published under CC BY-NC-SA 4.0 with credit to its authors. The app's code is MIT.
+- **SMPL-X is separate.** Each MySign file includes an SMPL-X body mesh, which has its own restrictive license. We use it offline only, to locate fingertips and facial points, and retarget the motion onto our own VRM avatar. The SMPL-X mesh is never shipped.
 - **Social media is not a dataset.** Videos from TikTok, YouTube or the BIM Sign Bank are not downloaded for training or animation without written permission from their owners.
 
 ### Notes
 
-- **BIM has far less recognition data than ASL.** Two answers: pretrain on ASL and fine-tune on BIM (BIM is historically related to ASL), and collect our own BIM data with Deaf signers who consent, ideally through a Deaf organization.
-- **MySign helps recognition too.** Its 1,000 glosses can be rendered from many camera angles to make extra training landmarks for the BIM recognizer. Real camera data still decides the evaluation.
+- **BIM has far less recognition data than ASL.** MySign gives a start (see the [training plan](#training-plan)). Beyond that: pretrain on ASL and fine-tune on BIM (BIM is historically related to ASL), and collect our own BIM data with Deaf signers who consent, ideally through a Deaf organization.
 - **Landmark versions must match.** The Kaggle sets were extracted with an older MediaPipe Holistic. Before training on them, check that their landmark layout matches `HolisticLandmarker`'s output, or re-extract from video where video exists (PopSign, ASL Citizen).
 
 ### Collecting our own data
@@ -148,11 +152,45 @@ An in-app "Contribute" recorder shows a sign to perform, records landmarks only 
 - **Isolated signs:** a window of about 30 to 60 frames, then a 1D-convolution and transformer classifier.
 - **Shared backbone** across ASL and BIM, with one output head per language.
 
+### Training plan
+
+MySign comes first for BIM. MySign has no ASL, so ASL recognition starts from PopSign, which is real phone-camera video under CC BY 4.0.
+
+**BIM from MySign.** The converter is done: `ml/mysign/convert.py` turns each recording into the same hand and body points MediaPipe reports from a camera (see [ml/README.md](../ml/README.md)). What the conversion showed:
+
+- 5 Deaf signers × 1,000 signs, one recording each: five examples per sign.
+- All five recordings are fitted to the same standard body, so body size never varies.
+- Each clip starts and ends with the arms resting.
+- No facial expressions and no fingerspelling alphabet (numbers one to ten are included).
+
+The steps:
+
+1. Convert all 5,000 recordings (about 75 minutes on 4 cores; the 150 GB download is streamed one file at a time).
+2. Trim the resting frames at the start and end of each clip.
+3. Make the clean motion capture look like a phone camera's output, with fresh random variations every epoch:
+   - a virtual camera at random height, distance and angle (up to about 30° to the side), with points projected the way MediaPipe reports them;
+   - random arm, hand and finger lengths, since all five signers share one body;
+   - MediaPipe-like noise and jitter, and frames where a hand goes missing;
+   - signing speed from 0.8× to 1.25×;
+   - mirroring, for left-handed signers.
+4. Train the 1D-convolution and transformer classifier on all 1,000 signs.
+5. Evaluate by holding out one signer at a time: train on four, test on the fifth, five times over.
+6. Test on real phone video of Deaf BIM signers before claiming any accuracy.
+7. Ship only signs that do well on real video, starting with the most useful ones.
+
+With five examples per sign and no real camera data in training, the first model will do worse on real phones than in held-out testing. It is a starting point; recordings from the Contribute recorder improve it.
+
+**ASL from PopSign.** 250 signs filmed by many signers on phone selfie cameras. It needs no camera simulation. Landmarks are extracted with the same `HolisticLandmarker` model the app uses.
+
+**Learn clips.** MySign for BIM and 3D-LEX for ASL. 3D-LEX has about one recording per sign: enough for the avatar, too few for recognition.
+
+**Fingerspelling.** ASL: the Google ASL Fingerspelling set (check its terms). BIM: needs its own recordings, once BIM signers confirm the handshapes.
+
 ### Avatar clip pipeline
 
 1. A headless Blender script imports each MySign FBX file.
 2. It retargets the motion from the SMPL-X skeleton to the VRM humanoid skeleton, fingers included.
-3. It exports a compact clip: bone rotations at 30 fps, quantized, plus facial expression weights if the source has them.
+3. It exports a compact clip: bone rotations at 30 fps, quantized. MySign has no facial expressions, so BIM clips start with a neutral face. Facial grammar needs another source later, such as face tracking of Deaf signers who consent.
 4. A Deaf reviewer approves each clip before it ships. Rejected clips are listed with the reason.
 
 ### Evaluation
@@ -168,7 +206,7 @@ An in-app "Contribute" recorder shows a sign to perform, records landmarks only 
 
 - **Table mode (default, one phone).** The phone stands between the two people with the screen and front camera facing the signer. The signer sees live captions of the hearing person's speech, plus what the app understood from their signing so they can correct it. The hearing person hears the translation spoken aloud.
 - **Hold mode.** The hearing person points the rear camera at the signer and reads the translation, then taps to turn the screen toward the signer for captions.
-- **Two-phone mode (Phase 5).** Each person uses their own phone, joined by scanning a QR code.
+- **Two-phone mode (Phase 6).** Each person uses their own phone, joined by scanning a QR code.
 - **Always on screen:** confidence, tappable alternative guesses, undo, a phrase board of common phrases, and a keyboard.
 - **Language pairs:** ASL with English, and BIM with Malay or English.
 
@@ -194,12 +232,15 @@ An in-app "Contribute" recorder shows a sign to perform, records landmarks only 
 
 ## Phases
 
+The app track (Phases 1 and 6) and the machine learning track (Phases 2 to 5) can run side by side, with different contributors on each.
+
 ### Phase 0: Spikes (remove the biggest unknowns first)
 
 - Deploy Astro 7 with Svelte, the Node adapter and `server.mjs` to Railway, and confirm the camera works over HTTPS on a phone.
 - Run MediaPipe Holistic in a worker and measure frame rate on a mid-range Android phone and an iPhone. The goal is at least 20 fps.
 - Test the Web Speech API with `en-US` and `ms-MY` on Android Chrome and iOS Safari. Malay support on iOS Safari is unconfirmed, so if it fails, choose the `/api/stt` provider.
-- Avatar spike: convert one MySign FBX file, retarget it to a VRM avatar, and play it in Threlte on a phone. Check that the fingers are accurate and whether facial data is included.
+- Avatar spike: retarget one MySign recording to a VRM avatar and play it in Threlte on a phone. Check that the fingers are accurate.
+- **Done:** MySign conversion. `ml/mysign/convert.py` reads the FBX files and writes MediaPipe-style landmarks; tested on 10 recordings.
 - Contact the Deaf organizations and creators in [COMMUNITY.md](COMMUNITY.md).
 
 **Done when:** a deployed page draws landmarks over the live camera, shows live captions, and plays one BIM sign on the avatar.
@@ -211,38 +252,45 @@ An in-app "Contribute" recorder shows a sign to perform, records landmarks only 
 
 **Done when:** a Deaf person and a hearing person can hold a conversation with captions and typing.
 
-### Phase 2: Learn
+### Phase 2: MySign pipeline and Learn (BIM)
 
-- Clip pipeline for all MySign glosses, with Deaf review.
+- Convert all 5,000 MySign recordings to landmarks.
+- Avatar clip pipeline for all 1,000 signs, with Deaf review.
 - Dictionary, sign pages and topic lessons in BIM.
-- ASL lessons from 3D-LEX, if its format and coverage suit.
 
 **Done when:** at least 100 reviewed BIM signs are live with lessons.
 
-### Phase 3: Fingerspelling
+### Phase 3: BIM sign recognition from MySign
+
+- Camera simulation and augmentation (`ml/augment.py`), then training on all 1,000 signs, following the [training plan](#training-plan).
+- Held-out-signer evaluation, then a real phone-video test set recorded with Deaf BIM signers.
+- Export to ONNX, sign boundary detection, and the confidence and alternatives UI in Talk.
+- Practice mode in Learn, using the same recognizer.
+- The consent-based Contribute recorder, so real recordings can improve the model.
+
+**Done when:** accuracy on real phone video is measured, and Deaf testers have used it in real conversations.
+
+### Phase 4: ASL
+
+- ASL recognition from PopSign (250 signs), sharing the backbone with BIM.
+- ASL Learn clips from 3D-LEX, if its format suits.
+
+**Done when:** ASL accuracy on unseen signers is measured and ASL lessons are live.
+
+### Phase 5: Fingerspelling
 
 - ASL letter model with CTC decoding and word suggestions.
-- BIM fingerspelling. Sources disagree on how closely BIM's manual alphabet follows ASL's, so confirm each handshape with BIM signers before reusing the ASL model.
+- BIM fingerspelling. Sources disagree on how closely BIM's manual alphabet follows ASL's, and MySign doesn't include it, so this needs BIM signers to confirm handshapes and record examples.
 
-**Done when:** letter accuracy on unseen signers is measured and meets the target set in Phase 0.
+**Done when:** letter accuracy on unseen signers is measured.
 
-### Phase 4: Isolated signs and Practice
-
-- ASL model for 250 signs (Google ISLR and PopSign).
-- BIM model pretrained on ASL and fine-tuned on BIM-SIGN Pose, MySign renders and collected data. Start with about 100 high-value conversational signs: greetings, yes and no, help, thank you, pain, toilet, hospital, numbers, time, family, food.
-- Sign boundary detection and the confidence and alternatives UI.
-- Practice mode in Learn, using the same recognizer.
-- The consent-based Contribute recorder.
-
-**Done when:** top-5 accuracy on unseen signers is measured, and Deaf testers have used it in real conversations.
-
-### Phase 5: Sentences and two phones
+### Phase 6: Sentences and two phones
 
 - `/api/compose` for natural English and Malay sentences, with glosses always visible.
 - Two-phone rooms over WebSockets.
 - Vocabulary growth from collected data.
 
-### Phase 6: Continuous signing (research track)
+### Phase 7: Continuous signing (research track)
 
 - Sequence models over continuous landmark streams, using BIM-SSD V2 for research experiments.
 - Stays behind a feature flag until it beats the isolated-sign pipeline in real tests.
@@ -251,9 +299,10 @@ An in-app "Contribute" recorder shows a sign to perform, records landmarks only 
 
 | Risk | Response |
 |---|---|
+| Only five recordings per BIM sign, all on one body shape | Camera simulation, body-proportion augmentation, ASL pretraining, and real recordings from the Contribute recorder |
+| Motion capture is cleaner than phone video, so test scores flatter the model | Judge accuracy only on real phone video of Deaf signers |
 | Accuracy drops across signers, lighting, skin tones and camera angles | Signer-independent evaluation and diverse data collection |
-| Too little BIM recognition data | Transfer from ASL, MySign renders, and our own collection |
-| Avatar signs look wrong or stiff | Motion capture from Deaf signers, retargeting checks, Deaf review before release |
+| Avatar signs look wrong or stiff, and MySign has no facial expressions | Motion capture from Deaf signers, retargeting checks, Deaf review before release, facial data added later |
 | Dataset licenses | Ask research-only dataset authors for permission; keep license notes per dataset |
 | No Deaf collaborators yet | Outreach in Phase 0 (see COMMUNITY.md); don't ship Talk or Learn without Deaf testing |
 | Phone performance and battery | Worker thread, lower resolution, adaptive frame rate, quantized models and clips |
@@ -262,5 +311,5 @@ An in-app "Contribute" recorder shows a sign to perform, records landmarks only 
 
 ## Open questions
 
-1. Should the code be open source? An open license (MIT, for example) suits a free community project and makes it easier for Deaf developers to contribute.
-2. Is there a budget to pay Deaf testers and reviewers for their time? If not, what can be offered instead (credit, vouchers, co-ownership of the project)?
+1. Is there a budget to pay Deaf testers and reviewers for their time? If not, what can be offered instead (credit, vouchers, a say in the project's direction)?
+2. Who will record the first real phone-video BIM test set? Until Deaf signers join, real-world accuracy can't be measured.
