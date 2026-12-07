@@ -1,7 +1,11 @@
 # Speak To Me
 
-A phone web app for face-to-face conversation between hearing people and Deaf signers. It reads ASL and Malaysian Sign Language (BIM) through the camera and turns them into text and speech, and it turns spoken English or Malay into live captions.
+A free, non-commercial phone web app for the Deaf and hearing communities.
 
-Built with Astro 7 and deployed on Railway. Sign recognition runs entirely in the browser, so camera video never leaves the phone.
+- **Talk:** reads ASL and Malaysian Sign Language (BIM) through the camera and turns them into text and speech, and turns spoken English or Malay into live captions.
+- **Learn:** a 3D avatar, animated from motion capture of Deaf signers, teaches signs and checks your practice through the camera.
 
-See [docs/PLAN.md](docs/PLAN.md) for the architecture, data sources and phased roadmap.
+Built with Astro 7, Svelte and three.js (Threlte), and deployed on Railway. Recognition runs entirely in the browser, so camera video never leaves the phone.
+
+- [docs/PLAN.md](docs/PLAN.md): architecture, data sources and phased roadmap
+- [docs/COMMUNITY.md](docs/COMMUNITY.md): working with Deaf signers and organizations

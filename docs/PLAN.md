@@ -1,30 +1,36 @@
 # Speak To Me: Plan
 
-Speak To Me is a phone web app for face-to-face conversation between a hearing person and a Deaf signer. The camera reads signing in ASL or Malaysian Sign Language (Bahasa Isyarat Malaysia, BIM) and turns it into text and speech. The hearing person's speech appears as live captions for the signer.
+Speak To Me is a free, non-commercial phone web app for the Deaf and hearing communities. It does two things:
+
+- **Talk:** face-to-face conversation between a hearing person and a Deaf signer. The camera reads signing in ASL or Malaysian Sign Language (Bahasa Isyarat Malaysia, BIM) and turns it into text and speech. The hearing person's speech appears as live captions for the signer.
+- **Learn:** a 3D signing avatar, built with three.js, that teaches signs. Learners can practise in front of the camera and get feedback.
 
 ## Expectations
 
 - No system today reliably translates natural, continuous signing. Much of a sign language's grammar is carried by facial expression, body movement and the use of space, not only by hand shapes.
-- Version 1 therefore recognizes fingerspelling and a fixed vocabulary of signs well. It shows how confident it is and always offers fallbacks: a phrase board and typing. It grows from there.
-- The app is built with Deaf ASL and BIM signers, not only for them. They take part in design, testing and paid data collection.
+- Version 1 of Talk therefore recognizes fingerspelling and a fixed vocabulary of signs well. It shows how confident it is and always offers fallbacks: a phrase board and typing. It grows from there.
+- Signing avatars are often criticized by Deaf people as stiff and missing facial grammar. Learn uses motion captured from Deaf native signers, and Deaf reviewers check the animations before they ship.
+- The app is built with Deaf ASL and BIM signers, not only for them. See [COMMUNITY.md](COMMUNITY.md).
 - The app is a conversation aid, not an interpreter. In medical, legal and other high-stakes settings it says so and points to professional interpreters.
 
-## Decisions so far
+## Decisions
 
 | Topic | Decision |
 |---|---|
+| Purpose | Free and non-commercial, for community use |
 | Sign languages | ASL and BIM |
-| Spoken and written languages | English and Bahasa Melayu (assumed, see open questions) |
+| Spoken and written languages | English and Bahasa Melayu |
 | Platform | Phone web app, installable as a PWA |
-| Framework | Astro 7 |
+| Framework | Astro 7 with Svelte 5 islands |
+| 3D | three.js through Threlte (`@threlte/core`, `@threlte/extras`) |
 | Hosting | Railway |
 | Direction | Two-way: signs to text and speech, speech to captions |
 
 ## Architecture
 
-The camera video never leaves the phone. Hand tracking and sign recognition run in the browser, and the server stays thin. This keeps signers' video private, keeps latency low, and keeps Railway costs small.
+The camera video never leaves the phone. Hand tracking, sign recognition and avatar rendering all run in the browser, and the server stays thin. This keeps signers' video private, keeps latency low, and keeps Railway costs small.
 
-### In the browser
+### Talk, in the browser
 
 1. **Camera.** `getUserMedia` with the front camera at about 640×480 and 30 fps. Camera and microphone access need HTTPS, which Railway's domain provides.
 2. **Vision worker.** MediaPipe `HolisticLandmarker` from `@mediapipe/tasks-vision`, running in a Web Worker in `VIDEO` mode. Each frame yields hand, pose and face landmarks. Only the points the model uses are kept: both hands, upper-body pose, and lip and eyebrow points from the face.
@@ -35,18 +41,27 @@ The camera video never leaves the phone. Hand tracking and sign recognition run 
 7. **Speech out.** `speechSynthesis` with English (`en-US`) and Malay (`ms-MY`) voices.
 8. **Speech in.** The Web Speech API (`SpeechRecognition`, or `webkitSpeechRecognition` on Safari) with `en-US` or `ms-MY`. Where it is missing or the language is unsupported, audio goes to `/api/stt` instead.
 
+### Learn, in the browser
+
+- **Avatar.** A rigged humanoid in VRM format, loaded with `@pixiv/three-vrm` inside a Threlte scene. VRM avatars have full finger bones and facial expression blendshapes, both of which signing needs. The avatar is made for this project (for example in VRoid Studio), so its license is ours.
+- **Sign clips.** Each sign is a short animation clip of bone rotations, loaded on demand. Clips come from motion capture of Deaf signers (see [Data and models](#data-and-models)), converted offline and retargeted to the avatar's skeleton.
+- **Viewer controls.** Play, loop, slow motion (0.25× to 1×), orbit the camera, close-up on the hands, and a mirror toggle so the learner can copy the avatar like a reflection.
+- **Practice.** The learner signs to the camera. The Talk recognizer checks the sign, and the learner's hand landmarks are drawn over a ghost of the reference so differences in handshape, position and movement are visible.
+- **Lessons.** Signs grouped into topics (greetings, family, numbers, food, emergencies) in both BIM and ASL. Progress is stored on the device.
+- **Islands.** The 3D view is a Svelte island with `client:only="svelte"`, since WebGL needs the browser. The rest of each Learn page is prerendered, so the dictionary pages load fast and can be found by search engines.
+
 ### On the server (Astro 7 on Railway)
 
 - `@astrojs/node` in `middleware` mode, mounted in a small custom Node server (`server.mjs`). This lets one process set response headers for every file, serve Astro, and later host WebSockets. Pages are prerendered; API routes are rendered on demand.
 - `/api/compose` turns a gloss sequence into a natural English or Malay sentence, for example "I'm going to the store tomorrow." It calls Claude Haiku 5.5 (`claude-haiku-5-5`) for low latency. The raw glosses always stay visible, so a composed sentence never silently changes what was signed.
 - `/api/stt` is the fallback speech-to-text route. The provider is chosen in Phase 0 based on Malay quality.
 - `/api/health` is Railway's health check.
-- `/ws` (Phase 4) relays messages between two phones in a shared room.
+- `/ws` (Phase 5) relays messages between two phones in a shared room.
 - Requests are rate-limited. Conversation content is not stored.
 
 ### Headers and static files
 
-Multi-threaded WASM in ONNX Runtime Web is faster with cross-origin isolation: `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`. `server.mjs` sets both on every response. Because COEP blocks cross-origin files without the right headers, the MediaPipe WASM, the `.task` model and the ONNX models are self-hosted under `public/` rather than loaded from a CDN. Model files carry a content hash in their name and long cache headers, and a service worker caches them, so recognition keeps working on a weak connection after the first load.
+Multi-threaded WASM in ONNX Runtime Web is faster with cross-origin isolation: `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`. `server.mjs` sets both on every response. Because COEP blocks cross-origin files without the right headers, the MediaPipe WASM, the `.task` model, the ONNX models, the avatar and the sign clips are all self-hosted under `public/` rather than loaded from a CDN. These files carry a content hash in their name and long cache headers, and a service worker caches them, so recognition and saved lessons keep working on a weak connection.
 
 ## Repository layout
 
@@ -59,30 +74,39 @@ SpeakToMe-/
 │  ├─ pages/
 │  │  ├─ index.astro          # landing and language choice
 │  │  ├─ talk.astro           # conversation screen
+│  │  ├─ learn/               # lesson list and one page per sign
 │  │  └─ api/                 # compose.ts, stt.ts, health.ts
-│  ├─ components/             # UI islands
+│  ├─ components/             # Svelte islands
+│  │  └─ avatar/              # Threlte scene, VRM loader, clip player
 │  ├─ lib/
 │  │  ├─ vision/              # camera, worker, landmark normalization
 │  │  ├─ recognition/         # ONNX runner, sign boundaries, decoders
 │  │  ├─ speech/              # speech-to-text and text-to-speech wrappers
+│  │  ├─ avatar/              # clip format, retarget maps, practice comparison
 │  │  └─ i18n/                # English and Malay strings
+│  ├─ content/                # lesson and sign metadata (Astro content collections)
 │  └─ middleware.ts
 ├─ public/
 │  ├─ models/                 # versioned *.onnx files and vocabularies
 │  ├─ mediapipe/              # WASM files and holistic_landmarker.task
+│  ├─ avatar/                 # the project's VRM avatar
+│  ├─ signs/                  # compressed animation clips, one per sign
 │  └─ manifest.webmanifest
-├─ ml/                        # Python training pipeline
+├─ ml/                        # Python pipeline
 │  ├─ datasets/               # download scripts and license notes (data is gitignored)
 │  ├─ extract_landmarks.py    # same MediaPipe model as the web app
 │  ├─ train.py
 │  ├─ export_onnx.py
+│  ├─ avatar/                 # headless Blender scripts: FBX to clips, retargeting
 │  └─ configs/                # asl_fingerspell, asl_isolated, bim_isolated
-└─ docs/PLAN.md
+└─ docs/
+   ├─ PLAN.md
+   └─ COMMUNITY.md
 ```
 
 ## Data and models
 
-### Datasets
+### Datasets for recognition (Talk)
 
 | Dataset | Language | Contents | License |
 |---|---|---|---|
@@ -94,13 +118,29 @@ SpeakToMe-/
 | [BIM-SIGN Pose](https://zenodo.org/records/21631884) | BIM | MediaPipe Holistic poses for 117 glosses | Check the Zenodo record |
 | [MyWSL2023](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10439288/) | BIM | 3,500 images of 10 static words | Check the paper |
 
-- **BIM has far less data than ASL.** Two answers: pretrain on ASL and fine-tune on BIM (BIM is historically related to ASL), and collect our own BIM data with Deaf signers, paid and with consent, ideally through a Deaf organization such as the Malaysian Federation of the Deaf.
-- **Licenses decide what can ship.** If Speak To Me will ever earn money, the research-only and non-commercial datasets can be used for experiments but not for the shipped models.
+### Datasets for the avatar (Learn)
+
+| Dataset | Language | Contents | License |
+|---|---|---|---|
+| [MySign](https://huggingface.co/datasets/mysigner/MySign) | BIM | Motion capture of 1,000 glosses, 5,000 samples, by five Deaf native signers. FBX files on an SMPL-X skeleton | CC BY-NC-SA 4.0 |
+| [3D-LEX v1.0](https://arxiv.org/abs/2409.01901) | ASL (and Sign Language of the Netherlands) | Motion-capture sign lexicon | CC BY 4.0 (check format and coverage) |
+
+### Licensing
+
+- **Non-commercial is not the same as research.** Speak To Me is free and non-commercial, which fits PopSign, 3D-LEX and MySign. ASL Citizen and BIM-SSD are limited to research. They can be used for experiments, and before shipping a model trained on them we email the authors and ask for permission for a free community app.
+- **MySign is share-alike.** Sign clips converted from MySign are published under CC BY-NC-SA 4.0 with credit to its authors. The app's code can still use its own license.
+- **SMPL-X is separate.** MySign's motion is on an SMPL-X skeleton. The SMPL-X body mesh has its own restrictive license, so we retarget the motion onto our own VRM avatar and never ship the SMPL-X mesh.
+- **Social media is not a dataset.** Videos from TikTok, YouTube or the BIM Sign Bank are not downloaded for training or animation without written permission from their owners.
+
+### Notes
+
+- **BIM has far less recognition data than ASL.** Two answers: pretrain on ASL and fine-tune on BIM (BIM is historically related to ASL), and collect our own BIM data with Deaf signers who consent, ideally through a Deaf organization.
+- **MySign helps recognition too.** Its 1,000 glosses can be rendered from many camera angles to make extra training landmarks for the BIM recognizer. Real camera data still decides the evaluation.
 - **Landmark versions must match.** The Kaggle sets were extracted with an older MediaPipe Holistic. Before training on them, check that their landmark layout matches `HolisticLandmarker`'s output, or re-extract from video where video exists (PopSign, ASL Citizen).
 
 ### Collecting our own data
 
-An in-app "Contribute" recorder shows a sign to perform, records landmarks only (never video), and uploads them with explicit consent. The same recorder grows both vocabularies over time.
+An in-app "Contribute" recorder shows a sign to perform, records landmarks only (never video), and uploads them with explicit consent. Contributors can see and delete what they gave.
 
 ### Models
 
@@ -108,21 +148,40 @@ An in-app "Contribute" recorder shows a sign to perform, records landmarks only 
 - **Isolated signs:** a window of about 30 to 60 frames, then a 1D-convolution and transformer classifier.
 - **Shared backbone** across ASL and BIM, with one output head per language.
 
+### Avatar clip pipeline
+
+1. A headless Blender script imports each MySign FBX file.
+2. It retargets the motion from the SMPL-X skeleton to the VRM humanoid skeleton, fingers included.
+3. It exports a compact clip: bone rotations at 30 fps, quantized, plus facial expression weights if the source has them.
+4. A Deaf reviewer approves each clip before it ships. Rejected clips are listed with the reason.
+
 ### Evaluation
 
 - Signer-independent splits: test signers never appear in training.
 - Top-1 and top-5 accuracy, per sign and overall.
-- Latency and frame rate on a mid-range Android phone and an iPhone.
-- Regular sessions with Deaf ASL and BIM testers in real conversations.
+- Latency and frame rate on a mid-range Android phone and an iPhone, for both recognition and avatar rendering.
+- Regular sessions with Deaf ASL and BIM testers in real conversations and lessons.
 
-## Conversation screen
+## Screens
+
+### Talk
 
 - **Table mode (default, one phone).** The phone stands between the two people with the screen and front camera facing the signer. The signer sees live captions of the hearing person's speech, plus what the app understood from their signing so they can correct it. The hearing person hears the translation spoken aloud.
 - **Hold mode.** The hearing person points the rear camera at the signer and reads the translation, then taps to turn the screen toward the signer for captions.
-- **Two-phone mode (Phase 4).** Each person uses their own phone, joined by scanning a QR code.
+- **Two-phone mode (Phase 5).** Each person uses their own phone, joined by scanning a QR code.
 - **Always on screen:** confidence, tappable alternative guesses, undo, a phrase board of common phrases, and a keyboard.
-- **Readability:** large text, high contrast, adjustable font size, usable in bright light.
 - **Language pairs:** ASL with English, and BIM with Malay or English.
+
+### Learn
+
+- A dictionary you can search in English and Malay, and lessons grouped by topic.
+- Each sign page has the avatar, the gloss, its meaning in English and Malay, and a Practice button.
+- From Talk, tapping a recognized sign opens its Learn page, so hearing users can learn the signs they see.
+
+### Both
+
+- Large text, high contrast, adjustable font size, usable in bright light.
+- Interface in English and Bahasa Melayu.
 
 ## Deploying on Railway
 
@@ -131,49 +190,59 @@ An in-app "Contribute" recorder shows a sign to perform, records landmarks only 
 - **`railway.json`** holds the build and start commands and the `/api/health` health check.
 - **Environment variables:** `ANTHROPIC_API_KEY` for `/api/compose`, and the speech-to-text provider's key if `/api/stt` needs one.
 - **HTTPS:** Railway's `*.up.railway.app` domain is HTTPS, which the camera and microphone need. Testing on a real phone during development also needs HTTPS, through a Railway preview deploy or a tunnel.
+- **Large files:** if the sign clips and models grow past what is comfortable in Git, move them to object storage behind the same domain so cross-origin isolation still works.
 
 ## Phases
 
 ### Phase 0: Spikes (remove the biggest unknowns first)
 
-- Deploy Astro 7 with the Node adapter and `server.mjs` to Railway, and confirm the camera works over HTTPS on a phone.
+- Deploy Astro 7 with Svelte, the Node adapter and `server.mjs` to Railway, and confirm the camera works over HTTPS on a phone.
 - Run MediaPipe Holistic in a worker and measure frame rate on a mid-range Android phone and an iPhone. The goal is at least 20 fps.
 - Test the Web Speech API with `en-US` and `ms-MY` on Android Chrome and iOS Safari. Malay support on iOS Safari is unconfirmed, so if it fails, choose the `/api/stt` provider.
-- Read every dataset license and decide whether the app is commercial.
-- Contact Deaf ASL and BIM signers and organizations.
+- Avatar spike: convert one MySign FBX file, retarget it to a VRM avatar, and play it in Threlte on a phone. Check that the fingers are accurate and whether facial data is included.
+- Contact the Deaf organizations and creators in [COMMUNITY.md](COMMUNITY.md).
 
-**Done when:** a deployed page draws landmarks over the live camera and shows live captions.
+**Done when:** a deployed page draws landmarks over the live camera, shows live captions, and plays one BIM sign on the avatar.
 
-### Phase 1: Conversation shell (useful before any recognition)
+### Phase 1: Talk shell (useful before any recognition)
 
 - Conversation screen with speech-to-captions, type-to-reply with spoken output, and an English and Malay phrase board.
 - PWA install and an offline app shell.
 
 **Done when:** a Deaf person and a hearing person can hold a conversation with captions and typing.
 
-### Phase 2: Fingerspelling
+### Phase 2: Learn
+
+- Clip pipeline for all MySign glosses, with Deaf review.
+- Dictionary, sign pages and topic lessons in BIM.
+- ASL lessons from 3D-LEX, if its format and coverage suit.
+
+**Done when:** at least 100 reviewed BIM signs are live with lessons.
+
+### Phase 3: Fingerspelling
 
 - ASL letter model with CTC decoding and word suggestions.
 - BIM fingerspelling. Sources disagree on how closely BIM's manual alphabet follows ASL's, so confirm each handshape with BIM signers before reusing the ASL model.
 
 **Done when:** letter accuracy on unseen signers is measured and meets the target set in Phase 0.
 
-### Phase 3: Isolated signs
+### Phase 4: Isolated signs and Practice
 
 - ASL model for 250 signs (Google ISLR and PopSign).
-- BIM model pretrained on ASL and fine-tuned on BIM-SIGN Pose plus collected data. Start with about 100 high-value conversational signs: greetings, yes and no, help, thank you, pain, toilet, hospital, numbers, time, family, food.
+- BIM model pretrained on ASL and fine-tuned on BIM-SIGN Pose, MySign renders and collected data. Start with about 100 high-value conversational signs: greetings, yes and no, help, thank you, pain, toilet, hospital, numbers, time, family, food.
 - Sign boundary detection and the confidence and alternatives UI.
+- Practice mode in Learn, using the same recognizer.
 - The consent-based Contribute recorder.
 
 **Done when:** top-5 accuracy on unseen signers is measured, and Deaf testers have used it in real conversations.
 
-### Phase 4: Sentences and two phones
+### Phase 5: Sentences and two phones
 
 - `/api/compose` for natural English and Malay sentences, with glosses always visible.
 - Two-phone rooms over WebSockets.
 - Vocabulary growth from collected data.
 
-### Phase 5: Continuous signing (research track)
+### Phase 6: Continuous signing (research track)
 
 - Sequence models over continuous landmark streams, using BIM-SSD V2 for research experiments.
 - Stays behind a feature flag until it beats the isolated-sign pipeline in real tests.
@@ -183,15 +252,15 @@ An in-app "Contribute" recorder shows a sign to perform, records landmarks only 
 | Risk | Response |
 |---|---|
 | Accuracy drops across signers, lighting, skin tones and camera angles | Signer-independent evaluation and diverse data collection |
-| Too little BIM data | Transfer from ASL and our own collection |
-| Dataset licenses | Decide commercial status in Phase 0 |
-| Phone performance and battery | Worker thread, lower resolution, adaptive frame rate, quantized models |
+| Too little BIM recognition data | Transfer from ASL, MySign renders, and our own collection |
+| Avatar signs look wrong or stiff | Motion capture from Deaf signers, retargeting checks, Deaf review before release |
+| Dataset licenses | Ask research-only dataset authors for permission; keep license notes per dataset |
+| No Deaf collaborators yet | Outreach in Phase 0 (see COMMUNITY.md); don't ship Talk or Learn without Deaf testing |
+| Phone performance and battery | Worker thread, lower resolution, adaptive frame rate, quantized models and clips |
 | A wrong translation causes harm | Show confidence and raw glosses, and a clear "not an interpreter" notice |
 | Privacy | Video stays on the device; contributions are opt-in and landmarks only |
 
 ## Open questions
 
-1. Will Speak To Me be free and non-commercial, or commercial? This decides which datasets the shipped models can use.
-2. Should captions and speech cover both English and Bahasa Melayu? The plan assumes yes.
-3. Are there Deaf ASL or BIM signers who can co-design and test?
-4. Which UI framework for the islands: Svelte or React? The plan works with either.
+1. Should the code be open source? An open license (MIT, for example) suits a free community project and makes it easier for Deaf developers to contribute.
+2. Is there a budget to pay Deaf testers and reviewers for their time? If not, what can be offered instead (credit, vouchers, co-ownership of the project)?
