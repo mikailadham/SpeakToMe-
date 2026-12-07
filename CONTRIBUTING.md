@@ -17,6 +17,7 @@ Read [docs/PLAN.md](docs/PLAN.md) for the architecture and roadmap before starti
 - **Web app:** see [Run it locally](README.md#run-it-locally). Before opening a pull request, run `npm test`, `npm run check` and `npm run build`.
 - **Machine learning:** see [ml/README.md](ml/README.md).
 - **Interface text:** all English and Malay strings are in [`src/lib/i18n/index.ts`](src/lib/i18n/index.ts), and the quick phrases in [`src/lib/conversation.ts`](src/lib/conversation.ts). Native Malay speakers are especially welcome to review them.
+- **Sign words:** the English and Malay word shown and spoken for each BIM sign is in [`ml/signs/vocab/glosses.csv`](ml/signs/vocab/glosses.csv). BIM signers can tell us where a word doesn't match what the sign means. After changing it, rerun `ml/signs/export.py` so the app picks it up.
 
 ## Licenses
 
@@ -40,4 +41,4 @@ By contributing, you agree that your code is released under the MIT license and 
 
 - Keep each pull request to one change, and explain what it does and why.
 - Add tests for anything that transforms landmarks. The browser and the training pipeline must process landmarks identically.
-- Never commit datasets, model checkpoints or secrets. `ml/data/` is gitignored for this reason.
+- Never commit datasets, training checkpoints or secrets. `ml/data/` is gitignored for this reason. The one exception is the browser model in `public/models/`: change it only through `ml/signs/export.py`, which also updates the test fixtures that check it.

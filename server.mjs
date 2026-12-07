@@ -22,6 +22,9 @@ const server = http.createServer((req, res) => {
   for (const [name, value] of Object.entries(HEADERS)) res.setHeader(name, value);
   if (req.url?.startsWith("/mediapipe/")) {
     res.setHeader("Cache-Control", "public, max-age=604800");
+  } else if (req.url?.startsWith("/models/")) {
+    // Sign models keep their names when retrained: check for a new one on each visit.
+    res.setHeader("Cache-Control", "public, no-cache");
   }
   handler(req, res);
 });

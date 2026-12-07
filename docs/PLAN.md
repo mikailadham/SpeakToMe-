@@ -38,7 +38,7 @@ The camera video never leaves the phone. Hand tracking, sign recognition and ava
 1. **Camera.** `getUserMedia` with the front camera at about 640×480 and 30 fps. Camera and microphone access need HTTPS, which Railway's domain provides.
 2. **Vision worker.** MediaPipe `HolisticLandmarker` from `@mediapipe/tasks-vision`, running in a Web Worker in `VIDEO` mode. Each frame yields hand, pose and face landmarks. Only the points the model uses are kept: both hands, upper-body pose, and lip and eyebrow points from the face.
 3. **Normalization.** Landmarks are centred on the shoulders, scaled by shoulder width, and mirrored for left-handed signers so the dominant hand is always on the same side. The same normalization runs in the training pipeline, with shared test fixtures so the two can't drift apart.
-4. **Sign model.** A small 1D-convolution and transformer network over landmark sequences. It is exported to ONNX, quantized to int8, and run with ONNX Runtime Web (WebGPU where available, WASM otherwise). Target size is under 10 MB per sign language.
+4. **Sign model.** A small 1D-convolution and transformer network over landmark sequences, about a million weights stored as float16 (2 MB). It runs in plain TypeScript (`src/lib/signs/model.ts`), checked against PyTorch by shared fixtures: ONNX Runtime Web would add a 15 MB download for a network this small. Larger models later can move to ONNX Runtime Web with WebGPU.
 5. **Decoder.** It detects where a sign starts and ends from hand motion and whether hands are in frame. It keeps the top few predictions, applies a confidence threshold and drops repeats. Fingerspelling mode uses a separate letter model with CTC decoding and a word list for corrections.
 6. **Transcript.** Recognized signs appear at once as glosses (for example `ME STORE GO TOMORROW`). After a pause they can be replaced by a composed sentence (see `/api/compose`).
 7. **Speech out.** `speechSynthesis` with English (`en-US`) and Malay (`ms-MY`) voices.
@@ -64,7 +64,7 @@ The camera video never leaves the phone. Hand tracking, sign recognition and ava
 
 ### Headers and static files
 
-Multi-threaded WASM in ONNX Runtime Web is faster with cross-origin isolation: `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`. `server.mjs` sets both on every response. Because COEP blocks cross-origin files without the right headers, the MediaPipe WASM, the `.task` model, the ONNX models, the avatar and the sign clips are all self-hosted under `public/` rather than loaded from a CDN. These files carry a content hash in their name and long cache headers, and a service worker caches them, so recognition and saved lessons keep working on a weak connection.
+Multi-threaded WASM (for MediaPipe, and ONNX Runtime Web if larger models need it) is faster with cross-origin isolation: `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`. `server.mjs` sets both on every response. Because COEP blocks cross-origin files without the right headers, the MediaPipe WASM, the `.task` model, the sign models, the avatar and the sign clips are all self-hosted under `public/` rather than loaded from a CDN. These files carry a content hash in their name and long cache headers, and a service worker caches them, so recognition and saved lessons keep working on a weak connection.
 
 ## Repository layout
 
@@ -88,14 +88,14 @@ SpeakToMe-/
 │  │  └─ avatar/              # Threlte scene, VRM loader, clip player
 │  ├─ lib/
 │  │  ├─ vision/              # camera, worker, landmark normalization
-│  │  ├─ recognition/         # ONNX runner, sign boundaries, decoders
+│  │  ├─ signs/               # features, sign boundaries, the classifier in TypeScript
 │  │  ├─ speech/              # speech-to-text and text-to-speech wrappers
 │  │  ├─ avatar/              # clip format, retarget maps, practice comparison
 │  │  └─ i18n/                # English and Malay strings
 │  ├─ content/                # lesson and sign metadata (Astro content collections)
 │  └─ middleware.ts
 ├─ public/
-│  ├─ models/                 # versioned *.onnx files and vocabularies
+│  ├─ models/bim/             # sign model: model.json (signs, words, shapes) and model.bin
 │  ├─ mediapipe/              # WASM files and holistic_landmarker.task
 │  ├─ avatar/                 # the project's VRM avatar
 │  ├─ signs/                  # compressed animation clips, one per sign
@@ -103,9 +103,7 @@ SpeakToMe-/
 ├─ ml/                        # Python pipeline (see ml/README.md)
 │  ├─ mysign/                 # MySign FBX to landmarks, and plots (done)
 │  ├─ popsign/                # PopSign video to landmarks, same MediaPipe model as the app
-│  ├─ augment.py              # virtual camera, body proportions, noise, speed, mirroring
-│  ├─ train.py
-│  ├─ export_onnx.py
+│  ├─ signs/                  # features, augmentation, model, train.py, export.py (done for BIM)
 │  ├─ avatar/                 # headless Blender scripts: FBX to clips, retargeting
 │  └─ data/                   # downloads and generated data (gitignored)
 ├─ docs/
@@ -166,7 +164,7 @@ MySign comes first for BIM. MySign has no ASL, so ASL recognition starts from Po
 
 - 5 Deaf signers × 1,000 signs, one recording each: five examples per sign.
 - All five recordings are fitted to the same standard body, so body size never varies.
-- Each clip starts and ends with the arms resting.
+- Each clip starts with the arms resting and stops mid-sign, before the hands come down.
 - No facial expressions and no fingerspelling alphabet (numbers one to ten are included).
 
 The steps:
@@ -282,11 +280,11 @@ The app track (Phases 1 and 6), the machine learning track (Phases 2 to 5) and t
 ### Phase 0: Spikes (remove the biggest unknowns first)
 
 - **Built:** Astro 7 with Svelte, the Node adapter and `server.mjs`, with cross-origin isolation headers, `railway.json` and a health check. Tested locally.
-- **To do:** deploy to Railway and confirm the camera and microphone work over HTTPS on a phone.
+- **Done:** deployed to Railway; hand tracking works over HTTPS on a phone.
 - **Built:** MediaPipe Holistic draws hand and body landmarks over the camera, on the main thread for now. **To do:** measure frame rate on a mid-range Android phone and an iPhone (goal: at least 20 fps), and move tracking into a Web Worker if typing or captions stutter.
 - Test the Web Speech API with `en-US` and `ms-MY` on Android Chrome and iOS Safari. Malay support on iOS Safari is unconfirmed, so if it fails, choose the `/api/stt` provider.
 - Avatar spike: retarget one MySign recording to a VRM avatar and play it in Threlte on a phone. Check that the fingers are accurate.
-- **Done:** MySign conversion. `ml/mysign/convert.py` reads the FBX files and writes MediaPipe-style landmarks; tested on 10 recordings.
+- **Done:** MySign conversion. `ml/mysign/convert.py` reads the FBX files and writes MediaPipe-style landmarks for all 5,000 recordings.
 - Contact the Deaf organizations and creators in [COMMUNITY.md](COMMUNITY.md).
 
 **Done when:** a deployed page draws landmarks over the live camera, shows live captions, and plays one BIM sign on the avatar.
@@ -302,7 +300,7 @@ The app track (Phases 1 and 6), the machine learning track (Phases 2 to 5) and t
 
 ### Phase 2: MySign pipeline and Learn (BIM)
 
-- Convert all 5,000 MySign recordings to landmarks.
+- **Built:** all 5,000 MySign recordings converted to landmarks (about 80 minutes on 4 cores, no failures).
 - Avatar clip pipeline for all 1,000 signs, with Deaf review.
 - Dictionary, sign pages and topic lessons in BIM.
 
@@ -310,9 +308,10 @@ The app track (Phases 1 and 6), the machine learning track (Phases 2 to 5) and t
 
 ### Phase 3: BIM sign recognition from MySign
 
-- Camera simulation and augmentation (`ml/augment.py`), then training on all 1,000 signs, following the [training plan](#training-plan).
-- Held-out-signer evaluation, then a real phone-video test set recorded with Deaf BIM signers.
-- Export to ONNX, sign boundary detection, and the confidence and alternatives UI in Talk.
+- **Built:** camera simulation and augmentation (`ml/signs/augment.py`), and training on all 1,000 signs, following the [training plan](#training-plan).
+- **Built:** held-out-signer evaluation (results in [ml/README.md](../ml/README.md#results)). **To do:** a real phone-video test set recorded with Deaf BIM signers.
+- **Built:** export for the browser, sign boundary detection, and the confidence and alternatives UI in Talk, with English and Malay words for every sign. **To do:** BIM signers check the words in `ml/signs/vocab/glosses.csv`.
+- **To do:** measure on mid-range phones; if tracking is too slow for signs, move it into a Web Worker.
 - Practice mode in Learn, using the same recognizer.
 - The consent-based Contribute recorder, so real recordings can improve the model.
 

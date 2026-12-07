@@ -11,6 +11,8 @@ import {
 const WASM_PATH = "/mediapipe/wasm";
 const MODEL_PATH = "/mediapipe/holistic_landmarker.task";
 
+export type CameraStatus = "off" | "starting" | "on" | "error";
+
 let shared: Promise<HolisticLandmarker> | undefined;
 
 /** Loads the landmarker once per page, on the GPU if possible and the CPU otherwise. */

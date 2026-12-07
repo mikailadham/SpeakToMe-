@@ -10,14 +10,15 @@ Built with Astro 7, Svelte and three.js (Threlte), and deployed on Railway. Reco
 
 ## Status
 
-The first version of **Talk** works without sign recognition yet:
+The first version of **Talk** works:
 
 - Live captions of speech, in Bahasa Melayu or English
 - Typed replies and quick phrases spoken aloud
-- The camera with hand and body tracking drawn on top, ready for sign recognition
+- **BIM sign reading, early version:** sign one word at a time and the app shows the word, with other guesses to pick from, then says the words aloud. It knows the 1,000 signs in [MySign](https://huggingface.co/datasets/mysigner/MySign) and has only been trained on motion capture. Tested on a signer it never saw, its first guess was right about 3 times in 10, and the right word was among its five guesses about half the time ([details](ml/README.md#sign-recognition-bim)). ASL comes later.
+- The camera with hand and body tracking drawn on top
 - Interface in English (`/`) and Bahasa Melayu (`/ms/`)
 
-The training pipeline has started: [`ml/mysign/convert.py`](ml/mysign/convert.py) turns the [MySign](https://huggingface.co/datasets/mysigner/MySign) BIM motion-capture dataset into the same hand and body points the app reads from the camera.
+The training pipeline is in [`ml/`](ml/README.md): it turns the MySign BIM motion-capture dataset into the same hand and body points the app reads from the camera, and trains the sign classifier on them.
 
 ## Run it locally
 
@@ -57,4 +58,4 @@ No environment variables are needed yet.
 
 ## License
 
-Code is [MIT](LICENSE). Data, avatar clips and models derived from MySign are [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), as MySign requires.
+Code is [MIT](LICENSE). Data, avatar clips and models derived from MySign, including the sign model in [`public/models/bim/`](public/models/bim/), are [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), as MySign requires.

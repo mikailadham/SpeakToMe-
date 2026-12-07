@@ -3,8 +3,11 @@
   import CameraPanel from "./CameraPanel.svelte";
   import { PHRASES, settingsFromSearch, signLangKey, spokenLangKey } from "../lib/conversation";
   import { localePath, translator, type Key, type Lang } from "../lib/i18n";
+  import type { Guess } from "../lib/signs/model";
+  import { loadBimModel, SignReader } from "../lib/signs/reader";
   import { Captioner, isCaptioningSupported, type CaptionError, type CaptionState } from "../lib/speech/captions";
   import { speak } from "../lib/speech/voice";
+  import type { CameraStatus } from "../lib/vision/holistic";
 
   let { ui }: { ui: Lang } = $props();
 
@@ -69,6 +72,53 @@
       onEnd: () => captioner.resume(),
     });
     noVoice = !spokenAloud;
+  }
+
+  // Sign reading. Each finished sign adds its likeliest word; the signer can
+  // pick another guess for the last word, then say the words out loud.
+  const UNSURE_BELOW = 0.3;
+  const wordLang = settings.spoken === "ms-MY" ? "ms" : "en";
+
+  interface SignedWord {
+    id: number;
+    guesses: Guess[];
+    choice: number;
+  }
+
+  let signed = $state<SignedWord[]>([]);
+  let signing = $state(false);
+  let cameraOn = $state(false);
+  let modelState = $state<"idle" | "loading" | "ready" | "error">("idle");
+  let reader: SignReader | undefined;
+
+  const lastSigned = $derived(signed.at(-1));
+  const isUnsure = (w: SignedWord) => w.choice === 0 && w.guesses[0].p < UNSURE_BELOW;
+
+  async function cameraStatus(status: CameraStatus) {
+    cameraOn = status === "on";
+    if (!cameraOn) {
+      reader?.reset();
+      signing = false;
+      return;
+    }
+    if (settings.sign !== "bim" || reader || modelState === "loading") return;
+    modelState = "loading";
+    try {
+      const net = await loadBimModel();
+      reader = new SignReader(net, wordLang, {
+        onSigning: (on) => (signing = on),
+        onSign: (guesses) => signed.push({ id: nextId++, guesses, choice: 0 }),
+      });
+      modelState = "ready";
+    } catch (err) {
+      console.error(err);
+      modelState = "error";
+    }
+  }
+
+  function sayWords() {
+    say(signed.map((w) => w.guesses[w.choice].word).join(" "));
+    signed = [];
   }
 
   function sendReply(event: SubmitEvent) {
@@ -158,9 +208,56 @@
     {/if}
   </section>
 
+  <section class="card signs" aria-labelledby="signs-title">
+    <h2 id="signs-title" class="label">{t("signs.title")}</h2>
+    {#if settings.sign === "asl"}
+      <p class="placeholder">{t("signs.asl")}</p>
+    {:else}
+      <div class="signed" lang={wordLang} aria-live="polite">
+        {#each signed as word (word.id)}
+          <span class="word" class:unsure={isUnsure(word)}>{word.guesses[word.choice].word}</span>
+        {:else}
+          <p class="placeholder">
+            {!cameraOn ? t("signs.cameraOff") : modelState === "loading" ? t("signs.loading") : t("signs.hint")}
+          </p>
+        {/each}
+      </div>
+      {#if lastSigned && lastSigned.guesses.length > 1}
+        <div class="alternatives" lang={wordLang}>
+          <span class="status">
+            {isUnsure(lastSigned) ? `${t("signs.unsure")}. ` : ""}{t("signs.alternatives")}:
+          </span>
+          {#each lastSigned.guesses as guess, i (guess.word)}
+            {#if i !== lastSigned.choice}
+              <button class="phrase" onclick={() => (lastSigned.choice = i)}>{guess.word}</button>
+            {/if}
+          {/each}
+        </div>
+      {/if}
+      {#if modelState === "error"}
+        <p class="alert" role="alert">{t("signs.error")}</p>
+      {/if}
+      <div class="row">
+        <button class="button" onclick={sayWords} disabled={!signed.length}>{t("talk.speak")}</button>
+        <button class="button secondary small" onclick={() => signed.pop()} disabled={!signed.length}>
+          {t("signs.undo")}
+        </button>
+        <button class="button secondary small" onclick={() => (signed = [])} disabled={!signed.length}>
+          {t("talk.clear")}
+        </button>
+      </div>
+      <p class="about">{t("signs.about")}</p>
+    {/if}
+  </section>
+
   <section class="card camera-card" aria-labelledby="camera-title">
     <h2 id="camera-title" class="label">{t("camera.title")}</h2>
-    <CameraPanel {t} />
+    <CameraPanel
+      {t}
+      {signing}
+      onstatus={cameraStatus}
+      onframe={(result, width, height, time) => reader?.push(result, width, height, time)}
+    />
   </section>
 
   <section class="card transcript" aria-labelledby="transcript-title">
@@ -194,7 +291,7 @@
     display: grid;
     gap: 1rem;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "toolbar" "captions" "reply" "camera" "transcript" "notice";
+    grid-template-areas: "toolbar" "captions" "signs" "camera" "reply" "transcript" "notice";
   }
 
   @media (min-width: 60rem) {
@@ -202,8 +299,9 @@
       grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
       grid-template-areas:
         "toolbar toolbar"
-        "captions camera"
-        "reply transcript"
+        "captions signs"
+        "reply camera"
+        "transcript camera"
         "notice notice";
       align-items: start;
     }
@@ -268,6 +366,49 @@
 
   .camera-card {
     grid-area: camera;
+  }
+
+  .signs {
+    grid-area: signs;
+  }
+
+  .signed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2em 0.45em;
+    min-height: 3rem;
+    font-size: calc(var(--caption-size) * 0.8);
+    font-weight: 650;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .signed .placeholder {
+    margin: 0;
+  }
+
+  .word.unsure {
+    color: var(--muted);
+    text-decoration: underline dotted;
+    text-underline-offset: 0.15em;
+  }
+
+  .word.unsure::after {
+    content: "?";
+  }
+
+  .alternatives {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .about {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
   }
 
   .transcript {
