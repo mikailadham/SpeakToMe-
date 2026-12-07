@@ -1,0 +1,26 @@
+# Dependencies and builds
+node_modules/
+dist/
+.astro/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Datasets and generated data (download with the scripts in ml/)
+ml/data/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# MediaPipe runtime and model, fetched by scripts/fetch-assets.mjs
+public/mediapipe/

@@ -1,0 +1,158 @@
+---
+import { defaultSettings, SIGN_LANGS, SPOKEN_LANGS, signLangKey, spokenLangKey } from "../lib/conversation";
+import { localePath, translator, type Lang } from "../lib/i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = translator(lang);
+const defaults = defaultSettings(lang);
+const repo = "https://github.com/mikailadham/SpeakToMe-";
+---
+
+<main class="home">
+  <section class="hero">
+    <img src="/icon.svg" alt="" width="72" height="72" />
+    <h1>Speak To Me</h1>
+    <p class="tagline">{t("home.tagline")}</p>
+    <p>{t("home.intro")}</p>
+    <p class="soon">{t("home.soon")}</p>
+  </section>
+
+  <form class="card setup" method="get" action={localePath(lang, "/talk")}>
+    <fieldset>
+      <legend>{t("home.signLang")}</legend>
+      {
+        SIGN_LANGS.map((sign) => (
+          <label class="choice">
+            <input type="radio" name="sign" value={sign} checked={sign === defaults.sign} />
+            <span>{t(signLangKey(sign))}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+    <fieldset>
+      <legend>{t("home.spokenLang")}</legend>
+      {
+        SPOKEN_LANGS.map((spoken) => (
+          <label class="choice">
+            <input type="radio" name="spoken" value={spoken} checked={spoken === defaults.spoken} />
+            <span>{t(spokenLangKey(spoken))}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+    <button class="button start" type="submit">{t("home.start")}</button>
+  </form>
+
+  <section>
+    <h2>{t("home.howTitle")}</h2>
+    <ol class="steps">
+      <li>{t("home.how1")}</li>
+      <li>{t("home.how2")}</li>
+      <li>{t("home.how3")}</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>{t("home.privacyTitle")}</h2>
+    <p>{t("home.privacy")}</p>
+  </section>
+
+  <footer>
+    <p class="notice">{t("notice.interpreter")}</p>
+    <p>{t("home.openSource")} <a href={repo}>{t("home.contribute")}</a></p>
+  </footer>
+</main>
+
+<style>
+  .home {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .hero {
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+    margin-top: 0.5rem;
+  }
+
+  .tagline {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .soon {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .setup {
+    padding: 1.25rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  legend {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+
+  .choice:has(input:checked) {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+  }
+
+  .choice input {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--brand);
+  }
+
+  .start {
+    width: 100%;
+    font-size: 1.1rem;
+  }
+
+  .steps {
+    padding-left: 1.4rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  footer {
+    color: var(--muted);
+  }
+</style>

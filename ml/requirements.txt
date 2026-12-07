@@ -1,0 +1,4 @@
+# Blender as a Python module, used to read MySign's FBX files.
+bpy==5.3.0
+numpy>=2.0
+matplotlib>=3.9

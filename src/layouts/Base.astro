@@ -1,0 +1,47 @@
+---
+import "../styles/global.css";
+import { localePath, pathWithoutLocale, translator, type Lang } from "../lib/i18n";
+
+interface Props {
+  lang: Lang;
+  title?: string;
+}
+
+const { lang, title } = Astro.props;
+const t = translator(lang);
+const other: Lang = lang === "en" ? "ms" : "en";
+const basePath = pathWithoutLocale(Astro.url.pathname);
+const fullTitle = title ? `${title} · Speak To Me` : "Speak To Me";
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={t("meta.description")} />
+    <meta name="theme-color" content="#0b6363" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" hreflang="en" href={localePath("en", basePath)} />
+    <link rel="alternate" hreflang="ms" href={localePath("ms", basePath)} />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href={localePath(lang, "/")}>
+        <img src="/icon.svg" alt="" width="28" height="28" />
+        Speak To Me
+      </a>
+      <a class="lang-switch" id="lang-switch" href={localePath(other, basePath)} hreflang={other} lang={other}>
+        {t("nav.switchLang")}
+      </a>
+    </header>
+    <slot />
+    <script is:inline>
+      // Keep conversation settings (?sign=…&spoken=…) when switching interface language.
+      document.getElementById("lang-switch").href += location.search;
+    </script>
+  </body>
+</html>
