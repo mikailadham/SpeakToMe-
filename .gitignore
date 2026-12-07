@@ -21,3 +21,6 @@ ml/data/
 .DS_Store
 .idea/
 .vscode/
+
+# MediaPipe runtime and model, fetched by scripts/fetch-assets.mjs
+public/mediapipe/

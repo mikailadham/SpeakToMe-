@@ -76,12 +76,14 @@ SpeakToMe-/
 ├─ capacitor.config.ts        # native iOS and Android builds, for smart glasses
 ├─ ios/, android/             # generated Capacitor projects
 ├─ plugins/glasses/           # native plugin: Meta toolkit, native MediaPipe, glasses display
+├─ scripts/fetch-assets.mjs   # copies MediaPipe's WASM and downloads its model into public/
 ├─ src/
 │  ├─ pages/
-│  │  ├─ index.astro          # landing and language choice
-│  │  ├─ talk.astro           # conversation screen
+│  │  ├─ index.astro          # landing and language choice (English)
+│  │  ├─ talk.astro           # conversation screen (English)
+│  │  ├─ ms/                  # the same pages in Bahasa Melayu
 │  │  ├─ learn/               # lesson list and one page per sign
-│  │  └─ api/                 # compose.ts, stt.ts, health.ts
+│  │  └─ api/                 # health.ts; later compose.ts, stt.ts
 │  ├─ components/             # Svelte islands
 │  │  └─ avatar/              # Threlte scene, VRM loader, clip player
 │  ├─ lib/
@@ -279,8 +281,9 @@ The app track (Phases 1 and 6), the machine learning track (Phases 2 to 5) and t
 
 ### Phase 0: Spikes (remove the biggest unknowns first)
 
-- Deploy Astro 7 with Svelte, the Node adapter and `server.mjs` to Railway, and confirm the camera works over HTTPS on a phone.
-- Run MediaPipe Holistic in a worker and measure frame rate on a mid-range Android phone and an iPhone. The goal is at least 20 fps.
+- **Built:** Astro 7 with Svelte, the Node adapter and `server.mjs`, with cross-origin isolation headers, `railway.json` and a health check. Tested locally.
+- **To do:** deploy to Railway and confirm the camera and microphone work over HTTPS on a phone.
+- **Built:** MediaPipe Holistic draws hand and body landmarks over the camera, on the main thread for now. **To do:** measure frame rate on a mid-range Android phone and an iPhone (goal: at least 20 fps), and move tracking into a Web Worker if typing or captions stutter.
 - Test the Web Speech API with `en-US` and `ms-MY` on Android Chrome and iOS Safari. Malay support on iOS Safari is unconfirmed, so if it fails, choose the `/api/stt` provider.
 - Avatar spike: retarget one MySign recording to a VRM avatar and play it in Threlte on a phone. Check that the fingers are accurate.
 - **Done:** MySign conversion. `ml/mysign/convert.py` reads the FBX files and writes MediaPipe-style landmarks; tested on 10 recordings.
@@ -290,8 +293,10 @@ The app track (Phases 1 and 6), the machine learning track (Phases 2 to 5) and t
 
 ### Phase 1: Talk shell (useful before any recognition)
 
-- Conversation screen with speech-to-captions, type-to-reply with spoken output, and an English and Malay phrase board.
-- PWA install and an offline app shell.
+- **Built:** conversation screen with live captions (Web Speech API, restarting itself after pauses and paused while the app speaks), type-to-reply and 16 quick phrases spoken aloud (falling back to an Indonesian voice for Malay), a transcript, adjustable caption size, and the interface in English and Bahasa Melayu.
+- **Built:** web app manifest and icons, so the app can be added to the home screen.
+- **To do:** a service worker for an offline app shell.
+- **To do:** a native Malay speaker reviews the interface text and phrases.
 
 **Done when:** a Deaf person and a hearing person can hold a conversation with captions and typing.
 

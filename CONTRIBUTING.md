@@ -12,6 +12,12 @@ Thank you for helping. Speak To Me is a free, open-source app for conversation b
 
 Read [docs/PLAN.md](docs/PLAN.md) for the architecture and roadmap before starting something large, and open an issue first so work isn't duplicated.
 
+## Getting started
+
+- **Web app:** see [Run it locally](README.md#run-it-locally). Before opening a pull request, run `npm test`, `npm run check` and `npm run build`.
+- **Machine learning:** see [ml/README.md](ml/README.md).
+- **Interface text:** all English and Malay strings are in [`src/lib/i18n/index.ts`](src/lib/i18n/index.ts), and the quick phrases in [`src/lib/conversation.ts`](src/lib/conversation.ts). Native Malay speakers are especially welcome to review them.
+
 ## Licenses
 
 | What | License |

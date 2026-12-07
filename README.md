@@ -10,7 +10,43 @@ Built with Astro 7, Svelte and three.js (Threlte), and deployed on Railway. Reco
 
 ## Status
 
-Planning, with the first piece of the training pipeline working: [`ml/mysign/convert.py`](ml/mysign/convert.py) turns the [MySign](https://huggingface.co/datasets/mysigner/MySign) BIM motion-capture dataset into the same hand and body points the app will read from the camera.
+The first version of **Talk** works without sign recognition yet:
+
+- Live captions of speech, in Bahasa Melayu or English
+- Typed replies and quick phrases spoken aloud
+- The camera with hand and body tracking drawn on top, ready for sign recognition
+- Interface in English (`/`) and Bahasa Melayu (`/ms/`)
+
+The training pipeline has started: [`ml/mysign/convert.py`](ml/mysign/convert.py) turns the [MySign](https://huggingface.co/datasets/mysigner/MySign) BIM motion-capture dataset into the same hand and body points the app reads from the camera.
+
+## Run it locally
+
+You need Node.js 22.12 or newer.
+
+```sh
+npm install
+npm run dev          # http://localhost:4321
+```
+
+`npm run dev` and `npm run build` first fetch MediaPipe's runtime and its 14 MB hand-tracking model into `public/mediapipe/`.
+
+| Command | What it does |
+|---|---|
+| `npm test` | Unit tests |
+| `npm run check` | Type checks |
+| `npm run build` then `npm start` | Production build and server, as on Railway |
+
+Browsers only allow the camera and microphone on `localhost` or over HTTPS. To try it on a phone, deploy it or use an HTTPS tunnel.
+
+Captions use the browser's speech recognition: Chrome on Android and desktop, and Safari on iPhone. Firefox doesn't support it yet; the app says so.
+
+## Deploy on Railway
+
+1. In Railway, create a project from this GitHub repository.
+2. Railway reads [`railway.json`](railway.json): it builds with `npm run build`, starts with `npm start`, and checks `/api/health`.
+3. In the service's settings, under Networking, generate a domain. Railway serves it over HTTPS, which the camera and microphone need.
+
+No environment variables are needed yet.
 
 ## Documents
 
