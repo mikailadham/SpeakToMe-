@@ -22,7 +22,8 @@ Speak To Me is a free, open-source, non-commercial phone web app for the Deaf an
 | Sign languages | ASL and BIM |
 | First training data | BIM: MySign. ASL: PopSign (MySign has no ASL) |
 | Spoken and written languages | English and Bahasa Melayu |
-| Platform | Phone web app, installable as a PWA |
+| Platform | Phone web app, installable as a PWA. Native iOS and Android builds (Capacitor) add smart glasses support |
+| Smart glasses | Meta camera glasses first, then captions on display glasses, then Android XR. See [Smart glasses](#smart-glasses) |
 | Framework | Astro 7 with Svelte 5 islands |
 | 3D | three.js through Threlte (`@threlte/core`, `@threlte/extras`) |
 | Hosting | Railway |
@@ -72,6 +73,9 @@ SpeakToMe-/
 ├─ astro.config.mjs
 ├─ server.mjs                 # Node entry: headers, Astro handler, later WebSockets
 ├─ railway.json               # build, start and health check settings
+├─ capacitor.config.ts        # native iOS and Android builds, for smart glasses
+├─ ios/, android/             # generated Capacitor projects
+├─ plugins/glasses/           # native plugin: Meta toolkit, native MediaPipe, glasses display
 ├─ src/
 │  ├─ pages/
 │  │  ├─ index.astro          # landing and language choice
@@ -168,7 +172,7 @@ The steps:
 1. Convert all 5,000 recordings (about 75 minutes on 4 cores; the 150 GB download is streamed one file at a time).
 2. Trim the resting frames at the start and end of each clip.
 3. Make the clean motion capture look like a phone camera's output, with fresh random variations every epoch:
-   - a virtual camera at random height, distance and angle (up to about 30° to the side), with points projected the way MediaPipe reports them;
+   - a virtual camera at random height, distance and angle (up to about 30° to the side), with points projected the way MediaPipe reports them. This includes an eye-level camera that moves with the head, like smart glasses worn by the person watching;
    - random arm, hand and finger lengths, since all five signers share one body;
    - MediaPipe-like noise and jitter, and frames where a hand goes missing;
    - signing speed from 0.8× to 1.25×;
@@ -221,6 +225,45 @@ With five examples per sign and no real camera data in training, the first model
 - Large text, high contrast, adjustable font size, usable in bright light.
 - Interface in English and Bahasa Melayu.
 
+## Smart glasses
+
+Glasses suit both people in a conversation. A hearing person wearing camera glasses sees the signer from their own point of view and hears the translation privately. A Deaf person wearing display glasses reads captions without looking down at a phone.
+
+### What the glasses allow (December 2026)
+
+- **Meta camera glasses** (Ray-Ban Meta, Oakley Meta). Meta's Wearables Device Access Toolkit 1.0 (rolling out from 30 September 2026) gives iOS and Android apps the glasses' camera stream, microphone, audio and motion sensors. Ray-Ban Meta Gen 3, Ray-Ban Meta Optics Gen 2, Oakley Meta HSTN and Oakley Meta Vanguard went on sale in Malaysia on 20 October 2026. Two things to confirm: the toolkit's FAQ lists Ray-Ban Meta Gen 1 and Gen 2 but not Gen 3, and its full capabilities are limited to countries Meta supports for AI glasses.
+- **Meta Ray-Ban Display.** Two developer paths, both in developer preview: the same toolkit can draw text, images, lists and buttons on the lens, and "Web Apps" are plain HTML, CSS and JavaScript added by URL. Web Apps get Neural Band gestures, motion data, phone GPS and local storage; Meta's pages don't say whether they get the microphone, camera or network access. The Display was not part of the Malaysian launch.
+- **Android XR glasses.** Apps run on the phone and reach the glasses' camera and display through Jetpack XR's "projected context", with Jetpack Compose Glimmer for display UI. Audio glasses were due in late 2026 and display glasses after.
+- **Publishing.** Meta toolkit apps can be shared with up to 100 testers through release channels, and Web Apps through password-protected URLs. Public publishing is announced as "soon".
+
+The toolkit is a native iOS and Android SDK, so a web page can't use it. Glasses support therefore needs a native app.
+
+### How it fits
+
+The web app is wrapped with **Capacitor** into iOS and Android apps, so the same Svelte code runs on the web, in the native apps and on the glasses path. A native plugin (`plugins/glasses/`) does the work only native code can:
+
+1. **Camera.** It receives the glasses' video stream through Meta's toolkit.
+2. **Landmarks.** It runs MediaPipe's `HolisticLandmarker` natively on each frame, with the same `.task` model as the browser, and passes only the landmarks to the web code. Landmarks are tiny, so the bridge stays fast and video never enters the web layer.
+3. **Recognition.** The existing recognizer and decoder take the landmarks exactly as they do from the phone camera, so there is one sign model for every camera source. Shared test fixtures check that native and browser MediaPipe produce the same landmarks.
+4. **Sound.** Spoken translations play through the glasses' open-ear speakers, so only the wearer hears them.
+5. **Listening.** The glasses' microphone feeds speech-to-text for captions.
+6. **Display.** On Ray-Ban Display, captions and recognized signs go to the lens through the toolkit's display components. A Web App at `/glasses` is tried too, which would need no native code if Web Apps can open a network connection.
+
+### Conversations with glasses
+
+- **Hearing person in camera glasses, Deaf person with a phone.** The glasses watch the signer and speak the translation into the wearer's ear. The phone, on a stand facing the signer, shows captions of the wearer's speech.
+- **Deaf person in display glasses.** Captions of the hearing person appear on the lens. The glasses' own camera faces away from the wearer, so their signing is read by the phone on a stand, or by the other person's camera glasses in two-phone mode.
+- **Both in glasses.** Each pair of glasses joins the same two-phone room (Phase 6) through its paired phone.
+
+Meta's Ray-Ban Display already has built-in live captions. Speak To Me adds Malay captions (if Meta's don't cover Malay), the signer's recognized signs in the same transcript, and sign-to-speech for the hearing person.
+
+### Things that differ from a phone
+
+- **Viewpoint.** The camera sits at eye level and moves with the head. The training plan's camera simulation includes this viewpoint, and the test set needs real glasses footage.
+- **Frame rate and quality.** Glasses stream lower resolution than a phone. Earlier reports put it at 720p and up to 30 fps; to be measured.
+- **Battery and heat.** Streaming video drains glasses quickly. Recognition runs only while the wearer has Talk open, with a clear start and stop.
+- **Consent.** Meta's glasses show a capture light, but the signer should still be asked before the camera is used. Video is processed on the phone and never stored.
+
 ## Deploying on Railway
 
 - **Build** with `npm run build`. **Start** with `node server.mjs`, which loads Astro's handler from `dist/server/entry.mjs`.
@@ -232,7 +275,7 @@ With five examples per sign and no real camera data in training, the first model
 
 ## Phases
 
-The app track (Phases 1 and 6) and the machine learning track (Phases 2 to 5) can run side by side, with different contributors on each.
+The app track (Phases 1 and 6), the machine learning track (Phases 2 to 5) and the [glasses track](#glasses-track) can run side by side, with different contributors on each.
 
 ### Phase 0: Spikes (remove the biggest unknowns first)
 
@@ -295,6 +338,19 @@ The app track (Phases 1 and 6) and the machine learning track (Phases 2 to 5) ca
 - Sequence models over continuous landmark streams, using BIM-SSD V2 for research experiments.
 - Stays behind a feature flag until it beats the isolated-sign pipeline in real tests.
 
+### Glasses track
+
+Runs alongside the other phases. Each step needs the phase named in brackets.
+
+1. **Native shell (after Phase 1).** Capacitor iOS and Android builds of the web app, with Talk working the same as in the browser.
+2. **Camera glasses spike (after Phase 1).** Stream Ray-Ban Meta video through Meta's toolkit, run native MediaPipe, and pass landmarks to the web code. Measure frame rate, delay and battery drain, and play spoken output through the glasses.
+3. **Signs from glasses (after Phase 3).** Recognize BIM signs from the glasses camera, test with Deaf signers, and add real glasses footage to the test set.
+4. **Captions on display glasses (after Phase 1, once a Ray-Ban Display is available).** Show captions and recognized signs on the lens through the toolkit, and test whether a `/glasses` Web App can do the same.
+5. **Testers.** Share builds with up to 100 testers through Meta's release channels until public publishing opens.
+6. **Android XR (when display glasses ship).** The same plugin approach through Jetpack XR's projected context.
+
+**Done when:** a hearing person wearing Ray-Ban Meta glasses hears BIM signs spoken in their ear during a real conversation with a Deaf tester.
+
 ## Risks
 
 | Risk | Response |
@@ -308,8 +364,13 @@ The app track (Phases 1 and 6) and the machine learning track (Phases 2 to 5) ca
 | Phone performance and battery | Worker thread, lower resolution, adaptive frame rate, quantized models and clips |
 | A wrong translation causes harm | Show confidence and raw glosses, and a clear "not an interpreter" notice |
 | Privacy | Video stays on the device; contributions are opt-in and landmarks only |
+| Glasses SDKs change fast, and public publishing isn't open yet | Keep the phone web app the main product and glasses an add-on; isolate glasses code in one plugin |
+| Glasses features vary by country and model | Confirm Malaysian support and Ray-Ban Meta Gen 3 support before buying hardware for testing |
+| People are uneasy about being filmed by glasses | Ask before using the camera, rely on the glasses' capture light, never store video |
 
 ## Open questions
 
 1. Is there a budget to pay Deaf testers and reviewers for their time? If not, what can be offered instead (credit, vouchers, a say in the project's direction)?
 2. Who will record the first real phone-video BIM test set? Until Deaf signers join, real-world accuracy can't be measured.
+3. Which glasses will be used for testing? Ray-Ban Meta Gen 3 is sold in Malaysia from RM2,119. A Ray-Ban Display, for captions, isn't sold in Malaysia yet.
+4. Is a Mac available? Building the iOS app needs Xcode, which only runs on macOS. The Android build works on any computer.
