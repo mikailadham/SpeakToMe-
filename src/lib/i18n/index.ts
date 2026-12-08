@@ -74,7 +74,7 @@ const en = {
   "camera.hands": "Hands seen",
 
   "signs.title": "Signs read",
-  "signs.hint": "Sign one word at a time. Lower your hands after each sign.",
+  "signs.hint": "Sign one word at a time. Rest your hands after each sign.",
   "signs.cameraOff": "Turn on the camera to read signs.",
   "signs.loading": "Loading sign reading…",
   "signs.error": "Sign reading couldn't load. Hand tracking still works.",
@@ -85,6 +85,32 @@ const en = {
   "signs.alternatives": "Or did you mean",
   "signs.undo": "Remove last word",
   "signs.about": "Early version. It knows 1,000 BIM signs from the MySign dataset and often gets them wrong.",
+  "signs.check": "Test sign reading",
+
+  "check.title": "Sign check",
+  "check.intro":
+    "Try the signs that sign reading knows best, one at a time, and see what it reads. If it gets them wrong, download a recording and send it to the developers: it helps make sign reading work with real cameras.",
+  "check.tips":
+    "Stand the phone about 1 m away with your upper body and both hands in view. Between signs, rest your hands by your sides, in your lap or on the table.",
+  "check.pick": "Sign you'll make",
+  "check.any": "Any sign",
+  "check.go": "Make the sign, then rest your hands.",
+  "check.state.away": "No one in view",
+  "check.state.down": "Hands down",
+  "check.state.resting": "Hands resting",
+  "check.state.signing": "Reading sign…",
+  "check.results": "Results",
+  "check.empty": "Your signs appear here.",
+  "check.score": "{right} of {total} right first time, {top5} in the top 5",
+  "check.right": "Right",
+  "check.wrong": "Wrong",
+  "check.frames": "{frames} frames, {seconds} s",
+  "check.download": "Download recording",
+  "check.share": "Send recording",
+  "check.clear": "Start over",
+  "check.recordingNote":
+    "The recording has the points drawn on your body and hands, their timing, your browser's name and what was read. No video. It stays on this device until you send the file yourself.",
+  "check.cameraNote": "Video stays on this device. Only the points on your body and hands are kept, for the recording below.",
 } as const;
 
 export type Key = keyof typeof en;
@@ -160,7 +186,7 @@ const ms: Record<Key, string> = {
   "camera.hands": "Tangan dikesan",
 
   "signs.title": "Isyarat yang dibaca",
-  "signs.hint": "Buat isyarat satu perkataan demi satu. Turunkan tangan selepas setiap isyarat.",
+  "signs.hint": "Buat isyarat satu perkataan demi satu. Rehatkan tangan selepas setiap isyarat.",
   "signs.cameraOff": "Hidupkan kamera untuk membaca isyarat.",
   "signs.loading": "Memuatkan pembacaan isyarat…",
   "signs.error": "Pembacaan isyarat tidak dapat dimuatkan. Penjejakan tangan masih berfungsi.",
@@ -171,6 +197,32 @@ const ms: Record<Key, string> = {
   "signs.alternatives": "Atau maksud anda",
   "signs.undo": "Buang perkataan terakhir",
   "signs.about": "Versi awal. Ia mengenali 1,000 isyarat BIM daripada set data MySign dan kerap tersilap.",
+  "signs.check": "Uji pembacaan isyarat",
+
+  "check.title": "Semak isyarat",
+  "check.intro":
+    "Cuba isyarat yang paling dikenali oleh pembacaan isyarat, satu demi satu, dan lihat apa yang dibacanya. Jika tersilap, muat turun rakaman dan hantar kepada pembangun: ia membantu pembacaan isyarat berfungsi dengan kamera sebenar.",
+  "check.tips":
+    "Letakkan telefon kira-kira 1 m jauhnya dengan badan atas dan kedua-dua tangan kelihatan. Antara isyarat, rehatkan tangan di sisi, di riba atau di atas meja.",
+  "check.pick": "Isyarat yang akan dibuat",
+  "check.any": "Mana-mana isyarat",
+  "check.go": "Buat isyarat, kemudian rehatkan tangan.",
+  "check.state.away": "Tiada orang dalam paparan",
+  "check.state.down": "Tangan diturunkan",
+  "check.state.resting": "Tangan berehat",
+  "check.state.signing": "Membaca isyarat…",
+  "check.results": "Keputusan",
+  "check.empty": "Isyarat anda dipaparkan di sini.",
+  "check.score": "{right} daripada {total} betul pada cubaan pertama, {top5} dalam 5 teratas",
+  "check.right": "Betul",
+  "check.wrong": "Salah",
+  "check.frames": "{frames} bingkai, {seconds} s",
+  "check.download": "Muat turun rakaman",
+  "check.share": "Hantar rakaman",
+  "check.clear": "Mula semula",
+  "check.recordingNote":
+    "Rakaman mengandungi titik yang dilukis pada badan dan tangan anda, masanya, nama pelayar anda dan apa yang dibaca. Tiada video. Ia kekal dalam peranti ini sehingga anda sendiri menghantar fail itu.",
+  "check.cameraNote": "Video kekal dalam peranti ini. Hanya titik pada badan dan tangan anda disimpan, untuk rakaman di bawah.",
 };
 
 const dictionaries: Record<Lang, Record<Key, string>> = { en, ms };

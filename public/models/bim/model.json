@@ -1,9 +1,15 @@
 {
  "format": 1,
- "featureVersion": 1,
+ "featureVersion": 2,
  "frames": 32,
  "features": 188,
  "activeBelowShoulders": 0.85,
+ "rest": {
+  "belowShoulders": 0.45,
+  "stillMs": 700.0,
+  "extent": 0.2,
+  "lookbackMs": 2000.0
+ },
  "mediapipePose": [
   0,
   2,

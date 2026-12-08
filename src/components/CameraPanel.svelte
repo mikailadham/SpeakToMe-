@@ -9,10 +9,13 @@
   let {
     t,
     signing = false,
+    note,
     onframe,
     onstatus,
   }: {
     t: (key: Key) => string;
+    /** Replaces the usual note about where the video goes. */
+    note?: string;
     /** Shows that a sign is being read. */
     signing?: boolean;
     /** Every tracked frame, with the video's size in pixels and the time in milliseconds. */
@@ -148,7 +151,7 @@
     {:else}
       <button class="button secondary" onclick={stop} disabled={status === "starting"}>{t("camera.stop")}</button>
     {/if}
-    <p class="note">{t("camera.note")}</p>
+    <p class="note">{note ?? t("camera.note")}</p>
   </div>
 </div>
 

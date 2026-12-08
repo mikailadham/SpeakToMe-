@@ -20,11 +20,12 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).parent))
+import augment as A  # noqa: E402
 from augment import augment, plain  # noqa: E402
 from dataset import load_samples  # noqa: E402
 from features import (  # noqa: E402
-    ACTIVE_BELOW_SHOULDERS, FEATURE_VERSION, FEATURES, FRAMES, MEDIAPIPE_POSE_INDEX, active_span, is_active,
-    sequence_features,
+    ACTIVE_BELOW_SHOULDERS, FEATURE_VERSION, FEATURES, FRAMES, MEDIAPIPE_POSE_INDEX, REST_BELOW_SHOULDERS,
+    REST_EXTENT, REST_LOOKBACK_MS, REST_STILL_MS, active_frames, active_span, is_active, sequence_features,
 )
 from model import SignModel  # noqa: E402
 
@@ -36,14 +37,12 @@ def read_words(path: Path) -> dict[str, dict[str, str]]:
         return {row["gloss"]: {"en": row["en"], "ms": row["ms"]} for row in csv.DictReader(f)}
 
 
-def fixture_case(name: str, view, model: SignModel) -> dict:
+def fixture_case(name: str, view, model: SignModel, *, whole: bool = False) -> dict:
     """Landmarks rounded as JSON stores them, then features and logits from those.
-    Keeps a few resting frames either side of the sign, so trimming is tested too."""
-    seen = lambda hand, flags, t: hand[t] if flags[t] else None
-    active = [is_active(view.pose[t], seen(view.left, view.left_seen, t), seen(view.right, view.right_seen, t))
-              for t in range(len(view.pose))]
-    start, end = active_span(active)
-    keep = slice(max(start - 3, 0), end + 4)
+    Keeps a few resting frames either side of the sign, so trimming is tested
+    too, or the whole clip (for rests that only count once they've lasted)."""
+    start, end = active_span(list(active_frames(view.pose, view.left, view.right, view.left_seen, view.right_seen)))
+    keep = slice(0, len(view.pose)) if whole else slice(max(start - 3, 0), end + 4)
     r = lambda a: np.round(a[keep], 4)
     pose, left, right = r(view.pose), r(view.left), r(view.right)
     left_seen, right_seen = view.left_seen[keep], view.right_seen[keep]
@@ -102,6 +101,8 @@ def main() -> None:
         "frames": FRAMES,
         "features": FEATURES,
         "activeBelowShoulders": ACTIVE_BELOW_SHOULDERS,
+        "rest": {"belowShoulders": REST_BELOW_SHOULDERS, "stillMs": REST_STILL_MS, "extent": REST_EXTENT,
+                 "lookbackMs": REST_LOOKBACK_MS},
         "mediapipePose": MEDIAPIPE_POSE_INDEX,
         "config": {k: v for k, v in config.items() if k != "dropout"},
         "layerNormEps": 1e-5,
@@ -128,6 +129,30 @@ def main() -> None:
                 and not (view.left_seen.all() and view.right_seen.all()):
             break
     cases.append(fixture_case(f"{b.gloss} augmented", view, model))
+    # A seated signer whose hands rest on a table above the activity line, so
+    # only rest detection keeps the rests out of the sign.
+    c = pool[len(pool) // 3]
+    for _ in range(200):
+        clip = A.vary_signing(A.reshape_body(c.clip, rng), rng)
+        view = A.tracking_noise(A.project(A.add_lowering(A.seated(clip, rng), rng, settle=True), rng), rng)
+        seen = lambda hand, flags, t: hand[t] if flags[t] else None
+        raised = [is_active(view.pose[t], seen(view.left, view.left_seen, t), seen(view.right, view.right_seen, t))
+                  for t in range(len(view.pose))]
+        active = active_frames(view.pose, view.left, view.right, view.left_seen, view.right_seen)
+        if not (raised[0] and raised[-1]) or active[0] or active[-1] or not active.any():
+            continue
+        # One sign, as the app would cut it: no pause in it long enough to end a sign (0.4 s).
+        longest = run = 0
+        for a in active[np.flatnonzero(active)[0]:]:
+            if a:
+                longest, run = max(longest, run), 0
+            else:
+                run += 1
+        if longest < 12:
+            break
+    else:
+        raise SystemExit("No seated fixture with hands resting above the activity line")
+    cases.append(fixture_case(f"{c.gloss} seated", view, model, whole=True))
     args.fixtures.parent.mkdir(parents=True, exist_ok=True)
     args.fixtures.write_text(json.dumps({"model": "public/models/bim/model.json", "cases": cases}) + "\n")
 

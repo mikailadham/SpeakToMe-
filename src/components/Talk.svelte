@@ -246,7 +246,7 @@
           {t("talk.clear")}
         </button>
       </div>
-      <p class="about">{t("signs.about")}</p>
+      <p class="about">{t("signs.about")} <a href={localePath(ui, "/check")}>{t("signs.check")}</a></p>
     {/if}
   </section>
 

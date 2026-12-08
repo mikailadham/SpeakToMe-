@@ -32,14 +32,18 @@ describe("SignReader", () => {
       const signs: Guess[][] = [];
       const signing: boolean[] = [];
       const reader = new SignReader(net, "en", { onSign: (g) => signs.push(g), onSigning: (s) => signing.push(s) });
-      // MySign clips stop mid-sign, so lower the hands: repeat the resting first frame.
-      expect(isActive(frames[0])).toBe(false);
-      const stream = [...frames, ...Array(20).fill(frames[0])];
-      stream.forEach((frame, i) => reader.push(toResult(frame), WIDTH, HEIGHT, i * 33));
+      // MySign clips stop mid-sign, so lower the hands: repeat the resting
+      // first frame. A seated clip starts with the hands on the table, above
+      // the activity line, and already ends resting there.
+      const seated = isActive(frames[0]);
+      const stream = [...frames, ...Array(20).fill(seated ? frames.at(-1) : frames[0])];
+      stream.forEach((frame, i) => reader.push(toResult(frame), WIDTH, HEIGHT, (i * 1000) / 30));
       vi.runAllTimers();
       vi.useRealTimers();
 
-      expect(signing).toEqual([true, false]);
+      // Hands resting on the table look like a sign until they have been still for a moment.
+      if (seated) expect(signing.slice(-2)).toEqual([true, false]);
+      else expect(signing).toEqual([true, false]);
       expect(signs).toHaveLength(1);
       const expected = topGuesses(manifest, Float32Array.from(c.logits), "en");
       expect(signs[0][0].word).toBe(expected[0].word);

@@ -1,8 +1,9 @@
 // Cuts the camera stream into single signs. A sign starts when a hand rises
-// into signing space and ends once the hands have been lowered for a moment,
-// the same rule ml/signs/features.py uses to trim training clips.
+// into signing space and ends once the hands have been lowered, or have come
+// to rest on a table, for a moment: the same rule ml/signs/features.py uses
+// to trim training clips.
 
-import { isActive, type Frame } from "./features";
+import { handPlaces, REST_LOOKBACK_MS, stillSince, type Frame, type HandPlace } from "./features";
 
 export interface SegmenterOptions {
   /** End a sign after the hands have been down this long. MySign signs dip below the line for up to ~0.33 s mid-sign. */
@@ -13,14 +14,33 @@ export interface SegmenterOptions {
   minMs?: number;
 }
 
+/** A finished sign with the frames before it, as sequenceFeatures() takes them. */
+export interface Sign {
+  frames: Frame[];
+  /** Milliseconds, one per frame. */
+  times: number[];
+}
+
+/** What the hands are doing now. */
+export type HandsState = "away" | "down" | "resting" | "signing";
+
+interface Entry {
+  frame: Frame;
+  time: number;
+}
+
 export class SignSegmenter {
   private readonly endAfterMs: number;
   private readonly maxMs: number;
   private readonly minMs: number;
-  private frames: Frame[] = [];
-  private lastActive = -1;
-  private startedAt = 0;
-  private lastActiveAt = 0;
+  // Recent frames: the sign so far, and REST_LOOKBACK_MS before it, so that
+  // trimming sees how long the hands had been resting.
+  private entries: Entry[] = [];
+  private places: [HandPlace[], HandPlace[]] = [[], []];
+  private resting: [boolean[], boolean[]] = [[], []];
+  private recording = false;
+  private startTime = 0;
+  private lastState: HandsState = "away";
 
   constructor(options: SegmenterOptions = {}) {
     this.endAfterMs = options.endAfterMs ?? 400;
@@ -30,44 +50,103 @@ export class SignSegmenter {
 
   /** True while a sign is being recorded. */
   get signing(): boolean {
-    return this.frames.length > 0;
+    return this.recording;
+  }
+
+  /** What the hands were doing in the latest frame. */
+  get state(): HandsState {
+    return this.lastState;
   }
 
   /**
    * Adds one camera frame (null when no body is seen), timed in milliseconds.
-   * Returns a finished sign's frames, from the first to the last active frame,
-   * or null.
+   * Returns a finished sign, or null.
    */
-  push(frame: Frame | null, time: number): Frame[] | null {
-    const active = frame !== null && isActive(frame);
-    if (!this.signing) {
-      if (!active) return null;
-      this.frames = [frame];
-      this.lastActive = 0;
-      this.startedAt = this.lastActiveAt = time;
+  push(frame: Frame | null, time: number): Sign | null {
+    if (frame) this.add(frame, time);
+    else this.lastState = "away";
+
+    if (!this.recording) {
+      this.forget(time - REST_LOOKBACK_MS);
+      if (frame && this.active(this.entries.length - 1)) {
+        this.recording = true;
+        this.startTime = time;
+      }
       return null;
     }
-    if (frame) {
-      this.frames.push(frame);
-      if (active) {
-        this.lastActive = this.frames.length - 1;
-        this.lastActiveAt = time;
-      }
+
+    // A hand that looked like it was signing may turn out to have been settling onto the table.
+    let first = -1;
+    let last = -1;
+    for (let i = 0; i < this.entries.length; i++) {
+      if (this.entries[i].time < this.startTime || !this.active(i)) continue;
+      if (first < 0) first = i;
+      last = i;
     }
-    if (time - this.lastActiveAt >= this.endAfterMs || time - this.startedAt >= this.maxMs) return this.finish();
-    return null;
+    if (first < 0) {
+      this.recording = false;
+      return null;
+    }
+    const firstTime = this.entries[first].time;
+    const lastTime = this.entries[last].time;
+    this.startTime = firstTime;
+    if (time - lastTime < this.endAfterMs && time - firstTime < this.maxMs) return null;
+
+    this.recording = false;
+    const from = this.entries.findIndex((e) => e.time >= firstTime - REST_LOOKBACK_MS);
+    const kept = this.entries.slice(from, last + 1);
+    // The next sign starts after this one: drop its frames.
+    this.drop(last + 1);
+    if (lastTime - firstTime < this.minMs) return null;
+    return { frames: kept.map((e) => e.frame), times: kept.map((e) => e.time) };
   }
 
-  /** Drops any sign in progress. */
+  /** Drops any sign in progress and the frames before it. */
   reset(): void {
-    this.frames = [];
-    this.lastActive = -1;
+    this.drop(this.entries.length);
+    this.recording = false;
+    this.lastState = "away";
   }
 
-  private finish(): Frame[] | null {
-    const sign = this.frames.slice(0, this.lastActive + 1);
-    const long = this.lastActiveAt - this.startedAt >= this.minMs;
-    this.reset();
-    return long ? sign : null;
+  private add(frame: Frame, time: number): void {
+    this.entries.push({ frame, time });
+    const times = this.entries.map((e) => e.time);
+    const now = handPlaces(frame);
+    for (const side of [0, 1] as const) {
+      const places = this.places[side];
+      const resting = this.resting[side];
+      places.push(now[side]);
+      resting.push(false);
+      const start = stillSince(places, times, places.length - 1);
+      if (start >= 0) resting.fill(true, start);
+    }
+    const i = this.entries.length - 1;
+    this.lastState = this.active(i)
+      ? "signing"
+      : now.some((p, side) => p.raised && this.resting[side][i])
+        ? "resting"
+        : "down";
+  }
+
+  private active(i: number): boolean {
+    return (
+      (this.places[0][i].raised && !this.resting[0][i]) || (this.places[1][i].raised && !this.resting[1][i])
+    );
+  }
+
+  /** Drops frames older than time. */
+  private forget(time: number): void {
+    let n = 0;
+    while (n < this.entries.length && this.entries[n].time < time) n++;
+    this.drop(n);
+  }
+
+  private drop(n: number): void {
+    if (n <= 0) return;
+    this.entries.splice(0, n);
+    for (const side of [0, 1]) {
+      this.places[side].splice(0, n);
+      this.resting[side].splice(0, n);
+    }
   }
 }

@@ -32,7 +32,7 @@ describe("sequenceFeatures", () => {
     const resting = cases[0].frames.filter((f) => !isActive(f));
     expect(resting.length).toBeGreaterThan(0);
     expect(sequenceFeatures(resting)).toBeNull();
-    expect(sequenceFeatures(resting, false)).not.toBeNull();
+    expect(sequenceFeatures(resting, { trim: false })).not.toBeNull();
   });
 });
 
