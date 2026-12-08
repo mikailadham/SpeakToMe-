@@ -125,19 +125,70 @@ def vary_signing(clip: Clip, rng: np.random.Generator) -> Clip:
     return Clip(pose=pose, left=left, right=right)
 
 
-def add_lowering(clip: Clip, rng: np.random.Generator) -> Clip:
+def add_lowering(clip: Clip, rng: np.random.Generator, *, settle: bool = False) -> Clip:
     """MySign clips stop mid-sign. In the app a sign ends when the hands drop,
-    so append a few frames easing back towards the starting rest pose."""
-    n = int(rng.integers(0, 10))
+    so append a few frames easing back towards the starting rest pose. With
+    settle, the hands get all the way there and stay a while (seated signers,
+    whose rest the app has to see to end the sign)."""
+    n = int(rng.integers(4, 10)) if settle else int(rng.integers(0, 10))
     if n == 0:
         return clip
     w = (np.arange(1, n + 1) / n)[:, None, None]
     ease = lambda a: a[-1:] * (1 - w) + a[:1] * w
+    hold = int(rng.integers(24, 36)) if settle else 0
+    stay = lambda a: np.repeat(a[:1], hold, axis=0)
     return Clip(
-        pose=np.concatenate([clip.pose, ease(clip.pose)]),
-        left=np.concatenate([clip.left, ease(clip.left)]),
-        right=np.concatenate([clip.right, ease(clip.right)]),
+        pose=np.concatenate([clip.pose, ease(clip.pose), stay(clip.pose)]),
+        left=np.concatenate([clip.left, ease(clip.left), stay(clip.left)]),
+        right=np.concatenate([clip.right, ease(clip.right), stay(clip.right)]),
     )
+
+
+def _rest_hand(hand: np.ndarray, wrist: np.ndarray, side: float, rng: np.random.Generator) -> np.ndarray:
+    """The clip's first (relaxed) handshape, laid palm down with the fingers
+    pointing forward and a little inwards, its wrist at wrist."""
+    along = np.array([-side * rng.uniform(0.2, 0.8), -1.0, rng.uniform(-0.25, 0.05)])
+    along /= np.linalg.norm(along)
+    out = np.array([0.0, 0.0, -side])  # palm down: see _hand_basis for which way "out" faces
+    out -= along * (out @ along)
+    out /= np.linalg.norm(out)
+    target = np.stack([along, np.cross(out, along), out])
+    start = _hand_basis(hand[:1])[0]
+    return wrist + (hand[0] - hand[0, 0]) @ start.T @ target
+
+
+def seated(clip: Clip, rng: np.random.Generator) -> Clip:
+    """A seated signer: hands rest on a table (or in the lap) before and after
+    the sign, and a hand that isn't signing stays there. MySign signers stand
+    with their arms hanging, which a phone on a table rarely sees."""
+    pose, left, right = clip.pose.copy(), clip.left.copy(), clip.right.copy()
+    mid = (pose[0, 3] + pose[0, 4]) / 2
+    lap = rng.random() < 0.25
+    drop = rng.uniform(0.45, 0.6) if lap else rng.uniform(0.18, 0.36)  # metres below the shoulders
+    t = len(pose)
+    pause = int(rng.integers(24, 40))  # still before the sign, long enough to count as resting
+    out = []
+    for wr, el, hand, side in ((7, 5, left, 1.0), (8, 6, right, -1.0)):
+        wrist = mid + [side * rng.uniform(0.05, 0.25), -rng.uniform(0.12, 0.35), -drop]
+        elbow = wrist + [side * rng.uniform(0.05, 0.15), rng.uniform(0.18, 0.26), 0.02]
+        rest = _rest_hand(hand, wrist, side, rng)
+        signing = hand[:, 0, 2] > mid[2] - drop + 0.03  # above the table
+        if not signing.any():  # the other hand: it stays at rest throughout
+            hand[:] = rest
+            pose[:, wr], pose[:, el] = wrist, elbow
+        else:
+            first, last = np.flatnonzero(signing)[[0, -1]]
+            k = int(rng.integers(3, 8))
+            idx = np.arange(t)
+            up = (idx - first + 1) / (k + 1)  # leaving the table
+            down = (last + k + 1 - idx) / (k + 1)  # back onto it, if the clip lowers the hand
+            w = np.clip(np.minimum(up, down), 0.0, 1.0)
+            hand[:] = w[:, None, None] * hand + (1 - w[:, None, None]) * rest
+            pose[:, wr] = w[:, None] * pose[:, wr] + (1 - w[:, None]) * wrist
+            pose[:, el] = w[:, None] * pose[:, el] + (1 - w[:, None]) * elbow
+        out.append(hand)
+    still = lambda a: np.concatenate([np.repeat(a[:1], pause, axis=0), a])
+    return Clip(pose=still(pose), left=still(out[0]), right=still(out[1]))
 
 
 def time_warp(clip: Clip, rng: np.random.Generator) -> Clip:
@@ -247,7 +298,10 @@ def augment(clip: Clip, rng: np.random.Generator) -> Projected:
         clip = mirror(clip)
     clip = reshape_body(clip, rng)
     clip = vary_signing(clip, rng)
-    clip = add_lowering(clip, rng)
+    sitting = rng.random() < 0.4
+    if sitting:
+        clip = seated(clip, rng)
+    clip = add_lowering(clip, rng, settle=sitting)
     clip = time_warp(clip, rng)
     return tracking_noise(project(clip, rng), rng)
 

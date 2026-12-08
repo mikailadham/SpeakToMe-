@@ -14,7 +14,7 @@ The first version of **Talk** works:
 
 - Live captions of speech, in Bahasa Melayu or English
 - Typed replies and quick phrases spoken aloud
-- **BIM sign reading, early version:** sign one word at a time and the app shows the word, with other guesses to pick from, then says the words aloud. It knows the 1,000 signs in [MySign](https://huggingface.co/datasets/mysigner/MySign) and has only been trained on motion capture. Tested on a signer it never saw, its first guess was right about 3 times in 10, and the right word was among its five guesses about half the time ([details](ml/README.md#sign-recognition-bim)). ASL comes later.
+- **BIM sign reading, early version:** sign one word at a time and the app shows the word, with other guesses to pick from, then says the words aloud. It knows the 1,000 signs in [MySign](https://huggingface.co/datasets/mysigner/MySign) and has only been trained on motion capture. Tested on a signer it never saw, its first guess was right about 1 time in 3, and the right word was among its five guesses about half the time ([details](ml/README.md#sign-recognition-bim)). Real phone video will do worse: the **Sign check** page (`/check`) tries the signs it knows best and saves a recording of the tracked points, with no video, to send to the developers. ASL comes later.
 - The camera with hand and body tracking drawn on top
 - Interface in English (`/`) and Bahasa Melayu (`/ms/`)
 

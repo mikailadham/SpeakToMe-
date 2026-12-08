@@ -80,21 +80,23 @@ python3.13 -m venv .venv-train
 .venv-train/bin/python ml/signs/evaluate.py ml/data/runs/heldout5/model.pt
 ```
 
-Each run takes about 40 minutes on 4 CPU cores. The shipped model was trained for 120 epochs, then fine-tuned twice for 40 epochs at a learning rate of 5e-4 (`--init <checkpoint> --epochs 40 --lr 5e-4`) as the tracking noise and the hand points were improved.
+Each run takes about 40 minutes on 4 CPU cores. The shipped model was trained for 120 epochs, then fine-tuned three times for 40 epochs at a learning rate of 5e-4 (`--init <checkpoint> --epochs 40 --lr 5e-4`, about 15 minutes each) as the tracking noise, the hand points and seated signing were added.
 
 ### How it works
 
 | File | What it does |
 |---|---|
-| `features.py` | The model's input. Nine upper-body points and both hands, centred on the shoulders and scaled by shoulder width, plus each hand's shape relative to its wrist: 188 numbers per frame. A sign is the span from the first to the last frame with a hand raised into signing space, resampled to 32 frames. `src/lib/signs/features.ts` is the same code in TypeScript. |
-| `augment.py` | Makes the clean motion capture look like a phone camera's output, differently every epoch: mirroring for left-handed signers, random body proportions (all MySign signers share one body), hands lowering at the end, uneven speed, the size, place and handshape of each signer's movements, a random camera (angle up to 30°, height, distance, lens, portrait or landscape, slight roll) with perspective projection, tracking error and frames where a hand is lost. The tracking error copies what MediaPipe does on Blender renders of MySign: points wander 2–5% of the shoulder width over a few frames, most at the fingertips. The hands are first moved to where MediaPipe puts its points, whose wrist and knuckles sit differently from SMPL-X's joints (`like_mediapipe`). |
+| `features.py` | The model's input. Nine upper-body points and both hands, centred on the shoulders and scaled by shoulder width, plus each hand's shape relative to its wrist: 188 numbers per frame. A sign is the span from the first to the last frame with a hand raised into signing space and not resting, resampled to 32 frames. A hand is resting when it has stayed still (its palm centre within 0.2 shoulder widths) for 0.7 s or more, lower than 0.45 shoulder widths below the shoulders: hands on a table often sit above the 0.85 line that starts a sign. `src/lib/signs/features.ts` is the same code in TypeScript. |
+| `augment.py` | Makes the clean motion capture look like a phone camera's output, differently every epoch: mirroring for left-handed signers, random body proportions (all MySign signers share one body), hands lowering at the end, seated signers (4 in 10 clips: the hands start and end resting on a table or in the lap, and a hand that isn't signing stays there, where MySign's signers stand with their arms hanging), uneven speed, the size, place and handshape of each signer's movements, a random camera (angle up to 30°, height, distance, lens, portrait or landscape, slight roll) with perspective projection, tracking error and frames where a hand is lost. The tracking error copies what MediaPipe does on Blender renders of MySign: points wander 2–5% of the shoulder width over a few frames, most at the fingertips. The hands are first moved to where MediaPipe puts its points, whose wrist and knuckles sit differently from SMPL-X's joints (`like_mediapipe`). |
 | `dataset.py` | Loads the converted samples and applies the augmentation. |
 | `model.py` | About a million weights: a per-frame projection, two temporal convolutions and two transformer layers. `src/lib/signs/model.ts` runs the same network in plain TypeScript, which saves the phone downloading a 15 MB inference runtime. |
 | `train.py` | Trains with AdamW and label smoothing, and reports top-1 and top-5 accuracy on the held-out signer, for a straight-on camera and for random cameras. |
 | `export.py` | Writes `public/models/bim/model.json` (network shape, signs with English and Malay words) and `model.bin` (float16 weights, about 2 MB), and test fixtures that check the TypeScript code gives the same numbers as Python. |
 | `vocab/glosses.csv` | The English and Malay word to show and say for each MySign label. Variants of one sign, like `ANGRY(I)` and `ANGRY(II)`, share a word, and the app adds their scores together. |
 
-In the app, `src/lib/signs/segmenter.ts` cuts the camera stream into signs with the same rule as training: a sign starts when a hand rises above 0.85 shoulder widths below the shoulders, and ends 0.4 s after the hands drop. So **signers sign one word at a time and lower their hands between signs.**
+In the app, `src/lib/signs/segmenter.ts` cuts the camera stream into signs with the same rule as training: a sign starts when a hand rises above 0.85 shoulder widths below the shoulders, and ends 0.4 s after the hands drop, or once they have come to rest on a table. It passes the frames of the sign and the 2 s before it to `sequenceFeatures()`, which trims them exactly as training does. So **signers sign one word at a time and rest their hands between signs**, by their sides, in their lap or on the table.
+
+The **sign check** page (`/check`, `src/components/SignCheck.svelte`) is for testing on real phones: pick one of the test signs, make it, and see what was read. It can save a recording of the tracked points (no video) to send to the developers, which is the only real-camera data the project has so far. `src/lib/signs/testSigns.ts` lists the test signs: everyday signs the held-out model read right both from motion capture and through MediaPipe on rendered video.
 
 ### Testing end to end
 
@@ -113,12 +115,13 @@ Trained on Signer001 to Signer004 and tested on all 1,000 signs of Signer005, wh
 
 | Camera | Right first time | Right word in the top 5 |
 |---|---|---|
-| Straight on | 30% | 49% |
-| Random angle, distance and lens, with MediaPipe-like tracking error | 22% | 40% |
+| Straight on | 34% | 56% |
+| Random angle, distance and lens, with MediaPipe-like tracking error | 25% | 45% |
+| The same, seated, with the hands resting on a table or in the lap between signs | 22% | 40% |
 
 Chance is 0.1%. The model shipped in the app is trained the same way on all five signers. Training on one signer and testing on another gave 7%, and two signers 17%. More signers help a lot, so recordings of real signers are what will improve it most.
 
-The model's confidence is a useful guide. When the top word gets at least 30%, which happens for 1 sign in 10, it is right 68% of the time; below that, 17%. The app marks words below 30% "not sure" and always offers the next four guesses.
+The model's confidence is a useful guide. When the top word gets at least 30%, which happens for 1 sign in 7, it is right 67% of the time; below that, 19%. The app marks words below 30% "not sure" and always offers the next four guesses.
 
 **Checking the browser chain.** `render_video.py` renders held-out recordings with Blender, MediaPipe tracks the renders, and the points go through the same features and model. MediaPipe labels each hand by the signer's own side, as training assumes, and its body points work as well as the motion capture's. Its hand points did not, at first: its palm is about 20% shorter than the SMPL-X skeleton's, and its points wander more than the noise training simulated. Training now accounts for both (see `augment.py`). Even so, signs read from the renders score well below the same recordings read from motion capture, because MediaPipe often mistakes the palm for the back of the hand on the smooth grey render. Real hands, with nails and creases, should track better, but only real video can tell. That makes real phone video the most important next test.
 
@@ -126,6 +129,8 @@ The model's confidence is a useful guide. When the top word gets at least 30%, w
 
 - **Five recordings per sign, all motion capture.** Held-out accuracy is an upper bound on what real phone video will give. A test set of real phone video from Deaf BIM signers is the next step, before any accuracy is claimed to users.
 - **Signs made low on the body** (for example BELT and FAT, at the waist) may never cross the line that starts a sign, so the app can miss them.
+- **Holds.** A hand held still low in signing space for 0.7 s looks like a hand resting on a table, so a sign with a long low hold can be cut in two. About 4% of MySign signs have one.
+- **The first sign after the camera starts** can be misread if the hands haven't been resting in view for about a second first.
 - **One sign at a time.** Continuous signing needs a different model (Phase 7).
 - **No facial expressions** in MySign, so signs that differ only by face can't be told apart.
 - **The Malay and English words** in `vocab/glosses.csv` were drafted without a native signer. Some MySign labels are ambiguous (WATCH: look, or wristwatch?), and need checking by BIM signers.

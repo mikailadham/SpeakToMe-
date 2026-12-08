@@ -81,6 +81,7 @@ SpeakToMe-/
 │  ├─ pages/
 │  │  ├─ index.astro          # landing and language choice (English)
 │  │  ├─ talk.astro           # conversation screen (English)
+│  │  ├─ check.astro          # sign check: try signs, save a recording of tracked points
 │  │  ├─ ms/                  # the same pages in Bahasa Melayu
 │  │  ├─ learn/               # lesson list and one page per sign
 │  │  └─ api/                 # health.ts; later compose.ts, stt.ts
@@ -88,7 +89,7 @@ SpeakToMe-/
 │  │  └─ avatar/              # Threlte scene, VRM loader, clip player
 │  ├─ lib/
 │  │  ├─ vision/              # camera, worker, landmark normalization
-│  │  ├─ signs/               # features, sign boundaries, the classifier in TypeScript
+│  │  ├─ signs/               # features, sign boundaries, the classifier, sign check recordings
 │  │  ├─ speech/              # speech-to-text and text-to-speech wrappers
 │  │  ├─ avatar/              # clip format, retarget maps, practice comparison
 │  │  └─ i18n/                # English and Malay strings
@@ -311,6 +312,7 @@ The app track (Phases 1 and 6), the machine learning track (Phases 2 to 5) and t
 - **Built:** camera simulation and augmentation (`ml/signs/augment.py`), and training on all 1,000 signs, following the [training plan](#training-plan).
 - **Built:** held-out-signer evaluation (results in [ml/README.md](../ml/README.md#results)). **To do:** a real phone-video test set recorded with Deaf BIM signers.
 - **Built:** export for the browser, sign boundary detection, and the confidence and alternatives UI in Talk, with English and Malay words for every sign. **To do:** BIM signers check the words in `ml/signs/vocab/glosses.csv`.
+- **Built:** seated signers: training puts the hands on a table or in the lap between signs, and the app tells hands resting on a table from hands signing. The Sign check page (`/check`) tests the best-known signs on a real phone and saves the tracked points, with no video, for the developers. **To do:** use those recordings to measure and close the gap between motion capture and real cameras.
 - **To do:** measure on mid-range phones; if tracking is too slow for signs, move it into a Web Worker.
 - Practice mode in Learn, using the same recognizer.
 - The consent-based Contribute recorder, so real recordings can improve the model.
